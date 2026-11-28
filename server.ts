@@ -7,6 +7,7 @@ import os from 'node:os';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI, Type } from '@google/genai';
+import nodemailer from 'nodemailer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -416,7 +417,10 @@ export async function createFahhemnyApp() {
   // Health & provider configuration status (never exposes secrets)
   app.get('/api/health', (_req: Request, res: Response) => {
     const aiConfigured = Boolean(process.env.GEMINI_API_KEY?.trim() && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY');
-    const emailConfigured = Boolean(process.env.RESEND_API_KEY?.trim());
+    const emailConfigured = Boolean(
+      process.env.RESEND_API_KEY?.trim() ||
+      (process.env.GMAIL_SMTP_USER?.trim() && process.env.GMAIL_SMTP_APP_PASSWORD?.trim()),
+    );
     const whatsappConfigured = Boolean(process.env.WHATSAPP_ACCESS_TOKEN?.trim() && process.env.WHATSAPP_PHONE_NUMBER_ID?.trim());
     const adminPasscodeConfigured = Boolean(process.env.ADMIN_PASSCODE?.trim() || claimedAdminCredential);
     res.json({
@@ -584,13 +588,15 @@ export async function createFahhemnyApp() {
     }
   });
 
-  // 0a. Send Email OTP via Resend
+  // 0a. Send Email OTP via Gmail SMTP or Resend
   app.post('/api/auth/email/send-otp', otpRateLimiter, async (req: Request, res: Response) => {
     const resendKey = process.env.RESEND_API_KEY?.trim();
-    if (!resendKey) {
+    const gmailUser = process.env.GMAIL_SMTP_USER?.trim();
+    const gmailAppPassword = process.env.GMAIL_SMTP_APP_PASSWORD?.trim();
+    if (!resendKey && (!gmailUser || !gmailAppPassword)) {
       return res.status(503).json({
-        error: 'لم يتم ضبط RESEND_API_KEY في إعدادات الأسرار (Secrets) على الخادم بعد.',
-        errorEn: 'RESEND_API_KEY is not configured in server Secrets yet.',
+        error: 'لم يتم ضبط مزود إرسال البريد في إعدادات الأسرار (Secrets) على الخادم بعد.',
+        errorEn: 'No transactional email provider is configured in server Secrets yet.',
       });
     }
 
@@ -617,15 +623,14 @@ export async function createFahhemnyApp() {
     const rawFrom = (process.env.EMAIL_FROM || 'فهمني <onboarding@resend.dev>').replace(/[\r\n]/g, '').trim();
 
     try {
-      const resendResp = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: rawFrom,
-          to: [email],
+      if (gmailUser && gmailAppPassword) {
+        const smtp = nodemailer.createTransport({
+          service: 'gmail',
+          auth: { user: gmailUser, pass: gmailAppPassword.replace(/\s/g, '') },
+        });
+        await smtp.sendMail({
+          from: `فهمني — Fahhemny <${gmailUser}>`,
+          to: email,
           subject: lang === 'ar' ? 'رمز التحقق للدخول إلى فهمني' : 'Your Fahhemny Verification Code',
           text:
             lang === 'ar'
@@ -637,26 +642,48 @@ export async function createFahhemnyApp() {
             <div style="font-size:28px;font-weight:bold;letter-spacing:6px;background:#f0fdfa;color:#0f766e;padding:14px 20px;border-radius:10px;text-align:center;margin:16px 0;">${code}</div>
             <p style="color:#64748b;font-size:12px;">الرمز صالح لمدة 10 دقائق فقط.</p>
           </div>`,
-        }),
-      });
-
-      if (!resendResp.ok) {
-        let resendErrMsg = '';
-        try {
-          const errBody = (await resendResp.json()) as { message?: string };
-          resendErrMsg = errBody?.message ? String(errBody.message) : '';
-        } catch {
-          resendErrMsg = '';
-        }
-        console.error('Resend API rejected email delivery with status:', resendResp.status);
-        return res.status(502).json({
-          error: resendErrMsg
-            ? `تعذر إرسال البريد عبر Resend: ${resendErrMsg}`
-            : 'تعذر إرسال رمز التحقق عبر مزود البريد حالياً.',
-          errorEn: resendErrMsg
-            ? `Resend rejected email delivery: ${resendErrMsg}`
-            : 'Email provider rejected the delivery request.',
         });
+      } else {
+        const resendResp = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: rawFrom,
+            to: [email],
+            subject: lang === 'ar' ? 'رمز التحقق للدخول إلى فهمني' : 'Your Fahhemny Verification Code',
+            text:
+              lang === 'ar'
+                ? `مرحباً بك في فهمني!\nرمز التحقق الخاص بك هو: ${code}\nصالح لمدة 10 دقائق. لا تشارك هذا الرمز مع أي شخص.`
+                : `Welcome to Fahhemny!\nYour verification code is: ${code}\nValid for 10 minutes. Do not share this code with anyone.`,
+            html: `<div dir="rtl" style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;">
+              <h2 style="color:#0f766e;margin-top:0;">فهمني — Fahhemny</h2>
+              <p style="color:#334155;font-size:15px;">استخدم رمز التحقق التالي لتأكيد بريدك الإلكتروني والدخول:</p>
+              <div style="font-size:28px;font-weight:bold;letter-spacing:6px;background:#f0fdfa;color:#0f766e;padding:14px 20px;border-radius:10px;text-align:center;margin:16px 0;">${code}</div>
+              <p style="color:#64748b;font-size:12px;">الرمز صالح لمدة 10 دقائق فقط.</p>
+            </div>`,
+          }),
+        });
+        if (!resendResp.ok) {
+          let resendErrMsg = '';
+          try {
+            const errBody = (await resendResp.json()) as { message?: string };
+            resendErrMsg = errBody?.message ? String(errBody.message) : '';
+          } catch {
+            resendErrMsg = '';
+          }
+          console.error('Resend API rejected email delivery with status:', resendResp.status);
+          return res.status(502).json({
+            error: resendErrMsg
+              ? `تعذر إرسال البريد عبر Resend: ${resendErrMsg}`
+              : 'تعذر إرسال رمز التحقق عبر مزود البريد حالياً.',
+            errorEn: resendErrMsg
+              ? `Resend rejected email delivery: ${resendErrMsg}`
+              : 'Email provider rejected the delivery request.',
+          });
+        }
       }
 
       otpStore.set(email, {
