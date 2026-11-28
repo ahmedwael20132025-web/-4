@@ -412,7 +412,23 @@ function buildTutorSystemInstruction(params: {
 export async function createFahhemnyApp() {
   const app = express();
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '7mb' }));
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (process.env.VERCEL) {
+      next();
+      return;
+    }
+    let alreadyParsedBody: unknown = null;
+    try {
+      alreadyParsedBody = req.body;
+    } catch {
+      alreadyParsedBody = null;
+    }
+    if (alreadyParsedBody && typeof alreadyParsedBody === 'object') {
+      next();
+      return;
+    }
+    express.json({ limit: '7mb' })(req, res, next);
+  });
 
   // Health & provider configuration status (never exposes secrets)
   app.get('/api/health', (_req: Request, res: Response) => {

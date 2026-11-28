@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/api/auth/email/send-otp",
+      "destination": "/api/auth/email-send-otp"
+    },
+    {
+      "source": "/api/auth/email/verify-otp",
+      "destination": "/api/auth/email-verify-otp"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/index"
     },

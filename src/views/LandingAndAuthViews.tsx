@@ -307,6 +307,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
   const [emailInput, setEmailInput] = useState('');
   const [otpInput, setOtpInput] = useState('');
   const [otpSentTo, setOtpSentTo] = useState<string | null>(null);
+  const [otpChallenge, setOtpChallenge] = useState<string | null>(null);
   const [whatsappOtpSentTo, setWhatsappOtpSentTo] = useState<string | null>(null);
   const [emailBusy, setEmailBusy] = useState(false);
   const [phoneInput, setPhoneInput] = useState('');
@@ -338,6 +339,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
         setErrorBox(language === 'ar' ? data.error : data.errorEn || data.error);
       } else {
         setOtpSentTo(data.email || emailInput.trim());
+        setOtpChallenge(data.challenge || null);
         setOtpInput('');
         setNotice(
           language === 'ar'
@@ -366,7 +368,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
       const res = await fetch('/api/auth/email/verify-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: otpSentTo, code: otpInput.trim() }),
+        body: JSON.stringify({ email: otpSentTo, code: otpInput.trim(), challenge: otpChallenge }),
       });
       const data = await res.json();
       if (!res.ok || !data.verified) {
