@@ -377,7 +377,23 @@ export function useFahhemnyStore() {
       await signInWithPopup(auth, googleProvider);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Sign in failed';
-      setAuthError(msg);
+      if (msg.includes('auth/configuration-not-found')) {
+        setAuthError(
+          language === 'ar'
+            ? 'تسجيل Google غير مفعّل في مشروع Firebase. فعّل Google في Authentication > Sign-in method، وأضف fahmny.vercel.app كـ Authorized domain.'
+            : 'Google Sign-In is not enabled in Firebase. Enable Google under Authentication > Sign-in method and add fahmny.vercel.app to Authorized domains.',
+        );
+      } else if (msg.includes('auth/unauthorized-domain')) {
+        setAuthError(
+          language === 'ar'
+            ? 'النطاق غير معتمد في Firebase. أضف fahmny.vercel.app وlocalhost إلى Authorized domains.'
+            : 'This domain is not authorized in Firebase. Add fahmny.vercel.app and localhost to Authorized domains.',
+        );
+      } else if (msg.includes('auth/popup-closed-by-user')) {
+        setAuthError(language === 'ar' ? 'تم إغلاق نافذة تسجيل Google قبل اكتمال الدخول.' : 'The Google sign-in window was closed before completion.');
+      } else {
+        setAuthError(msg);
+      }
     } finally {
       setAuthBusy(false);
     }
