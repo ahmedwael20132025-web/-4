@@ -408,7 +408,7 @@ function buildTutorSystemInstruction(params: {
     .join('\n');
 }
 
-async function startServer() {
+export async function createFahhemnyApp() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '7mb' }));
@@ -1171,12 +1171,22 @@ Strict rules:
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Fahhemny server listening on http://0.0.0.0:${PORT}`);
-  });
+  return app;
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start Fahhemny server:', err);
-  process.exit(1);
-});
+const isDirectServerEntry =
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]) === __filename;
+
+if (isDirectServerEntry) {
+  createFahhemnyApp()
+    .then((app) => {
+      app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Fahhemny server listening on http://0.0.0.0:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to start Fahhemny server:', err);
+      process.exit(1);
+    });
+}
