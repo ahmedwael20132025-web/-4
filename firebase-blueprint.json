@@ -1,0 +1,230 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Authorized adult administrator marker document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile and private learning preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 254 },
+        "stage": { "type": "string", "enum": ["primary", "preparatory"] },
+        "grade": { "type": "integer" },
+        "academicYear": { "type": "string", "pattern": "^20[2-3][0-9]-20[2-3][0-9]$" },
+        "track": { "type": "string", "enum": ["arabic", "languages"] },
+        "term": { "type": "integer" },
+        "schoolName": { "type": "string", "maxLength": 120 },
+        "educationLanguage": { "type": "string", "enum": ["ar", "en"] },
+        "learningPreferences": { "type": "array", "maxLength": 6 },
+        "programmingInterest": { "type": "string", "enum": ["yes", "no", "unsure"] },
+        "selectedProgrammingPath": { "type": "string", "enum": ["none", "scratch", "python", "javascript", "html_css"] },
+        "enrolledProgrammingPaths": { "type": "array", "maxLength": 4 },
+        "parentalConsentConfirmed": { "type": "boolean" },
+        "studyGoal": { "type": "string", "maxLength": 200 },
+        "studyPlan": { "type": "array", "maxLength": 10 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "stage", "grade", "academicYear", "track", "role", "createdAt", "updatedAt"]
+    },
+    "CurriculumLesson": {
+      "title": "CurriculumLesson",
+      "description": "Egyptian primary or preparatory lesson record with verification metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicYear": { "type": "string", "pattern": "^20[2-3][0-9]-20[2-3][0-9]$" },
+        "stage": { "type": "string", "enum": ["primary", "preparatory"] },
+        "grade": { "type": "integer" },
+        "track": { "type": "string", "enum": ["arabic", "languages", "both"] },
+        "term": { "type": "integer" },
+        "subject": { "type": "string", "enum": ["science", "social_studies", "arabic", "english", "math"] },
+        "unitTitleAr": { "type": "string", "maxLength": 160 },
+        "unitTitleEn": { "type": "string", "maxLength": 160 },
+        "titleAr": { "type": "string", "maxLength": 160 },
+        "titleEn": { "type": "string", "maxLength": 160 },
+        "overviewAr": { "type": "string", "maxLength": 1200 },
+        "overviewEn": { "type": "string", "maxLength": 1200 },
+        "objectivesAr": { "type": "array", "maxLength": 8 },
+        "objectivesEn": { "type": "array", "maxLength": 8 },
+        "sections": { "type": "array", "maxLength": 10 },
+        "vocabulary": { "type": "array", "maxLength": 16 },
+        "workedExamples": { "type": "array", "maxLength": 6 },
+        "homeworkQuestions": { "type": "array", "maxLength": 8 },
+        "sourceTitle": { "type": "string", "maxLength": 200 },
+        "sourceUrl": { "type": "string", "maxLength": 400 },
+        "verificationStatus": { "type": "string", "enum": ["draft", "needs_verification", "verified", "outdated", "archived"] },
+        "checkedAt": { "type": "string", "maxLength": 64 },
+        "reviewerName": { "type": "string", "maxLength": 100 },
+        "reviewNotes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "academicYear", "stage", "grade", "track", "term", "subject", "titleAr", "titleEn", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "LessonRevision": {
+      "title": "LessonRevision",
+      "description": "Audit revision history entry for curriculum changes.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "previousStatus": { "type": "string", "maxLength": 40 },
+        "newStatus": { "type": "string", "maxLength": 40 },
+        "changeSummary": { "type": "string", "maxLength": 400 },
+        "reviewerUid": { "type": "string", "maxLength": 128 },
+        "reviewerName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "newStatus", "changeSummary", "reviewerUid", "createdAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Private student progress for a specific lesson.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 40 },
+        "grade": { "type": "integer" },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "completedSections": { "type": "array", "maxLength": 12 },
+        "status": { "type": "string", "enum": ["started", "completed"] },
+        "sheetDownloaded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lessonId", "subject", "grade", "academicYear", "completedSections", "status", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Private student quiz attempt and optional informal certificate reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonTitle": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 40 },
+        "grade": { "type": "integer" },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "weakTopics": { "type": "array", "maxLength": 10 },
+        "certificateRef": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lessonId", "lessonTitle", "subject", "grade", "score", "totalQuestions", "createdAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Private AI tutor chat session header.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "lessonTitle": { "type": "string", "maxLength": 160 },
+        "grade": { "type": "integer" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lessonId", "lessonTitle", "grade", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message within a student's AI tutor session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "hasImage": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "createdAt"]
+    },
+    "HomeworkSubmission": {
+      "title": "HomeworkSubmission",
+      "description": "Private student homework feedback record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "aiFeedback": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["reviewed", "needs_clearer_image", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "aiFeedback", "status", "createdAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable log of sensitive administrative actions.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Authorized admin markers."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profiles and study preferences."
+    },
+    "/curriculum_lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/CurriculumLesson" },
+      "description": "Grade- and year-specific Egyptian curriculum and sample lessons."
+    },
+    "/lesson_revisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/LessonRevision" },
+      "description": "Curriculum verification revision history."
+    },
+    "/lesson_progress/{progressId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Private student progress per lesson."
+    },
+    "/quiz_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Immutable private student quiz attempts."
+    },
+    "/chat_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Private AI tutor chat sessions."
+    },
+    "/chat_sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a student's tutor chat session."
+    },
+    "/homework_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/HomeworkSubmission" },
+      "description": "Private homework review records."
+    },
+    "/admin_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable admin action audit logs."
+    }
+  }
+}

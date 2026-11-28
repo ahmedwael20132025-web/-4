@@ -1,0 +1,6 @@
+{
+  "name": "Fahhemny — فهمني",
+  "description": "منصة تعليمية عربية ذكية لطلاب المرحلة الابتدائية والإعدادية في مصر تساعدهم على فهم الدروس خطوة بخطوة والممارسة بأمان.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
