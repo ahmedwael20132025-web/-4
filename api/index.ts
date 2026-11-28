@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { createFahhemnyApp } from '../server';
+import { createFahhemnyApp } from '../server.ts';
 
 const appPromise = createFahhemnyApp();
 
