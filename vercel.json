@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/api/auth/whatsapp/send-otp",
+      "destination": "/api/auth/whatsapp-send-otp"
+    },
+    {
+      "source": "/api/auth/whatsapp/verify-otp",
+      "destination": "/api/auth/whatsapp-verify-otp"
+    },
+    {
+      "source": "/api/ai/chat",
+      "destination": "/api/ai/chat"
+    },
+    {
       "source": "/api/auth/email/send-otp",
       "destination": "/api/auth/email-send-otp"
     },

@@ -420,7 +420,7 @@ export function useFahhemnyStore() {
           await createUserWithEmailAndPassword(auth, email, firebasePassword);
         }
       } catch (err) {
-        handleFirestoreError(err, OperationType.CREATE, `firebase_auth/${email}`);
+        console.warn('Firebase password auth unavailable; continuing with server-verified session:', err);
       }
     }
     const cleanUid = `email_${email.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64)}`;

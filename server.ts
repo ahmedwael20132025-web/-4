@@ -13,7 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = 3000;
-const MODEL_ID = 'gemini-4-hydrogen';
+const MODEL_ID = 'gemini-2.5-flash';
 const ALLOWED_IMAGE_MIME_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const MAX_BASE64_LENGTH = 5_600_000; // ~4 MB binary image
 const MAX_TEXT_LENGTH = 2000;

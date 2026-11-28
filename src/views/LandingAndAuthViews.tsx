@@ -309,6 +309,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
   const [otpSentTo, setOtpSentTo] = useState<string | null>(null);
   const [otpChallenge, setOtpChallenge] = useState<string | null>(null);
   const [whatsappOtpSentTo, setWhatsappOtpSentTo] = useState<string | null>(null);
+  const [whatsappOtpChallenge, setWhatsappOtpChallenge] = useState<string | null>(null);
   const [emailBusy, setEmailBusy] = useState(false);
   const [phoneInput, setPhoneInput] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
@@ -405,7 +406,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
         ? '/api/auth/whatsapp/verify-otp'
         : '/api/auth/whatsapp/send-otp';
       const body = whatsappOtpSentTo
-        ? { phone: whatsappOtpSentTo, code: otpInput.trim() }
+        ? { challenge: whatsappOtpChallenge, code: otpInput.trim() }
         : { phone: phoneInput.trim() };
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -419,6 +420,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
       }
       if (!whatsappOtpSentTo) {
         setWhatsappOtpSentTo(data.phone);
+        setWhatsappOtpChallenge(data.challenge || null);
         setOtpInput('');
         setNotice(language === 'ar' ? 'تم إرسال رمز التحقق إلى واتساب.' : 'A verification code was sent by WhatsApp.');
       } else {
