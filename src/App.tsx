@@ -64,6 +64,7 @@ function FahhemnyShell() {
     signInWithGoogle,
     enterDemoMode,
     enterEmailVerifiedSession,
+    enterWhatsappVerifiedSession,
     logout,
     bootstrapAdminPasscode,
     loginWithAdminPasscode,
@@ -152,6 +153,7 @@ function FahhemnyShell() {
                   authError={authError}
                   onGoogleSignIn={signInWithGoogle}
                   onEmailVerifiedSignIn={enterEmailVerifiedSession}
+                  onPhoneVerifiedSignIn={enterWhatsappVerifiedSession}
                   onEnterDemo={enterDemoMode}
                   onNavigate={handleNavigate}
                 />

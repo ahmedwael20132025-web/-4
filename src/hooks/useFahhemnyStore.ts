@@ -3,6 +3,7 @@ import {
   User,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  signInWithCustomToken,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -449,6 +450,25 @@ export function useFahhemnyStore() {
     setQuizAttempts([]);
     setHomeworkList([]);
     setRoute('onboarding');
+  };
+
+  const enterWhatsappVerifiedSession = async (firebaseCustomToken: string) => {
+    setAuthError(null);
+    setAuthBusy(true);
+    setIsDemoMode(false);
+    setEmailSessionToken(null);
+    try {
+      await signInWithCustomToken(auth, firebaseCustomToken);
+    } catch (error) {
+      console.error('WhatsApp Firebase sign-in failed:', error instanceof Error ? error.message : 'unknown error');
+      setAuthError(
+        language === 'ar'
+          ? 'تم التحقق من رقم واتساب، لكن تعذر إنشاء جلسة Firebase. تحقق من إعدادات Firebase Admin.'
+          : 'WhatsApp was verified, but Firebase could not create a session. Check Firebase Admin configuration.',
+      );
+    } finally {
+      setAuthBusy(false);
+    }
   };
 
   const logout = async () => {
@@ -1112,6 +1132,7 @@ export function useFahhemnyStore() {
     signInWithGoogle,
     enterDemoMode,
     enterEmailVerifiedSession,
+    enterWhatsappVerifiedSession,
     logout,
     bootstrapAdminPasscode,
     loginWithAdminPasscode,

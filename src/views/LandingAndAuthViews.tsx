@@ -289,6 +289,7 @@ interface AuthViewProps {
   authError: string | null;
   onGoogleSignIn: () => void;
   onEmailVerifiedSignIn: (email: string, sessionToken: string, firebasePassword?: string) => void;
+  onPhoneVerifiedSignIn: (firebaseCustomToken: string) => Promise<void>;
   onEnterDemo: () => void;
   onNavigate: (r: AppRoute) => void;
 }
@@ -300,6 +301,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
   authError,
   onGoogleSignIn,
   onEmailVerifiedSignIn,
+  onPhoneVerifiedSignIn,
   onEnterDemo,
   onNavigate,
 }) => {
@@ -308,6 +310,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
   const [otpInput, setOtpInput] = useState('');
   const [otpSentTo, setOtpSentTo] = useState<string | null>(null);
   const [otpChallenge, setOtpChallenge] = useState<string | null>(null);
+  const [whatsappOtpSentTo, setWhatsappOtpSentTo] = useState<string | null>(null);
+  const [whatsappOtpChallengeId, setWhatsappOtpChallengeId] = useState<string | null>(null);
   const [emailBusy, setEmailBusy] = useState(false);
   const [phoneInput, setPhoneInput] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
@@ -393,32 +397,51 @@ export const AuthView: React.FC<AuthViewProps> = ({
     if (!systemHealth.whatsappConfigured) {
       setNotice(
         language === 'ar'
-          ? 'يتطلب التحقق عبر واتساب ربط واجهة WhatsApp Business API الرسمية واعتماد الرقم المرسل.'
-          : 'WhatsApp OTP requires official WhatsApp Business API credentials and sender approval.',
+          ? 'يتطلب OTP إعداد بيانات واتساب وقالب Authentication معتمداً وحساب Firebase Admin على الخادم.'
+          : 'WhatsApp OTP requires WhatsApp credentials, an approved Authentication template, and Firebase Admin server storage.',
       );
       return;
     }
     setEmailBusy(true);
     try {
-      const res = await fetch('/api/auth/whatsapp/send-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: phoneInput.trim() }),
-      });
+      const verifying = Boolean(whatsappOtpSentTo);
+      const res = await fetch(
+        verifying ? '/api/auth/whatsapp/verify-otp' : '/api/auth/whatsapp/send-otp',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(
+            verifying
+              ? { phone: whatsappOtpSentTo, challengeId: whatsappOtpChallengeId, code: otpInput.trim() }
+              : { phone: phoneInput.trim() },
+          ),
+        },
+      );
       const data = await res.json();
-      if (!res.ok || !data.testMessage) {
+      if (!res.ok || (verifying && !data.verified)) {
         setErrorBox(
           language === 'ar'
-            ? data.error || 'تعذر إرسال رسالة الاختبار.'
-            : data.errorEn || data.error || 'Could not send the test message.',
+            ? data.error || 'تعذر إكمال التحقق عبر واتساب.'
+            : data.errorEn || data.error || 'Could not complete WhatsApp verification.',
         );
         return;
       }
-      setNotice(
-        language === 'ar'
-          ? `قبلت Meta رسالة الاختبار hello_world (معرّف الرسالة: ${data.messageId}). هذا اختبار إرسال فقط ولا يسجّل الدخول.`
-          : `Meta accepted the hello_world test message (message ID: ${data.messageId}). This only tests delivery and does not sign you in.`,
-      );
+      if (verifying) {
+        if (typeof data.firebaseCustomToken !== 'string') {
+          setErrorBox(language === 'ar' ? 'لم يُنشئ الخادم جلسة Firebase.' : 'The server did not create a Firebase session.');
+          return;
+        }
+        await onPhoneVerifiedSignIn(data.firebaseCustomToken);
+      } else {
+        setWhatsappOtpSentTo(data.phone);
+        setWhatsappOtpChallengeId(data.challengeId);
+        setOtpInput('');
+        setNotice(
+          language === 'ar'
+            ? `قبلت Meta طلب إرسال الرمز (معرّف الرسالة: ${data.messageId}). إذا لم يصلك الرمز، تحقق من حالة التسليم في WhatsApp Manager.`
+            : `Meta accepted the OTP request (message ID: ${data.messageId}). If it does not arrive, check delivery status in WhatsApp Manager.`,
+        );
+      }
     } catch {
       setErrorBox(language === 'ar' ? 'تعذر الاتصال بخدمة واتساب.' : 'Could not reach WhatsApp.');
     } finally {
@@ -697,11 +720,11 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 <span>
                   {systemHealth.whatsappConfigured
                     ? language === 'ar'
-                      ? 'إرسال تجريبي لقالب hello_world المتاح في حساب Meta. هذا القالب لا يرسل رمز OTP ولا يتيح تسجيل الدخول.'
-                      : 'Sends the available hello_world test template. It contains no OTP and cannot be used to sign in.'
+                      ? 'سيُرسل رمز OTP عبر قالب Authentication من نوع Copy Code معتمد من Meta إلى رقمك.'
+                      : 'An OTP will be sent to your number using a Meta-approved Copy Code Authentication template.'
                     : language === 'ar'
-                      ? 'يتطلب التحقق عبر واتساب ربط WhatsApp Business API رسمياً واعتماد الرقم المرسل. لا نحاكي الإرسال بدون اعتماد.'
-                      : 'Requires official WhatsApp Business API credentials and sender approval.'}
+                      ? 'يتطلب حساب WhatsApp Business إنتاجياً وقالب Authentication معتمداً وإعداد Firebase Admin وSESSION_SECRET.'
+                      : 'Requires a production WhatsApp Business account, an approved Authentication template, Firebase Admin, and SESSION_SECRET.'}
                 </span>
               </div>
               <div>
@@ -715,9 +738,44 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   value={phoneInput}
                   onChange={(e) => setPhoneInput(e.target.value)}
                   placeholder="+20 10XXXXXXXX"
+                  disabled={Boolean(whatsappOtpSentTo)}
                   className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                 />
               </div>
+              {whatsappOtpSentTo && (
+                <>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                      {language === 'ar' ? 'رمز التحقق' : 'Verification code'}
+                    </label>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      maxLength={6}
+                      required
+                      dir="ltr"
+                      value={otpInput}
+                      onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      placeholder="123456"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-center tracking-[0.35em]"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setWhatsappOtpSentTo(null);
+                      setWhatsappOtpChallengeId(null);
+                      setOtpInput('');
+                      setNotice(null);
+                      setErrorBox(null);
+                    }}
+                    className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:underline"
+                  >
+                    {language === 'ar' ? 'تغيير رقم الهاتف' : 'Change phone number'}
+                  </button>
+                </>
+              )}
               <button
                 type="submit"
                 disabled={emailBusy}
@@ -725,7 +783,9 @@ export const AuthView: React.FC<AuthViewProps> = ({
               >
                 {emailBusy
                   ? language === 'ar' ? 'جارٍ التنفيذ...' : 'Please wait...'
-                  : language === 'ar' ? 'إرسال رسالة اختبار hello_world' : 'Send hello_world test message'}
+                  : whatsappOtpSentTo
+                    ? language === 'ar' ? 'تأكيد الرمز والدخول' : 'Verify code & sign in'
+                    : language === 'ar' ? 'إرسال رمز واتساب' : 'Send WhatsApp code'}
               </button>
             </form>
           )}

@@ -8,6 +8,8 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI, Type } from '@google/genai';
 import nodemailer from 'nodemailer';
+import whatsappSendOtpHandler from './api/auth/whatsapp-send-otp.ts';
+import whatsappVerifyOtpHandler from './api/auth/whatsapp-verify-otp.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -437,7 +439,14 @@ export async function createFahhemnyApp() {
       process.env.RESEND_API_KEY?.trim() ||
       (process.env.GMAIL_SMTP_USER?.trim() && process.env.GMAIL_SMTP_APP_PASSWORD?.trim()),
     );
-    const whatsappConfigured = Boolean(process.env.WHATSAPP_ACCESS_TOKEN?.trim() && process.env.WHATSAPP_PHONE_NUMBER_ID?.trim());
+    const whatsappConfigured = Boolean(
+      process.env.WHATSAPP_ACCESS_TOKEN?.trim() &&
+      process.env.WHATSAPP_PHONE_NUMBER_ID?.trim() &&
+      process.env.WHATSAPP_OTP_TEMPLATE_NAME?.trim() &&
+      process.env.WHATSAPP_OTP_TEMPLATE_NAME.trim().toLowerCase() !== 'hello_world' &&
+      process.env.SESSION_SECRET?.trim() &&
+      process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim(),
+    );
     const adminPasscodeConfigured = Boolean(process.env.ADMIN_PASSCODE?.trim() || claimedAdminCredential);
     res.json({
       ok: true,
@@ -771,107 +780,12 @@ export async function createFahhemnyApp() {
     });
   });
 
-  function normalizeWhatsAppPhone(raw: unknown): string | null {
-    if (typeof raw !== 'string') return null;
-    const digits = raw.replace(/[^0-9]/g, '');
-    if (!/^20\d{9,10}$/.test(digits) && !/^2\d{11,12}$/.test(digits)) return null;
-    return digits.startsWith('20') ? digits : `20${digits}`;
-  }
-
   app.post('/api/auth/whatsapp/send-otp', otpRateLimiter, async (req: Request, res: Response) => {
-    const accessToken = process.env.WHATSAPP_ACCESS_TOKEN?.trim();
-    const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
-    if (!accessToken || !phoneNumberId) {
-      return res.status(503).json({
-        error: 'لم يتم ضبط بيانات WhatsApp Business API بعد.',
-        errorEn: 'WhatsApp Business API is not configured.',
-      });
-    }
-    const phone = normalizeWhatsAppPhone(req.body?.phone);
-    if (!phone) {
-      return res.status(400).json({
-        error: 'أدخل رقم هاتف مصري صحيحاً يبدأ بـ +20.',
-        errorEn: 'Enter a valid Egyptian phone number starting with +20.',
-      });
-    }
-    const now = Date.now();
-    const existing = otpStore.get(`wa:${phone}`);
-    if (existing && now - existing.lastSentAt < OTP_RESEND_COOLDOWN_MS) {
-      const waitSec = Math.ceil((OTP_RESEND_COOLDOWN_MS - (now - existing.lastSentAt)) / 1000);
-      return res.status(429).json({
-        error: `انتظر ${waitSec} ثانية قبل طلب رمز جديد.`,
-        errorEn: `Wait ${waitSec}s before requesting another code.`,
-      });
-    }
-    const code = crypto.randomInt(100000, 1000000).toString();
-    try {
-      const waRes = await fetch(`https://graph.facebook.com/v22.0/${phoneNumberId}/messages`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          messaging_product: 'whatsapp',
-          to: phone,
-          type: 'text',
-          text: { preview_url: false, body: `رمز تحقق فهمني: ${code}\nصالح لمدة 10 دقائق ولا تشاركه مع أي شخص.` },
-        }),
-      });
-      if (!waRes.ok) {
-        const errorBody = await waRes.text().catch(() => '');
-        console.error('WhatsApp OTP rejected:', waRes.status, errorBody);
-        return res.status(502).json({
-          error: 'تعذر إرسال الرسالة عبر واتساب. تأكد من اعتماد الرقم الوجهة.',
-          errorEn: 'WhatsApp rejected the message. Verify sender and recipient approval.',
-        });
-      }
-      otpStore.set(`wa:${phone}`, {
-        codeHash: hashOtp(`wa:${phone}`, code),
-        expiresAt: now + OTP_TTL_MS,
-        attempts: 0,
-        lastSentAt: now,
-      });
-      return res.json({ ok: true, phone, expiresInSeconds: 600 });
-    } catch (err) {
-      console.error('WhatsApp OTP request failed:', err instanceof Error ? err.message : 'network error');
-      return res.status(502).json({
-        error: 'تعذر الاتصال بخدمة واتساب.',
-        errorEn: 'Could not reach WhatsApp.',
-      });
-    }
+    await whatsappSendOtpHandler(req, res);
   });
 
-  app.post('/api/auth/whatsapp/verify-otp', otpRateLimiter, (req: Request, res: Response) => {
-    const phone = normalizeWhatsAppPhone(req.body?.phone);
-    const code = typeof req.body?.code === 'string' ? req.body.code.trim() : '';
-    if (!phone || !/^\d{6}$/.test(code)) {
-      return res.status(400).json({ error: 'أدخل الرقم والرمز المكوّن من 6 أرقام.', errorEn: 'Enter the phone and 6-digit code.' });
-    }
-    const key = `wa:${phone}`;
-    const record = otpStore.get(key);
-    if (!record || Date.now() > record.expiresAt) {
-      otpStore.delete(key);
-      return res.status(400).json({ error: 'انتهت صلاحية الرمز.', errorEn: 'Verification code expired.' });
-    }
-    record.attempts += 1;
-    if (record.attempts > OTP_MAX_ATTEMPTS) {
-      otpStore.delete(key);
-      return res.status(429).json({ error: 'تم استنفاد المحاولات.', errorEn: 'Too many attempts.' });
-    }
-    const actualHex = hashOtp(key, code);
-    if (!crypto.timingSafeEqual(Buffer.from(actualHex, 'hex'), Buffer.from(record.codeHash, 'hex'))) {
-      return res.status(400).json({ error: 'رمز غير صحيح.', errorEn: 'Incorrect code.' });
-    }
-    otpStore.delete(key);
-    const virtualEmail = `${phone}@whatsapp.fahimny.local`;
-    return res.json({
-      ok: true,
-      verified: true,
-      email: virtualEmail,
-      sessionToken: signEmailSessionToken(virtualEmail),
-      firebasePassword: deriveFirebaseEmailPassword(virtualEmail),
-    });
+  app.post('/api/auth/whatsapp/verify-otp', otpRateLimiter, async (req: Request, res: Response) => {
+    await whatsappVerifyOtpHandler(req, res);
   });
 
   // 1. Step-by-step AI lesson explanation action

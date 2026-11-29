@@ -46,7 +46,8 @@ Configure secrets strictly in your platform **Secrets** panel or deployment envi
 |---|---|---|
 | `GEMINI_API_KEY` | Server-side Gemini AI explanations, tutor chat, homework review, and practice | Returns `503` honestly; static lessons, SVG diagrams, quizzes, and A4 sheets continue working |
 | `RESEND_API_KEY` + `EMAIL_FROM` | Transactional Email OTP verification (e.g. `EMAIL_FROM="فهمني <onboarding@resend.dev>"`) | UI displays configuration notice and never fakes email delivery |
-| `WHATSAPP_ACCESS_TOKEN` + `WHATSAPP_PHONE_NUMBER_ID` | Official WhatsApp Business API OTP delivery | UI displays Meta setup notice and never simulates WhatsApp messages |
+| `WHATSAPP_ACCESS_TOKEN` + `WHATSAPP_PHONE_NUMBER_ID` + `WHATSAPP_OTP_TEMPLATE_NAME` | WhatsApp Cloud API OTP using an approved copy-code Authentication template (`WHATSAPP_OTP_TEMPLATE_LANGUAGE`, default `en_US`); `hello_world` cannot deliver OTPs | UI reports WhatsApp unavailable unless all required secrets are set |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` + `SESSION_SECRET` | Secure Firestore-backed OTP verification and Firebase custom-token sign-in; service account needs Firestore access | OTP endpoints return `503`; no code is sent |
 | `VITE_FIREBASE_AUTH_DOMAIN` | Optional custom Firebase Auth domain after Hosting & OAuth Redirect URI setup | Defaults to `firebase-applet-config.json` `authDomain` |
 | `APP_URL` | Hosted application URL | Injected automatically by runtime |
 

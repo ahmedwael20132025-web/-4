@@ -1202,11 +1202,11 @@ export const AdminView: React.FC<AdminViewProps> = ({
           <div className={systemHealth.whatsappConfigured ? 'text-emerald-700 dark:text-emerald-400 font-semibold' : 'text-slate-500 dark:text-slate-400'}>
             {systemHealth.whatsappConfigured
               ? language === 'ar'
-                ? 'مُفعّل'
+                ? 'OTP متصل وقالب Authentication مضبوط'
                 : 'Configured'
               : language === 'ar'
-                ? 'بانتظار ربط حساب Meta'
-                : 'Requires Meta approval'}
+                ? 'يتطلب اعتماد قالب OTP وإعداد Firebase Admin'
+                : 'Requires an approved OTP template and Firebase Admin'}
           </div>
         </div>
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
@@ -1643,7 +1643,7 @@ export const PrivacyAndAboutView: React.FC<{
             Email OTP (RESEND_API_KEY): {systemHealth.emailConfigured ? 'Configured' : 'Requires transactional email provider credentials'}
           </li>
           <li>
-            WhatsApp OTP (WHATSAPP_ACCESS_TOKEN): {systemHealth.whatsappConfigured ? 'Configured' : 'Requires official WhatsApp Business API & sender approval'}
+            WhatsApp OTP: {systemHealth.whatsappConfigured ? 'Configured' : 'Requires an approved Authentication template, WhatsApp Business API, Firebase Admin, and SESSION_SECRET'}
           </li>
         </ul>
       </section>
