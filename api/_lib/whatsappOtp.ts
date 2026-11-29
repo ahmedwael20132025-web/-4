@@ -1,5 +1,4 @@
 import crypto from 'node:crypto';
-import { getAuth } from 'firebase-admin/auth';
 import type { Firestore } from 'firebase-admin/firestore';
 import { getOtpFirebaseApp } from './firebaseAdmin';
 
@@ -192,8 +191,9 @@ export async function verifyWhatsAppOtp(
 }
 
 export async function createVerifiedWhatsAppSession(phone: string) {
+  const { getAuth } = await import('firebase-admin/auth');
   const uid = `wa_${phone}`;
-  const firebaseCustomToken = await getAuth(getOtpFirebaseApp()).createCustomToken(uid, {
+  const firebaseCustomToken = await getAuth(await getOtpFirebaseApp()).createCustomToken(uid, {
     phone_verified: true,
   });
   return { firebaseCustomToken };

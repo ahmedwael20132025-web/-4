@@ -1,10 +1,10 @@
-import { cert, getApps, initializeApp, type App } from 'firebase-admin/app';
-import { getFirestore, type Firestore } from 'firebase-admin/firestore';
+import type { App } from 'firebase-admin/app';
+import type { Firestore } from 'firebase-admin/firestore';
 
 let firestore: Firestore | undefined;
 let firebaseApp: App | undefined;
 
-export function getOtpFirebaseApp(): App {
+export async function getOtpFirebaseApp(): Promise<App> {
   if (firebaseApp) return firebaseApp;
 
   const rawAccount = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
@@ -24,6 +24,7 @@ export function getOtpFirebaseApp(): App {
     throw new Error('Firebase service account JSON is missing required fields.');
   }
 
+  const { cert, getApps, initializeApp } = await import('firebase-admin/app');
   const appName = 'fahhemny-whatsapp-otp';
   firebaseApp = getApps().find((candidate) => candidate.name === appName) ?? initializeApp(
     {
@@ -39,8 +40,12 @@ export function getOtpFirebaseApp(): App {
   return firebaseApp;
 }
 
-export function getOtpFirestore(): Firestore {
+export async function getOtpFirestore(): Promise<Firestore> {
   if (firestore) return firestore;
-  firestore = getFirestore(getOtpFirebaseApp());
+  const [{ getFirestore }, app] = await Promise.all([
+    import('firebase-admin/firestore'),
+    getOtpFirebaseApp(),
+  ]);
+  firestore = getFirestore(app);
   return firestore;
 }

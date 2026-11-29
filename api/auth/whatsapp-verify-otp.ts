@@ -32,7 +32,7 @@ export default async function handler(req: any, res: any) {
 
   try {
     const secret = getWhatsAppSessionSecret();
-    const result = await verifyWhatsAppOtp(getOtpFirestore(), phone, challengeId, code, secret);
+    const result = await verifyWhatsAppOtp(await getOtpFirestore(), phone, challengeId, code, secret);
     if (result !== 'verified') {
       const responses = {
         incorrect: {

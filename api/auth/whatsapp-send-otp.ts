@@ -44,10 +44,10 @@ export default async function handler(req: any, res: any) {
   }
 
   let secret: string;
-  let db;
+  let db: Awaited<ReturnType<typeof getOtpFirestore>>;
   try {
     secret = getWhatsAppSessionSecret();
-    db = getOtpFirestore();
+    db = await getOtpFirestore();
   } catch (error) {
     console.error('WhatsApp OTP configuration error:', error instanceof Error ? error.message : 'unknown error');
     return res.status(503).json({
