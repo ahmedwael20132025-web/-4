@@ -1,5 +1,3 @@
-import crypto from 'node:crypto';
-
 async function readBody(req: any): Promise<Record<string, unknown>> {
   if (req.body && typeof req.body === 'object') return req.body;
   return new Promise((resolve) => {
@@ -25,15 +23,8 @@ export default async function handler(req: any, res: any) {
   if (!token || !phoneNumberId) {
     return res.status(503).json({ error: 'بيانات واتساب غير مضبوطة.', errorEn: 'WhatsApp credentials are not configured.' });
   }
-  const templateName = process.env.WHATSAPP_OTP_TEMPLATE_NAME?.trim();
-  if (!templateName) {
-    return res.status(503).json({
-      error: 'يلزم إعداد قالب تحقق OTP معتمد من Meta قبل الإرسال.',
-      errorEn: 'Configure an approved Meta authentication template before sending OTP messages.',
-    });
-  }
+  const templateName = 'hello_world';
   const templateLanguage = process.env.WHATSAPP_OTP_TEMPLATE_LANGUAGE?.trim() || 'en_US';
-  const code = crypto.randomInt(100000, 1000000).toString();
   try {
     const waResponse = await fetch(`https://graph.facebook.com/v22.0/${phoneNumberId}/messages`, {
       method: 'POST',
@@ -46,15 +37,6 @@ export default async function handler(req: any, res: any) {
         template: {
           name: templateName,
           language: { code: templateLanguage },
-          components: [
-            { type: 'body', parameters: [{ type: 'text', text: code }] },
-            {
-              type: 'button',
-              sub_type: 'url',
-              index: '0',
-              parameters: [{ type: 'text', text: code }],
-            },
-          ],
         },
       }),
     });
@@ -62,8 +44,8 @@ export default async function handler(req: any, res: any) {
       const detail = await waResponse.text().catch(() => '');
       console.error('WhatsApp send failed:', waResponse.status, detail);
       return res.status(502).json({
-        error: 'رفضت Meta إرسال الرمز. تحقق من اعتماد قالب OTP ورقم المستلم.',
-        errorEn: 'Meta rejected the OTP. Check that the authentication template and recipient are approved.',
+        error: 'رفضت Meta إرسال رسالة الاختبار. تحقق من رقم المستلم وإعدادات واتساب.',
+        errorEn: 'Meta rejected the test message. Check the recipient and WhatsApp configuration.',
       });
     }
     const result = await waResponse.json() as { messages?: Array<{ id?: string }> };
@@ -71,14 +53,11 @@ export default async function handler(req: any, res: any) {
     if (!messageId) {
       console.error('WhatsApp send returned no message ID:', JSON.stringify(result));
       return res.status(502).json({
-        error: 'لم تؤكد Meta قبول رسالة التحقق.',
-        errorEn: 'Meta did not confirm acceptance of the verification message.',
+        error: 'لم تؤكد Meta قبول رسالة الاختبار.',
+        errorEn: 'Meta did not confirm acceptance of the test message.',
       });
     }
-    const secret = process.env.SESSION_SECRET?.trim() || token;
-    const payload = Buffer.from(JSON.stringify({ phone, code, expiresAt: Date.now() + 600000 })).toString('base64url');
-    const signature = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
-    return res.status(200).json({ ok: true, phone, messageId, expiresInSeconds: 600, challenge: `${payload}.${signature}` });
+    return res.status(200).json({ ok: true, testMessage: true, phone, messageId, templateName });
   } catch (error) {
     console.error('WhatsApp request failed:', error instanceof Error ? error.message : 'network error');
     return res.status(502).json({ error: 'تعذر الاتصال بخدمة واتساب.', errorEn: 'Could not reach WhatsApp.' });

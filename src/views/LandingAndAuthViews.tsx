@@ -419,6 +419,14 @@ export const AuthView: React.FC<AuthViewProps> = ({
         return;
       }
       if (!whatsappOtpSentTo) {
+        if (data.testMessage) {
+          setNotice(
+            language === 'ar'
+              ? `قبلت Meta رسالة الاختبار hello_world (معرّف الرسالة: ${data.messageId}). هذا القالب لا يحتوي رمز تحقق ولا يسجّل الدخول.`
+              : `Meta accepted the hello_world test message (message ID: ${data.messageId}). This template has no verification code and cannot sign you in.`,
+          );
+          return;
+        }
         setWhatsappOtpSentTo(data.phone);
         setWhatsappOtpChallenge(data.challenge || null);
         setOtpInput('');
@@ -708,8 +716,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 <span>
                   {systemHealth.whatsappConfigured
                     ? language === 'ar'
-                      ? 'يتطلب الإرسال قالب تحقق OTP معتمداً من Meta، مع إضافة رقمك كمستلم تجريبي عند استخدام رقم تجريبي.'
-                      : 'Sending requires a Meta-approved authentication template; test numbers also require an allowed recipient.'
+                      ? 'إرسال تجريبي لقالب hello_world المتاح في حساب Meta. هذا القالب لا يرسل رمز OTP ولا يتيح تسجيل الدخول.'
+                      : 'Sends the available hello_world test template. It contains no OTP and cannot be used to sign in.'
                     : language === 'ar'
                       ? 'يتطلب التحقق عبر واتساب ربط WhatsApp Business API رسمياً واعتماد الرقم المرسل. لا نحاكي الإرسال بدون اعتماد.'
                       : 'Requires official WhatsApp Business API credentials and sender approval.'}
@@ -757,7 +765,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   ? language === 'ar' ? 'جارٍ التنفيذ...' : 'Please wait...'
                   : whatsappOtpSentTo
                     ? language === 'ar' ? 'تأكيد الدخول' : 'Verify & Continue'
-                    : language === 'ar' ? 'إرسال رمز واتساب' : 'Send WhatsApp Code'}
+                  : language === 'ar' ? 'إرسال رسالة اختبار hello_world' : 'Send hello_world test message'}
               </button>
             </form>
           )}
