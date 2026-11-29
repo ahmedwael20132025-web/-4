@@ -308,8 +308,6 @@ export const AuthView: React.FC<AuthViewProps> = ({
   const [otpInput, setOtpInput] = useState('');
   const [otpSentTo, setOtpSentTo] = useState<string | null>(null);
   const [otpChallenge, setOtpChallenge] = useState<string | null>(null);
-  const [whatsappOtpSentTo, setWhatsappOtpSentTo] = useState<string | null>(null);
-  const [whatsappOtpChallenge, setWhatsappOtpChallenge] = useState<string | null>(null);
   const [emailBusy, setEmailBusy] = useState(false);
   const [phoneInput, setPhoneInput] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
@@ -402,42 +400,25 @@ export const AuthView: React.FC<AuthViewProps> = ({
     }
     setEmailBusy(true);
     try {
-      const endpoint = whatsappOtpSentTo
-        ? '/api/auth/whatsapp/verify-otp'
-        : '/api/auth/whatsapp/send-otp';
-      const body = whatsappOtpSentTo
-        ? { challenge: whatsappOtpChallenge, code: otpInput.trim() }
-        : { phone: phoneInput.trim() };
-      const res = await fetch(endpoint, {
+      const res = await fetch('/api/auth/whatsapp/send-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        body: JSON.stringify({ phone: phoneInput.trim() }),
       });
       const data = await res.json();
-      if (!res.ok || (whatsappOtpSentTo && !data.verified)) {
-        setErrorBox(language === 'ar' ? data.error : data.errorEn || data.error);
+      if (!res.ok || !data.testMessage) {
+        setErrorBox(
+          language === 'ar'
+            ? data.error || 'تعذر إرسال رسالة الاختبار.'
+            : data.errorEn || data.error || 'Could not send the test message.',
+        );
         return;
       }
-      if (!whatsappOtpSentTo) {
-        if (data.testMessage) {
-          setNotice(
-            language === 'ar'
-              ? `قبلت Meta رسالة الاختبار hello_world (معرّف الرسالة: ${data.messageId}). هذا القالب لا يحتوي رمز تحقق ولا يسجّل الدخول.`
-              : `Meta accepted the hello_world test message (message ID: ${data.messageId}). This template has no verification code and cannot sign you in.`,
-          );
-          return;
-        }
-        setWhatsappOtpSentTo(data.phone);
-        setWhatsappOtpChallenge(data.challenge || null);
-        setOtpInput('');
-        setNotice(
-          language === 'ar'
-            ? 'قبلت Meta طلب إرسال الرمز. تحقق من وصوله؛ قبول الطلب لا يؤكد التسليم.'
-            : 'Meta accepted the OTP request. Check your WhatsApp; acceptance does not confirm delivery.',
-        );
-      } else {
-        onEmailVerifiedSignIn(data.email, data.sessionToken, data.firebasePassword);
-      }
+      setNotice(
+        language === 'ar'
+          ? `قبلت Meta رسالة الاختبار hello_world (معرّف الرسالة: ${data.messageId}). هذا اختبار إرسال فقط ولا يسجّل الدخول.`
+          : `Meta accepted the hello_world test message (message ID: ${data.messageId}). This only tests delivery and does not sign you in.`,
+      );
     } catch {
       setErrorBox(language === 'ar' ? 'تعذر الاتصال بخدمة واتساب.' : 'Could not reach WhatsApp.');
     } finally {
@@ -734,28 +715,9 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   value={phoneInput}
                   onChange={(e) => setPhoneInput(e.target.value)}
                   placeholder="+20 10XXXXXXXX"
-                  disabled={Boolean(whatsappOtpSentTo)}
                   className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                 />
               </div>
-              {whatsappOtpSentTo && (
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                    {language === 'ar' ? 'رمز التحقق' : 'Verification Code'}
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    required
-                    dir="ltr"
-                    value={otpInput}
-                    onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    placeholder="123456"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-center tracking-[0.35em]"
-                  />
-                </div>
-              )}
               <button
                 type="submit"
                 disabled={emailBusy}
@@ -763,8 +725,6 @@ export const AuthView: React.FC<AuthViewProps> = ({
               >
                 {emailBusy
                   ? language === 'ar' ? 'جارٍ التنفيذ...' : 'Please wait...'
-                  : whatsappOtpSentTo
-                    ? language === 'ar' ? 'تأكيد الدخول' : 'Verify & Continue'
                   : language === 'ar' ? 'إرسال رسالة اختبار hello_world' : 'Send hello_world test message'}
               </button>
             </form>

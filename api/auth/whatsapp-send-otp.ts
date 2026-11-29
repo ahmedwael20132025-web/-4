@@ -24,7 +24,7 @@ export default async function handler(req: any, res: any) {
     return res.status(503).json({ error: 'بيانات واتساب غير مضبوطة.', errorEn: 'WhatsApp credentials are not configured.' });
   }
   const templateName = 'hello_world';
-  const templateLanguage = process.env.WHATSAPP_OTP_TEMPLATE_LANGUAGE?.trim() || 'en_US';
+  const templateLanguage = 'en_US';
   try {
     const waResponse = await fetch(`https://graph.facebook.com/v22.0/${phoneNumberId}/messages`, {
       method: 'POST',
