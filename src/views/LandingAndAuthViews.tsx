@@ -422,7 +422,11 @@ export const AuthView: React.FC<AuthViewProps> = ({
         setWhatsappOtpSentTo(data.phone);
         setWhatsappOtpChallenge(data.challenge || null);
         setOtpInput('');
-        setNotice(language === 'ar' ? 'تم إرسال رمز التحقق إلى واتساب.' : 'A verification code was sent by WhatsApp.');
+        setNotice(
+          language === 'ar'
+            ? 'قبلت Meta طلب إرسال الرمز. تحقق من وصوله؛ قبول الطلب لا يؤكد التسليم.'
+            : 'Meta accepted the OTP request. Check your WhatsApp; acceptance does not confirm delivery.',
+        );
       } else {
         onEmailVerifiedSignIn(data.email, data.sessionToken, data.firebasePassword);
       }
@@ -704,8 +708,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 <span>
                   {systemHealth.whatsappConfigured
                     ? language === 'ar'
-                      ? 'واجهة واتساب الرسمية مضبوطة.'
-                      : 'WhatsApp Business provider configured.'
+                      ? 'يتطلب الإرسال قالب تحقق OTP معتمداً من Meta، مع إضافة رقمك كمستلم تجريبي عند استخدام رقم تجريبي.'
+                      : 'Sending requires a Meta-approved authentication template; test numbers also require an allowed recipient.'
                     : language === 'ar'
                       ? 'يتطلب التحقق عبر واتساب ربط WhatsApp Business API رسمياً واعتماد الرقم المرسل. لا نحاكي الإرسال بدون اعتماد.'
                       : 'Requires official WhatsApp Business API credentials and sender approval.'}
