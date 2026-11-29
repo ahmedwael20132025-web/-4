@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { Firestore } from 'firebase-admin/firestore';
-import { getOtpFirebaseApp } from './firebaseAdmin';
+import { getOtpFirebaseApp } from './firebaseAdmin.js';
 
 export const WHATSAPP_OTP_TTL_MS = 10 * 60 * 1000;
 const PHONE_RESEND_COOLDOWN_MS = 60 * 1000;

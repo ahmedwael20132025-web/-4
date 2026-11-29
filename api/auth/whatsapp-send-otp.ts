@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { getOtpFirestore } from '../_lib/firebaseAdmin';
+import { getOtpFirestore } from '../_lib/firebaseAdmin.js';
 import {
   createAuthenticationTemplatePayload,
   discardWhatsAppOtp,
@@ -8,7 +8,7 @@ import {
   reserveWhatsAppOtp,
   WhatsAppOtpStoreError,
   WHATSAPP_OTP_TTL_MS,
-} from '../_lib/whatsappOtp';
+} from '../_lib/whatsappOtp.js';
 
 async function readBody(req: any): Promise<Record<string, unknown>> {
   if (req.body && typeof req.body === 'object') return req.body;
