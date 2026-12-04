@@ -274,6 +274,16 @@ export const TutorChatView: React.FC<TutorChatViewProps> = ({
             </div>
           ))
         )}
+        {sending && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="me-auto inline-flex items-center gap-2 rounded-2xl bg-slate-100 px-3.5 py-3 text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+          >
+            <span className="h-2 w-2 rounded-full bg-teal-600 animate-pulse" />
+            {language === 'ar' ? 'أجهّز إجابة مختصرة على سؤالك...' : 'Preparing a concise answer...'}
+          </div>
+        )}
       </div>
 
       {errorMsg && (
