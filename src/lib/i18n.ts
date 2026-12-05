@@ -34,6 +34,12 @@ export const SUBJECT_META: Record<
     accent: 'text-rose-700 dark:text-rose-300',
     softBg: 'bg-rose-50 dark:bg-rose-950/40',
   },
+  programming: {
+    nameAr: 'البرمجة',
+    nameEn: 'Programming',
+    accent: 'text-violet-700 dark:text-violet-300',
+    softBg: 'bg-violet-50 dark:bg-violet-950/40',
+  },
 };
 
 export function getApplicableSubjects(grade: number): SubjectId[] {

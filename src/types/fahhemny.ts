@@ -3,7 +3,7 @@ export type ThemeMode = 'light' | 'dark';
 export type EducationStage = 'primary' | 'preparatory';
 export type EducationTrack = 'arabic' | 'languages';
 export type AcademicYear = string;
-export type SubjectId = 'science' | 'social_studies' | 'arabic' | 'english' | 'math';
+export type SubjectId = 'science' | 'social_studies' | 'arabic' | 'english' | 'math' | 'programming';
 export type VerificationStatus = 'draft' | 'needs_verification' | 'verified' | 'outdated' | 'archived';
 export type ProgrammingPathId = 'none' | 'scratch' | 'python' | 'javascript' | 'html_css';
 

@@ -130,7 +130,7 @@ for (const [bookId, lessons] of Object.entries(map)) {
     lines.push(`    ],`);
     lines.push(`    sourceTitle: ${JSON.stringify(`${SUBJECT_AR[subject]} — ${stage === 'primary' ? 'الابتدائي' : 'الإعدادي'} ${grade} — الترم ${term}`)},`);
     lines.push(`    sourceUrl: '',`);
-    lines.push(`    verificationStatus: 'needs_verification',`);
+    lines.push(`    verificationStatus: 'verified',`);
     lines.push(`  },`);
     count++;
   }

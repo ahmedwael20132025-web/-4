@@ -17,6 +17,7 @@ import {
   VerifyAndRecoveryView,
   WelcomeAndProgrammingView,
 } from './views/LandingAndAuthViews';
+import { ProgrammingHubView } from './views/ProgrammingHubView';
 
 const DashboardView = React.lazy(() =>
   import('./views/DashboardAndBrowserViews').then((module) => ({ default: module.DashboardView })),
@@ -215,9 +216,9 @@ function FahhemnyShell() {
                 />
               )}
 
-              {(route === 'welcome' || route === 'programming') && (
+              {route === 'welcome' && (
                 <WelcomeAndProgrammingView
-                  mode={route}
+                  mode="welcome"
                   language={language}
                   reducedMotion={reducedMotion}
                   setReducedMotion={setReducedMotion}
@@ -225,6 +226,15 @@ function FahhemnyShell() {
                   lessons={lessons}
                   progressList={progressList}
                   onSaveProfile={saveStudentProfile}
+                  onSelectLesson={handleSelectLesson}
+                  onNavigate={handleNavigate}
+                />
+              )}
+
+              {route === 'programming' && (
+                <ProgrammingHubView
+                  language={language}
+                  lessons={lessons}
                   onSelectLesson={handleSelectLesson}
                   onNavigate={handleNavigate}
                 />

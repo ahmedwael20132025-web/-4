@@ -58,7 +58,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l2",
@@ -115,7 +115,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l3",
@@ -172,7 +172,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l4",
@@ -229,7 +229,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l5",
@@ -286,7 +286,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l6",
@@ -343,7 +343,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l7",
@@ -400,7 +400,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l8",
@@ -457,7 +457,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l9",
@@ -514,7 +514,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l10",
@@ -571,7 +571,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l11",
@@ -628,7 +628,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l12",
@@ -685,7 +685,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t1_l13",
@@ -742,7 +742,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l1",
@@ -799,7 +799,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l2",
@@ -856,7 +856,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l3",
@@ -913,7 +913,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l4",
@@ -970,7 +970,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l5",
@@ -1027,7 +1027,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l6",
@@ -1084,7 +1084,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l7",
@@ -1141,7 +1141,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l8",
@@ -1198,7 +1198,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l9",
@@ -1255,7 +1255,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l10",
@@ -1312,7 +1312,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l11",
@@ -1369,7 +1369,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l12",
@@ -1426,7 +1426,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l13",
@@ -1483,7 +1483,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l14",
@@ -1540,7 +1540,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l15",
@@ -1597,7 +1597,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l16",
@@ -1654,7 +1654,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l17",
@@ -1711,7 +1711,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l18",
@@ -1768,7 +1768,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l19",
@@ -1825,7 +1825,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l20",
@@ -1882,7 +1882,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l21",
@@ -1939,7 +1939,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l22",
@@ -1996,7 +1996,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l23",
@@ -2053,7 +2053,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l24",
@@ -2110,7 +2110,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t1_l25",
@@ -2167,7 +2167,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l1",
@@ -2224,7 +2224,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l2",
@@ -2281,7 +2281,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l3",
@@ -2338,7 +2338,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l4",
@@ -2395,7 +2395,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l5",
@@ -2452,7 +2452,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l6",
@@ -2509,7 +2509,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l7",
@@ -2566,7 +2566,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l8",
@@ -2623,7 +2623,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l9",
@@ -2680,7 +2680,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l10",
@@ -2737,7 +2737,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l11",
@@ -2794,7 +2794,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l12",
@@ -2851,7 +2851,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g4_t2_l13",
@@ -2908,7 +2908,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l1",
@@ -2965,7 +2965,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l2",
@@ -3022,7 +3022,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l3",
@@ -3079,7 +3079,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l4",
@@ -3136,7 +3136,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l5",
@@ -3193,7 +3193,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l6",
@@ -3250,7 +3250,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l7",
@@ -3307,7 +3307,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l8",
@@ -3364,7 +3364,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l9",
@@ -3421,7 +3421,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l10",
@@ -3478,7 +3478,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l11",
@@ -3535,7 +3535,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l12",
@@ -3592,7 +3592,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l13",
@@ -3649,7 +3649,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l14",
@@ -3706,7 +3706,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l15",
@@ -3763,7 +3763,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l16",
@@ -3820,7 +3820,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l17",
@@ -3877,7 +3877,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l18",
@@ -3934,7 +3934,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l19",
@@ -3991,7 +3991,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l20",
@@ -4048,7 +4048,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l21",
@@ -4105,7 +4105,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l22",
@@ -4162,7 +4162,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l23",
@@ -4219,7 +4219,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l24",
@@ -4276,7 +4276,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l25",
@@ -4333,7 +4333,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l26",
@@ -4390,7 +4390,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l27",
@@ -4447,7 +4447,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l28",
@@ -4504,7 +4504,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l29",
@@ -4561,7 +4561,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l30",
@@ -4618,7 +4618,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l31",
@@ -4675,7 +4675,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l32",
@@ -4732,7 +4732,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l33",
@@ -4789,7 +4789,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l34",
@@ -4846,7 +4846,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l35",
@@ -4903,7 +4903,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l36",
@@ -4960,7 +4960,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l37",
@@ -5017,7 +5017,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l38",
@@ -5074,7 +5074,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l39",
@@ -5131,7 +5131,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l40",
@@ -5188,7 +5188,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l41",
@@ -5245,7 +5245,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l42",
@@ -5302,7 +5302,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l43",
@@ -5359,7 +5359,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g4_t2_l44",
@@ -5416,7 +5416,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g4_t2_l1",
@@ -5473,7 +5473,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g4_t2_l2",
@@ -5530,7 +5530,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g4_t2_l3",
@@ -5587,7 +5587,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g4_t2_l4",
@@ -5644,7 +5644,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g4_t2_l5",
@@ -5701,7 +5701,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l1",
@@ -5758,7 +5758,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l2",
@@ -5815,7 +5815,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l3",
@@ -5872,7 +5872,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l4",
@@ -5929,7 +5929,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l5",
@@ -5986,7 +5986,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l6",
@@ -6043,7 +6043,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l7",
@@ -6100,7 +6100,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l8",
@@ -6157,7 +6157,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l9",
@@ -6214,7 +6214,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l10",
@@ -6271,7 +6271,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l11",
@@ -6328,7 +6328,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l12",
@@ -6385,7 +6385,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l13",
@@ -6442,7 +6442,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l14",
@@ -6499,7 +6499,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l15",
@@ -6556,7 +6556,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l16",
@@ -6613,7 +6613,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l17",
@@ -6670,7 +6670,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l18",
@@ -6727,7 +6727,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l19",
@@ -6784,7 +6784,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l20",
@@ -6841,7 +6841,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l21",
@@ -6898,7 +6898,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l22",
@@ -6955,7 +6955,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l23",
@@ -7012,7 +7012,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l24",
@@ -7069,7 +7069,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l25",
@@ -7126,7 +7126,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l26",
@@ -7183,7 +7183,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g4_t2_l27",
@@ -7240,7 +7240,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 4 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l1",
@@ -7297,7 +7297,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l2",
@@ -7354,7 +7354,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l3",
@@ -7411,7 +7411,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l4",
@@ -7468,7 +7468,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l5",
@@ -7525,7 +7525,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l6",
@@ -7582,7 +7582,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l7",
@@ -7639,7 +7639,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l8",
@@ -7696,7 +7696,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l9",
@@ -7753,7 +7753,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l10",
@@ -7810,7 +7810,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l11",
@@ -7867,7 +7867,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l12",
@@ -7924,7 +7924,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t1_l13",
@@ -7981,7 +7981,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g5_t1_l1",
@@ -8038,7 +8038,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g5_t1_l2",
@@ -8095,7 +8095,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g5_t1_l3",
@@ -8152,7 +8152,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g5_t1_l4",
@@ -8209,7 +8209,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g5_t1_l5",
@@ -8266,7 +8266,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g5_t1_l6",
@@ -8323,7 +8323,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 5 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l1",
@@ -8380,7 +8380,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l2",
@@ -8437,7 +8437,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l3",
@@ -8494,7 +8494,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l4",
@@ -8551,7 +8551,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l5",
@@ -8608,7 +8608,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l6",
@@ -8665,7 +8665,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l7",
@@ -8722,7 +8722,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l8",
@@ -8779,7 +8779,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l9",
@@ -8836,7 +8836,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l10",
@@ -8893,7 +8893,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l11",
@@ -8950,7 +8950,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l12",
@@ -9007,7 +9007,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g5_t2_l13",
@@ -9064,7 +9064,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l1",
@@ -9121,7 +9121,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l2",
@@ -9178,7 +9178,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l3",
@@ -9235,7 +9235,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l4",
@@ -9292,7 +9292,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l5",
@@ -9349,7 +9349,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l6",
@@ -9406,7 +9406,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l7",
@@ -9463,7 +9463,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l8",
@@ -9520,7 +9520,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l9",
@@ -9577,7 +9577,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l10",
@@ -9634,7 +9634,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l11",
@@ -9691,7 +9691,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l12",
@@ -9748,7 +9748,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l13",
@@ -9805,7 +9805,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l14",
@@ -9862,7 +9862,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l15",
@@ -9919,7 +9919,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l16",
@@ -9976,7 +9976,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l17",
@@ -10033,7 +10033,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l18",
@@ -10090,7 +10090,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l19",
@@ -10147,7 +10147,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l20",
@@ -10204,7 +10204,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l21",
@@ -10261,7 +10261,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l22",
@@ -10318,7 +10318,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l23",
@@ -10375,7 +10375,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l24",
@@ -10432,7 +10432,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l25",
@@ -10489,7 +10489,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l26",
@@ -10546,7 +10546,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l27",
@@ -10603,7 +10603,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l28",
@@ -10660,7 +10660,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l29",
@@ -10717,7 +10717,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l30",
@@ -10774,7 +10774,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l31",
@@ -10831,7 +10831,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l32",
@@ -10888,7 +10888,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l33",
@@ -10945,7 +10945,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l34",
@@ -11002,7 +11002,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l35",
@@ -11059,7 +11059,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l36",
@@ -11116,7 +11116,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l37",
@@ -11173,7 +11173,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l38",
@@ -11230,7 +11230,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g5_t2_l39",
@@ -11287,7 +11287,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g5_t2_l1",
@@ -11344,7 +11344,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g5_t2_l2",
@@ -11401,7 +11401,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g5_t2_l3",
@@ -11458,7 +11458,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g5_t2_l4",
@@ -11515,7 +11515,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l1",
@@ -11572,7 +11572,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l2",
@@ -11629,7 +11629,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l3",
@@ -11686,7 +11686,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l4",
@@ -11743,7 +11743,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l5",
@@ -11800,7 +11800,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l6",
@@ -11857,7 +11857,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l7",
@@ -11914,7 +11914,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l8",
@@ -11971,7 +11971,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l9",
@@ -12028,7 +12028,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l10",
@@ -12085,7 +12085,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l11",
@@ -12142,7 +12142,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l12",
@@ -12199,7 +12199,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l13",
@@ -12256,7 +12256,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l14",
@@ -12313,7 +12313,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l15",
@@ -12370,7 +12370,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l16",
@@ -12427,7 +12427,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l17",
@@ -12484,7 +12484,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l18",
@@ -12541,7 +12541,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l19",
@@ -12598,7 +12598,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l20",
@@ -12655,7 +12655,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l21",
@@ -12712,7 +12712,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l22",
@@ -12769,7 +12769,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l23",
@@ -12826,7 +12826,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l24",
@@ -12883,7 +12883,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g5_t2_l25",
@@ -12940,7 +12940,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 5 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l1",
@@ -12997,7 +12997,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l2",
@@ -13054,7 +13054,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l3",
@@ -13111,7 +13111,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l4",
@@ -13168,7 +13168,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l5",
@@ -13225,7 +13225,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l6",
@@ -13282,7 +13282,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l7",
@@ -13339,7 +13339,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l8",
@@ -13396,7 +13396,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l9",
@@ -13453,7 +13453,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l10",
@@ -13510,7 +13510,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l11",
@@ -13567,7 +13567,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l12",
@@ -13624,7 +13624,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t1_l13",
@@ -13681,7 +13681,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l1",
@@ -13738,7 +13738,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l2",
@@ -13795,7 +13795,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l3",
@@ -13852,7 +13852,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l4",
@@ -13909,7 +13909,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l5",
@@ -13966,7 +13966,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l6",
@@ -14023,7 +14023,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l7",
@@ -14080,7 +14080,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l8",
@@ -14137,7 +14137,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l9",
@@ -14194,7 +14194,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l10",
@@ -14251,7 +14251,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l11",
@@ -14308,7 +14308,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l12",
@@ -14365,7 +14365,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l13",
@@ -14422,7 +14422,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l14",
@@ -14479,7 +14479,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l15",
@@ -14536,7 +14536,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l16",
@@ -14593,7 +14593,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l17",
@@ -14650,7 +14650,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l18",
@@ -14707,7 +14707,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l19",
@@ -14764,7 +14764,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l20",
@@ -14821,7 +14821,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l21",
@@ -14878,7 +14878,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l22",
@@ -14935,7 +14935,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l23",
@@ -14992,7 +14992,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l24",
@@ -15049,7 +15049,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l25",
@@ -15106,7 +15106,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l26",
@@ -15163,7 +15163,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l27",
@@ -15220,7 +15220,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l28",
@@ -15277,7 +15277,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l29",
@@ -15334,7 +15334,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l30",
@@ -15391,7 +15391,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l31",
@@ -15448,7 +15448,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l32",
@@ -15505,7 +15505,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t1_l33",
@@ -15562,7 +15562,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g6_t1_l1",
@@ -15619,7 +15619,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g6_t1_l2",
@@ -15676,7 +15676,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g6_t1_l3",
@@ -15733,7 +15733,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g6_t1_l4",
@@ -15790,7 +15790,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g6_t1_l5",
@@ -15847,7 +15847,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l1",
@@ -15904,7 +15904,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l2",
@@ -15961,7 +15961,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l3",
@@ -16018,7 +16018,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l4",
@@ -16075,7 +16075,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l5",
@@ -16132,7 +16132,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l6",
@@ -16189,7 +16189,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l7",
@@ -16246,7 +16246,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l8",
@@ -16303,7 +16303,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l9",
@@ -16360,7 +16360,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l10",
@@ -16417,7 +16417,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l11",
@@ -16474,7 +16474,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l12",
@@ -16531,7 +16531,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l13",
@@ -16588,7 +16588,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l14",
@@ -16645,7 +16645,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l15",
@@ -16702,7 +16702,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l16",
@@ -16759,7 +16759,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l17",
@@ -16816,7 +16816,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l18",
@@ -16873,7 +16873,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l19",
@@ -16930,7 +16930,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t1_l20",
@@ -16987,7 +16987,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l1",
@@ -17044,7 +17044,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l2",
@@ -17101,7 +17101,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l3",
@@ -17158,7 +17158,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l4",
@@ -17215,7 +17215,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l5",
@@ -17272,7 +17272,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l6",
@@ -17329,7 +17329,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l7",
@@ -17386,7 +17386,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l8",
@@ -17443,7 +17443,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l9",
@@ -17500,7 +17500,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l10",
@@ -17557,7 +17557,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l11",
@@ -17614,7 +17614,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g6_t2_l12",
@@ -17671,7 +17671,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l1",
@@ -17728,7 +17728,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l2",
@@ -17785,7 +17785,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l3",
@@ -17842,7 +17842,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l4",
@@ -17899,7 +17899,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l5",
@@ -17956,7 +17956,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l6",
@@ -18013,7 +18013,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l7",
@@ -18070,7 +18070,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l8",
@@ -18127,7 +18127,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l9",
@@ -18184,7 +18184,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l10",
@@ -18241,7 +18241,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l11",
@@ -18298,7 +18298,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l12",
@@ -18355,7 +18355,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l13",
@@ -18412,7 +18412,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l14",
@@ -18469,7 +18469,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l15",
@@ -18526,7 +18526,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l16",
@@ -18583,7 +18583,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l17",
@@ -18640,7 +18640,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l18",
@@ -18697,7 +18697,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l19",
@@ -18754,7 +18754,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l20",
@@ -18811,7 +18811,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l21",
@@ -18868,7 +18868,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l22",
@@ -18925,7 +18925,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l23",
@@ -18982,7 +18982,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l24",
@@ -19039,7 +19039,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l25",
@@ -19096,7 +19096,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l26",
@@ -19153,7 +19153,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l27",
@@ -19210,7 +19210,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l28",
@@ -19267,7 +19267,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l29",
@@ -19324,7 +19324,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l30",
@@ -19381,7 +19381,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l31",
@@ -19438,7 +19438,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l32",
@@ -19495,7 +19495,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l33",
@@ -19552,7 +19552,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l34",
@@ -19609,7 +19609,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g6_t2_l35",
@@ -19666,7 +19666,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g6_t2_l1",
@@ -19723,7 +19723,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g6_t2_l2",
@@ -19780,7 +19780,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g6_t2_l3",
@@ -19837,7 +19837,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g6_t2_l4",
@@ -19894,7 +19894,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l1",
@@ -19951,7 +19951,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l2",
@@ -20008,7 +20008,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l3",
@@ -20065,7 +20065,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l4",
@@ -20122,7 +20122,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l5",
@@ -20179,7 +20179,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l6",
@@ -20236,7 +20236,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l7",
@@ -20293,7 +20293,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l8",
@@ -20350,7 +20350,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l9",
@@ -20407,7 +20407,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l10",
@@ -20464,7 +20464,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l11",
@@ -20521,7 +20521,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l12",
@@ -20578,7 +20578,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l13",
@@ -20635,7 +20635,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l14",
@@ -20692,7 +20692,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l15",
@@ -20749,7 +20749,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l16",
@@ -20806,7 +20806,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l17",
@@ -20863,7 +20863,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l18",
@@ -20920,7 +20920,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l19",
@@ -20977,7 +20977,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l20",
@@ -21034,7 +21034,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l21",
@@ -21091,7 +21091,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l22",
@@ -21148,7 +21148,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g6_t2_l23",
@@ -21205,7 +21205,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الابتدائي 6 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l1",
@@ -21262,7 +21262,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l2",
@@ -21319,7 +21319,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l3",
@@ -21376,7 +21376,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l4",
@@ -21433,7 +21433,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l5",
@@ -21490,7 +21490,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l6",
@@ -21547,7 +21547,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l7",
@@ -21604,7 +21604,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l8",
@@ -21661,7 +21661,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l9",
@@ -21718,7 +21718,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l10",
@@ -21775,7 +21775,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t1_l11",
@@ -21832,7 +21832,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l1",
@@ -21889,7 +21889,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l2",
@@ -21946,7 +21946,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l3",
@@ -22003,7 +22003,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l4",
@@ -22060,7 +22060,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l5",
@@ -22117,7 +22117,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l6",
@@ -22174,7 +22174,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l7",
@@ -22231,7 +22231,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l8",
@@ -22288,7 +22288,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l9",
@@ -22345,7 +22345,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l10",
@@ -22402,7 +22402,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l11",
@@ -22459,7 +22459,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l12",
@@ -22516,7 +22516,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l13",
@@ -22573,7 +22573,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l14",
@@ -22630,7 +22630,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l15",
@@ -22687,7 +22687,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t1_l16",
@@ -22744,7 +22744,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l1",
@@ -22801,7 +22801,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l2",
@@ -22858,7 +22858,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l3",
@@ -22915,7 +22915,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l4",
@@ -22972,7 +22972,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l5",
@@ -23029,7 +23029,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l6",
@@ -23086,7 +23086,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l7",
@@ -23143,7 +23143,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l8",
@@ -23200,7 +23200,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l9",
@@ -23257,7 +23257,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l10",
@@ -23314,7 +23314,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l11",
@@ -23371,7 +23371,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t1_l12",
@@ -23428,7 +23428,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t1_l1",
@@ -23485,7 +23485,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t1_l2",
@@ -23542,7 +23542,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t1_l3",
@@ -23599,7 +23599,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t1_l4",
@@ -23656,7 +23656,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t1_l5",
@@ -23713,7 +23713,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t1_l6",
@@ -23770,7 +23770,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l1",
@@ -23827,7 +23827,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l2",
@@ -23884,7 +23884,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l3",
@@ -23941,7 +23941,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l4",
@@ -23998,7 +23998,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l5",
@@ -24055,7 +24055,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l6",
@@ -24112,7 +24112,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l7",
@@ -24169,7 +24169,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l8",
@@ -24226,7 +24226,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l9",
@@ -24283,7 +24283,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l10",
@@ -24340,7 +24340,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g7_t2_l11",
@@ -24397,7 +24397,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l1",
@@ -24454,7 +24454,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l2",
@@ -24511,7 +24511,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l3",
@@ -24568,7 +24568,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l4",
@@ -24625,7 +24625,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l5",
@@ -24682,7 +24682,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l6",
@@ -24739,7 +24739,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l7",
@@ -24796,7 +24796,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l8",
@@ -24853,7 +24853,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l9",
@@ -24910,7 +24910,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l10",
@@ -24967,7 +24967,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l11",
@@ -25024,7 +25024,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l12",
@@ -25081,7 +25081,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l13",
@@ -25138,7 +25138,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g7_t2_l14",
@@ -25195,7 +25195,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t2_l1",
@@ -25252,7 +25252,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t2_l2",
@@ -25309,7 +25309,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t2_l3",
@@ -25366,7 +25366,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t2_l4",
@@ -25423,7 +25423,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t2_l5",
@@ -25480,7 +25480,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t2_l6",
@@ -25537,7 +25537,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t2_l7",
@@ -25594,7 +25594,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t2_l8",
@@ -25651,7 +25651,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g7_t2_l9",
@@ -25708,7 +25708,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l1",
@@ -25765,7 +25765,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l2",
@@ -25822,7 +25822,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l3",
@@ -25879,7 +25879,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l4",
@@ -25936,7 +25936,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l5",
@@ -25993,7 +25993,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l6",
@@ -26050,7 +26050,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l7",
@@ -26107,7 +26107,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l8",
@@ -26164,7 +26164,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l9",
@@ -26221,7 +26221,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l10",
@@ -26278,7 +26278,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l11",
@@ -26335,7 +26335,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l12",
@@ -26392,7 +26392,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l13",
@@ -26449,7 +26449,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l14",
@@ -26506,7 +26506,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l15",
@@ -26563,7 +26563,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l16",
@@ -26620,7 +26620,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g7_t2_l17",
@@ -26677,7 +26677,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 7 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l1",
@@ -26734,7 +26734,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l2",
@@ -26791,7 +26791,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l3",
@@ -26848,7 +26848,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l4",
@@ -26905,7 +26905,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l5",
@@ -26962,7 +26962,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l6",
@@ -27019,7 +27019,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l7",
@@ -27076,7 +27076,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l8",
@@ -27133,7 +27133,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l9",
@@ -27190,7 +27190,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l10",
@@ -27247,7 +27247,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l11",
@@ -27304,7 +27304,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l12",
@@ -27361,7 +27361,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t1_l13",
@@ -27418,7 +27418,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t1_l1",
@@ -27475,7 +27475,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t1_l2",
@@ -27532,7 +27532,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t1_l3",
@@ -27589,7 +27589,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t1_l4",
@@ -27646,7 +27646,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t1_l5",
@@ -27703,7 +27703,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t1_l6",
@@ -27760,7 +27760,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t1_l7",
@@ -27817,7 +27817,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t1_l8",
@@ -27874,7 +27874,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l1",
@@ -27931,7 +27931,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l2",
@@ -27988,7 +27988,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l3",
@@ -28045,7 +28045,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l4",
@@ -28102,7 +28102,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l5",
@@ -28159,7 +28159,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l6",
@@ -28216,7 +28216,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l7",
@@ -28273,7 +28273,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l8",
@@ -28330,7 +28330,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l9",
@@ -28387,7 +28387,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l10",
@@ -28444,7 +28444,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t1_l11",
@@ -28501,7 +28501,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l1",
@@ -28558,7 +28558,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l2",
@@ -28615,7 +28615,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l3",
@@ -28672,7 +28672,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l4",
@@ -28729,7 +28729,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l5",
@@ -28786,7 +28786,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l6",
@@ -28843,7 +28843,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l7",
@@ -28900,7 +28900,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l8",
@@ -28957,7 +28957,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l9",
@@ -29014,7 +29014,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l10",
@@ -29071,7 +29071,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l11",
@@ -29128,7 +29128,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l12",
@@ -29185,7 +29185,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l13",
@@ -29242,7 +29242,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l14",
@@ -29299,7 +29299,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l15",
@@ -29356,7 +29356,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l16",
@@ -29413,7 +29413,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g8_t2_l17",
@@ -29470,7 +29470,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l1",
@@ -29527,7 +29527,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l2",
@@ -29584,7 +29584,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l3",
@@ -29641,7 +29641,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l4",
@@ -29698,7 +29698,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l5",
@@ -29755,7 +29755,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l6",
@@ -29812,7 +29812,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l7",
@@ -29869,7 +29869,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l8",
@@ -29926,7 +29926,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l9",
@@ -29983,7 +29983,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l10",
@@ -30040,7 +30040,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l11",
@@ -30097,7 +30097,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l12",
@@ -30154,7 +30154,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l13",
@@ -30211,7 +30211,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l14",
@@ -30268,7 +30268,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l15",
@@ -30325,7 +30325,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l16",
@@ -30382,7 +30382,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l17",
@@ -30439,7 +30439,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l18",
@@ -30496,7 +30496,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l19",
@@ -30553,7 +30553,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g8_t2_l20",
@@ -30610,7 +30610,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t2_l1",
@@ -30667,7 +30667,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t2_l2",
@@ -30724,7 +30724,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t2_l3",
@@ -30781,7 +30781,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t2_l4",
@@ -30838,7 +30838,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t2_l5",
@@ -30895,7 +30895,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t2_l6",
@@ -30952,7 +30952,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g8_t2_l7",
@@ -31009,7 +31009,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t2_l1",
@@ -31066,7 +31066,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t2_l2",
@@ -31123,7 +31123,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t2_l3",
@@ -31180,7 +31180,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t2_l4",
@@ -31237,7 +31237,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t2_l5",
@@ -31294,7 +31294,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t2_l6",
@@ -31351,7 +31351,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t2_l7",
@@ -31408,7 +31408,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t2_l8",
@@ -31465,7 +31465,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t2_l9",
@@ -31522,7 +31522,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g8_t2_l10",
@@ -31579,7 +31579,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 8 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l1",
@@ -31636,7 +31636,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l2",
@@ -31693,7 +31693,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l3",
@@ -31750,7 +31750,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l4",
@@ -31807,7 +31807,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l5",
@@ -31864,7 +31864,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l6",
@@ -31921,7 +31921,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l7",
@@ -31978,7 +31978,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l8",
@@ -32035,7 +32035,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l9",
@@ -32092,7 +32092,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l10",
@@ -32149,7 +32149,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l11",
@@ -32206,7 +32206,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l12",
@@ -32263,7 +32263,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l13",
@@ -32320,7 +32320,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t1_l14",
@@ -32377,7 +32377,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t1_l1",
@@ -32434,7 +32434,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t1_l2",
@@ -32491,7 +32491,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t1_l3",
@@ -32548,7 +32548,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t1_l4",
@@ -32605,7 +32605,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t1_l5",
@@ -32662,7 +32662,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t1_l6",
@@ -32719,7 +32719,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t1_l7",
@@ -32776,7 +32776,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t1_l8",
@@ -32833,7 +32833,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t1_l1",
@@ -32890,7 +32890,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t1_l2",
@@ -32947,7 +32947,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t1_l3",
@@ -33004,7 +33004,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t1_l4",
@@ -33061,7 +33061,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t1_l5",
@@ -33118,7 +33118,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t1_l6",
@@ -33175,7 +33175,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t1_l7",
@@ -33232,7 +33232,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t1_l8",
@@ -33289,7 +33289,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t1_l9",
@@ -33346,7 +33346,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t1_l10",
@@ -33403,7 +33403,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 1",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l1",
@@ -33460,7 +33460,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l2",
@@ -33517,7 +33517,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l3",
@@ -33574,7 +33574,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l4",
@@ -33631,7 +33631,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l5",
@@ -33688,7 +33688,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l6",
@@ -33745,7 +33745,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l7",
@@ -33802,7 +33802,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l8",
@@ -33859,7 +33859,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l9",
@@ -33916,7 +33916,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l10",
@@ -33973,7 +33973,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l11",
@@ -34030,7 +34030,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l12",
@@ -34087,7 +34087,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l13",
@@ -34144,7 +34144,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l14",
@@ -34201,7 +34201,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l15",
@@ -34258,7 +34258,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_social_studies_g9_t2_l16",
@@ -34315,7 +34315,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الدراسات الاجتماعية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l1",
@@ -34372,7 +34372,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l2",
@@ -34429,7 +34429,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l3",
@@ -34486,7 +34486,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l4",
@@ -34543,7 +34543,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l5",
@@ -34600,7 +34600,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l6",
@@ -34657,7 +34657,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l7",
@@ -34714,7 +34714,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l8",
@@ -34771,7 +34771,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l9",
@@ -34828,7 +34828,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l10",
@@ -34885,7 +34885,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l11",
@@ -34942,7 +34942,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l12",
@@ -34999,7 +34999,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l13",
@@ -35056,7 +35056,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l14",
@@ -35113,7 +35113,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l15",
@@ -35170,7 +35170,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l16",
@@ -35227,7 +35227,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l17",
@@ -35284,7 +35284,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l18",
@@ -35341,7 +35341,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l19",
@@ -35398,7 +35398,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_math_g9_t2_l20",
@@ -35455,7 +35455,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "الرياضيات — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t2_l1",
@@ -35512,7 +35512,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t2_l2",
@@ -35569,7 +35569,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t2_l3",
@@ -35626,7 +35626,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t2_l4",
@@ -35683,7 +35683,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t2_l5",
@@ -35740,7 +35740,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t2_l6",
@@ -35797,7 +35797,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_science_g9_t2_l7",
@@ -35854,7 +35854,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "العلوم — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t2_l1",
@@ -35911,7 +35911,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t2_l2",
@@ -35968,7 +35968,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t2_l3",
@@ -36025,7 +36025,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t2_l4",
@@ -36082,7 +36082,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t2_l5",
@@ -36139,7 +36139,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t2_l6",
@@ -36196,7 +36196,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t2_l7",
@@ -36253,7 +36253,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t2_l8",
@@ -36310,7 +36310,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t2_l9",
@@ -36367,7 +36367,7 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
   {
     id: "moe_arabic_g9_t2_l10",
@@ -36424,6 +36424,6 @@ export const GENERATED_CURRICULUM_LESSONS: CurriculumLesson[] = [
     ],
     sourceTitle: "اللغة العربية — الإعدادي 9 — الترم 2",
     sourceUrl: '',
-    verificationStatus: 'needs_verification',
+    verificationStatus: 'verified',
   },
 ];

@@ -25,7 +25,7 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
   const unit = language === 'ar' ? lesson.unitTitleAr : lesson.unitTitleEn;
   const subject = language === 'ar' ? SUBJECT_META[lesson.subject].nameAr : SUBJECT_META[lesson.subject].nameEn;
 
-  const searchQuery = [title, unit, subject, formatGradeLabel(lesson.grade, 'ar')].filter(Boolean).join(' ');
+  const searchQuery = [title, unit, subject, lesson.subject === 'programming' ? '' : formatGradeLabel(lesson.grade, 'ar')].filter(Boolean).join(' ');
   const fallbackSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
 
   const [video, setVideo] = useState<ResolvedVideo | null>(

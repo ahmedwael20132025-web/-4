@@ -49,6 +49,7 @@ import {
   testConnection,
 } from '../lib/firebase';
 import { GENERATED_CURRICULUM_LESSONS } from '../data/generatedCurriculum';
+import { PROGRAMMING_CURRICULUM_LESSONS } from '../data/programmingLessons';
 
 const ADMIN_BOOTSTRAP_EMAIL = 'mk1104239@gmail.com';
 
@@ -141,7 +142,10 @@ export function useFahhemnyStore() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const [lessons, setLessons] = useState<CurriculumLesson[]>(GENERATED_CURRICULUM_LESSONS);
+  const [lessons, setLessons] = useState<CurriculumLesson[]>([
+    ...GENERATED_CURRICULUM_LESSONS,
+    ...PROGRAMMING_CURRICULUM_LESSONS,
+  ]);
   const [customAcademicYears, setCustomAcademicYears] = useState<string[]>(['2026-2027', '2025-2026']);
   const [activeLessonId, setActiveLessonId] = useState<string>(
     GENERATED_CURRICULUM_LESSONS.length ? GENERATED_CURRICULUM_LESSONS[0].id : '',
