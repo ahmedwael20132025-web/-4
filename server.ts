@@ -434,7 +434,7 @@ function buildTutorSystemInstruction(params: {
 
 // ─── Automatic YouTube lesson videos (search → validate → cache → refresh) ───
 const LESSON_VIDEO_FILE = path.join(os.tmpdir(), 'fahhemny-lesson-videos.json');
-const LESSON_VIDEO_TTL_MS = 7 * 24 * 60 * 60 * 1000; // أسبوع
+const LESSON_VIDEO_TTL_MS = 12 * 60 * 60 * 1000; // 12 ساعة — أحدث فيديوهات
 const YOUTUBE_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const lessonVideoBuckets = new Map<string, number[]>();
@@ -507,7 +507,7 @@ async function isEmbeddableYouTube(videoId: string): Promise<{ title: string; au
 async function findLessonVideo(query: string): Promise<{ youtubeId: string; title: string; author?: string } | null> {
   try {
     const res = await fetch(
-      `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&hl=ar&gl=EG`,
+      `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&hl=ar&gl=EG&sp=CAI%3D`,
       {
         headers: { 'User-Agent': YOUTUBE_UA, 'Accept-Language': 'ar,en;q=0.8' },
         signal: AbortSignal.timeout(12000),

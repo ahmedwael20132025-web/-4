@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -106,6 +106,7 @@ export const StudyHubView: React.FC<StudyHubViewProps> = ({
 }) => {
   const grade = profile?.grade || 4;
   const selectedTerm = profile?.term || 1;
+  const track = profile?.track || 'arabic';
   const ArrowIcon = language === 'ar' ? ArrowLeft : ArrowRight;
   const BackIcon = language === 'ar' ? ArrowRight : ArrowLeft;
 
@@ -115,12 +116,20 @@ export const StudyHubView: React.FC<StudyHubViewProps> = ({
   const [subject, setSubject] = useState<SubjectId | null>(null);
   const [bookId, setBookId] = useState<string | null>(null);
   const [termFilter, setTermFilter] = useState<1 | 2>(selectedTerm);
+  // Keep the term filter in sync with the student's selected term at onboarding.
+  useEffect(() => {
+    setTermFilter(selectedTerm);
+  }, [selectedTerm]);
 
   const subjects = useMemo(() => {
     const applicable = getApplicableSubjects(grade);
-    const withLessons = applicable.filter((s) => lessons.some((l) => l.subject === s) || ministryBooks.some((b) => b.subject === s));
-    return withLessons.length > 0 ? withLessons : applicable;
-  }, [grade, lessons, ministryBooks]);
+    // Only subjects that belong to the student's own grade/track curriculum.
+    const withContent = applicable.filter((s) =>
+      ministryBooks.some((b) => b.subject === s && b.grade === grade) ||
+      lessons.some((l) => l.subject === s && l.grade === grade && (l.track === 'both' || l.track === track)),
+    );
+    return withContent.length > 0 ? withContent : applicable;
+  }, [grade, track, lessons, ministryBooks]);
 
   const allBooks = useMemo(() => {
     const list = subject ? buildSubjectBooks(lessons, subject, ministryBooks) : [];
