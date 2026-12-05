@@ -251,7 +251,7 @@ function crc32(buf: Buffer): number {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.aistudio', '.next', 'coverage']);
+const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.next', 'coverage']);
 const SKIP_FILES = new Set(['.env', '.env.local', '.env.production', '.env.development']);
 
 function collectProjectFiles(rootDir: string, currentDir = rootDir): Array<{ relPath: string; fullPath: string }> {
@@ -363,7 +363,7 @@ function getAiClient(): GoogleGenAI | null {
       timeout: GEMINI_REQUEST_TIMEOUT_MS,
       retryOptions: { attempts: 1 },
       headers: {
-        'User-Agent': 'aistudio-build',
+        'User-Agent': 'fahhemny-app',
       },
     },
   });

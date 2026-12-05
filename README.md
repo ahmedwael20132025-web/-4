@@ -47,7 +47,7 @@ Configure secrets strictly in your platform **Secrets** panel or deployment envi
 |---|---|---|
 | `GEMINI_API_KEY` | Server-side Gemini AI explanations, tutor chat, homework review, and practice | Returns `503` honestly; static lessons, SVG diagrams, quizzes, and A4 sheets continue working |
 | `RESEND_API_KEY` or `GMAIL_SMTP_USER` + `GMAIL_SMTP_APP_PASSWORD` | Real 6-digit Email OTP delivery | The Email OTP login option reports that email delivery is not configured |
-| `VITE_FIREBASE_AUTH_DOMAIN` | Optional custom Firebase Auth domain after Hosting & OAuth Redirect URI setup | Defaults to `firebase-applet-config.json` `authDomain` |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Optional custom Firebase Auth domain after Hosting & OAuth Redirect URI setup | Defaults to `firebase-config.json` `authDomain` |
 | `APP_URL` | Hosted application URL | Injected automatically by runtime |
 
 

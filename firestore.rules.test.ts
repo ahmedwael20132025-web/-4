@@ -19,7 +19,7 @@ assert.match(rulesText, /isValidId\(/, 'Path variable ID hardening must be activ
 assert.match(rulesText, /request\.time/, 'Server timestamp integrity must be enforced');
 assert.match(rulesText, /match \/quiz_attempts\/\{attemptId\}[\s\S]*allow update:\s*if false;/, 'quiz_attempts update must be false');
 
-// Verify all 10 blueprint collections have match blocks
+// Verify all 10 schema collections have match blocks
 const requiredCollections = [
   'admins',
   'users',
