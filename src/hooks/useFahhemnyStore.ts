@@ -371,6 +371,22 @@ export function useFahhemnyStore() {
         }
       }
       setFirebaseAdminFlag(adminFlag);
+      if (adminFlag) {
+        try {
+          const idToken = await user.getIdToken();
+          const sessRes = await fetch('/api/admin/firebase-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ idToken }),
+          });
+          const sessData = await sessRes.json().catch(() => null);
+          if (sessRes.ok && sessData?.token) {
+            setAdminSessionToken(sessData.token);
+          }
+        } catch {
+          // Ignore: passcode fallback remains available
+        }
+      }
       refreshCurriculumLessons(adminFlag);
 
       try {

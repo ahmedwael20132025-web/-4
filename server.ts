@@ -706,6 +706,54 @@ export async function createFahhemnyApp() {
     res.json(readRuntimeCurriculum());
   });
 
+  // Issue an admin session token for a verified Firebase (Google) admin without a passcode.
+  app.post('/api/admin/firebase-session', adminAuthRateLimiter, async (req: Request, res: Response) => {
+    const ADMIN_BOOTSTRAP_EMAIL = 'mk1104239@gmail.com';
+    const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID?.trim() || 'fahimny';
+    const idToken = typeof req.body?.idToken === 'string' ? req.body.idToken.trim() : '';
+    if (!idToken) {
+      return res.status(400).json({ error: 'Missing Firebase ID token.', errorEn: 'Missing Firebase ID token.' });
+    }
+    try {
+      const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
+      if (!verifyRes.ok) {
+        return res.status(401).json({ error: 'Invalid Firebase session.', errorEn: 'Invalid Firebase session.' });
+      }
+      const claims = (await verifyRes.json()) as Record<string, string>;
+      if (claims.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`) {
+        return res.status(401).json({ error: 'Invalid token issuer.', errorEn: 'Invalid token issuer.' });
+      }
+      if (claims.email_verified !== 'true') {
+        return res.status(401).json({ error: 'Email not verified.', errorEn: 'Email not verified.' });
+      }
+      const now = Math.floor(Date.now() / 1000);
+      if (Number(claims.exp || 0) <= now) {
+        return res.status(401).json({ error: 'Expired Firebase session.', errorEn: 'Expired Firebase session.' });
+      }
+      const uid = claims.sub || '';
+      const email = (claims.email || '').toLowerCase();
+      let isAdmin = email === ADMIN_BOOTSTRAP_EMAIL.toLowerCase();
+      if (!isAdmin && uid) {
+        try {
+          const fsRes = await fetch(
+            `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/admins/${uid}`,
+            { headers: { Authorization: `Bearer ${idToken}` } },
+          );
+          if (fsRes.ok) isAdmin = true;
+        } catch {
+          // Ignore Firestore lookup failure
+        }
+      }
+      if (!isAdmin) {
+        return res.status(403).json({ error: 'Not an admin account.', errorEn: 'Not an admin account.' });
+      }
+      const token = signAdminBearerToken();
+      return res.json({ ok: true, token, expiresInSeconds: Math.floor(ADMIN_TOKEN_TTL_MS / 1000) });
+    } catch {
+      return res.status(500).json({ error: 'تعذر التحقق من جلسة Firebase.', errorEn: 'Could not verify Firebase session.' });
+    }
+  });
+
   // Dedicated /admin portal authentication status
   app.get('/api/admin/auth-status', (_req: Request, res: Response) => {
     res.json({
