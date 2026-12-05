@@ -143,6 +143,12 @@ function FahhemnyShell() {
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
       <div className="min-h-screen flex flex-col bg-[#f6f7f9] dark:bg-[#070d19] text-slate-900 dark:text-slate-100">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-xl focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+        >
+          {language === 'ar' ? 'الانتقال إلى المحتوى الرئيسي' : 'Skip to main content'}
+        </a>
         <TopNav
           route={route}
           onNavigate={handleNavigate}
@@ -151,7 +157,7 @@ function FahhemnyShell() {
           isAdminUser={isAdminUser}
         />
 
-        <main className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
           <React.Suspense
             fallback={
               <div
@@ -443,6 +449,7 @@ function FahhemnyShell() {
                 type="button"
                 onClick={() => setLanguage(language === 'ar' ? 'en' : 'ar')}
                 className="inline-flex items-center gap-1 font-semibold text-slate-800 dark:text-slate-200 hover:underline"
+                aria-label={language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
               >
                 <Globe className="w-3.5 h-3.5" />
                 <span>{language === 'ar' ? 'English' : 'العربية'}</span>

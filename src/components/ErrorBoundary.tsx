@@ -29,7 +29,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6">
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6" role="alert" aria-live="assertive">
           <div className="max-w-lg w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center shadow-sm">
             <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">
               عذراً، واجه التطبيق مشكلة غير متوقعة

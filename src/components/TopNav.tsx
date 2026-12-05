@@ -47,7 +47,7 @@ export const TopNav: React.FC<TopNavProps> = ({
         </button>
 
         {/* Zone 2: 5 concise single-line text links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <nav aria-label={language === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'} className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
           {links.map((item) => {
             const active = route === item.id;
             return (
@@ -55,6 +55,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => handleGo(item.id)}
+                aria-current={active ? 'page' : undefined}
                 className={`whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors focus-visible:outline-2 focus-visible:outline-teal-600 ${
                   active
                     ? 'border-teal-700 text-teal-800 dark:text-teal-300 dark:border-teal-400 font-bold'
@@ -82,6 +83,8 @@ export const TopNav: React.FC<TopNavProps> = ({
             onClick={() => setMobileOpen((o) => !o)}
             className="md:hidden p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
             aria-label={language === 'ar' ? 'فتح القائمة' : 'Toggle menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -90,7 +93,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070d19] px-4 py-3 space-y-1">
+        <div id="mobile-navigation" role="navigation" aria-label={language === 'ar' ? 'القائمة mobile' : 'Mobile navigation'} className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070d19] px-4 py-3 space-y-1">
           {[
             ...links.filter((item) => item.id !== 'programming'),
             { id: 'homework' as AppRoute, label: t.navHomework },
