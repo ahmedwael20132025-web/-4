@@ -154,6 +154,7 @@ export function useFahhemnyStore() {
   const [systemHealth, setSystemHealth] = useState<SystemHealth>({
     ok: true,
     aiConfigured: false,
+    emailConfigured: false,
     adminPasscodeConfigured: false,
   });
   const [authBusy, setAuthBusy] = useState(false);
@@ -486,6 +487,34 @@ export function useFahhemnyStore() {
       if (code.includes('auth/user-not-found')) return 'لا يوجد حساب مسجل بهذا البريد الإلكتروني.';
       if (code.includes('auth/too-many-requests')) return 'طلبات كثيرة جداً. انتظر قليلاً ثم حاول مرة أخرى.';
       return 'تعذر إرسال رابط الاستعادة حالياً. حاول مرة أخرى.';
+    }
+  };
+
+  const enterEmailVerifiedSession = async (
+    email: string,
+    _sessionToken: string,
+    firebasePassword?: string,
+  ) => {
+    setIsDemoMode(false);
+    setAuthError(null);
+    setAuthBusy(true);
+    try {
+      if (firebasePassword) {
+        try {
+          await signInWithEmailAndPassword(auth, email, firebasePassword);
+        } catch {
+          await createUserWithEmailAndPassword(auth, email, firebasePassword);
+        }
+      }
+      setRoute('onboarding');
+    } catch (error) {
+      setAuthError(
+        error instanceof Error
+          ? 'تم التحقق من البريد، لكن تعذر إنشاء جلسة الدخول. تفعيل مزود البريد/كلمة المرور في Firebase مطلوب.'
+          : 'تعذر إنشاء جلسة الدخول بعد التحقق من البريد.',
+      );
+    } finally {
+      setAuthBusy(false);
     }
   };
 
@@ -1163,6 +1192,7 @@ export function useFahhemnyStore() {
     signUpWithEmail,
     signInWithEmail,
     resetPasswordByEmail,
+    enterEmailVerifiedSession,
     enterDemoMode,
     logout,
     bootstrapAdminPasscode,

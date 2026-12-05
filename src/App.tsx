@@ -88,6 +88,7 @@ function FahhemnyShell() {
     signUpWithEmail,
     signInWithEmail,
     resetPasswordByEmail,
+    enterEmailVerifiedSession,
     enterDemoMode,
     logout,
     bootstrapAdminPasscode,
@@ -184,6 +185,7 @@ function FahhemnyShell() {
               {route === 'auth' && (
                 <AuthView
                   language={language}
+                  systemHealth={systemHealth}
                   authBusy={authBusy}
                   authError={authError}
                   authNotice={authNotice}
@@ -191,6 +193,7 @@ function FahhemnyShell() {
                   onSignUpEmail={signUpWithEmail}
                   onSignInEmail={signInWithEmail}
                   onResetPassword={resetPasswordByEmail}
+                  onEmailVerifiedSignIn={enterEmailVerifiedSession}
                   onEnterDemo={enterDemoMode}
                   onNavigate={handleNavigate}
                 />

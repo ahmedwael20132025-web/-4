@@ -222,6 +222,7 @@ export interface AdminAuditLog {
 export interface SystemHealth {
   ok: boolean;
   aiConfigured: boolean;
+  emailConfigured: boolean;
   adminPasscodeConfigured?: boolean;
 }
 

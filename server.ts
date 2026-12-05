@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import nodemailer from 'nodemailer';
 import { ApiError, GoogleGenAI, Type, type GenerateContentParameters } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -24,6 +25,58 @@ const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX = 30;
 
 const SESSION_HMAC_SECRET = process.env.SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
+const otpBuckets = new Map<string, number[]>();
+const otpStore = new Map<
+  string,
+  { codeHash: string; expiresAt: number; attempts: number; lastSentAt: number }
+>();
+const OTP_RATE_WINDOW_MS = 10 * 60 * 1000;
+const OTP_RATE_MAX = 8;
+const OTP_TTL_MS = 10 * 60 * 1000;
+const OTP_RESEND_COOLDOWN_MS = 45 * 1000;
+const OTP_MAX_ATTEMPTS = 5;
+
+function otpRateLimiter(req: Request, res: Response, next: NextFunction) {
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+  const timestamps = (otpBuckets.get(ip) || []).filter((t) => now - t < OTP_RATE_WINDOW_MS);
+  if (timestamps.length >= OTP_RATE_MAX) {
+    return res.status(429).json({
+      error: 'تم تجاوز محاولات التحقق المسموحة مؤقتاً. انتظر بضع دقائق وحاول مجدداً.',
+      errorEn: 'Too many verification attempts. Please wait a few minutes and try again.',
+    });
+  }
+  timestamps.push(now);
+  otpBuckets.set(ip, timestamps);
+  next();
+}
+
+function normalizeValidEmail(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim().toLowerCase();
+  if (trimmed.length < 5 || trimmed.length > 254) return null;
+  if (/[\r\n]/.test(trimmed)) return null;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)) return null;
+  return trimmed;
+}
+
+function hashOtp(email: string, code: string): string {
+  return crypto.createHmac('sha256', SESSION_HMAC_SECRET).update(`${email}:${code}`).digest('hex');
+}
+
+function signEmailSessionToken(email: string): string {
+  const payload = Buffer.from(JSON.stringify({
+    email,
+    iat: Date.now(),
+    nonce: crypto.randomBytes(8).toString('hex'),
+  })).toString('base64url');
+  const signature = crypto.createHmac('sha256', SESSION_HMAC_SECRET).update(payload).digest('base64url');
+  return `${payload}.${signature}`;
+}
+
+function deriveFirebaseEmailPassword(email: string): string {
+  return crypto.createHmac('sha256', SESSION_HMAC_SECRET).update(`firebase:${email}`).digest('hex');
+}
 
 // ─── Dedicated Admin Portal Auth & Runtime Curriculum Store ──────────────────
 const adminAuthBuckets = new Map<string, number[]>();
@@ -403,10 +456,15 @@ export async function createFahhemnyApp() {
   // Health & provider configuration status (never exposes secrets)
   app.get('/api/health', (_req: Request, res: Response) => {
     const aiConfigured = Boolean(process.env.GEMINI_API_KEY?.trim() && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY');
+    const emailConfigured = Boolean(
+      process.env.RESEND_API_KEY?.trim() ||
+      (process.env.GMAIL_SMTP_USER?.trim() && process.env.GMAIL_SMTP_APP_PASSWORD?.trim()),
+    );
     const adminPasscodeConfigured = Boolean(process.env.ADMIN_PASSCODE?.trim() || claimedAdminCredential);
     res.json({
       ok: true,
       aiConfigured,
+      emailConfigured,
       adminPasscodeConfigured,
     });
   });
@@ -565,6 +623,139 @@ export async function createFahhemnyApp() {
         errorEn: 'Could not generate project ZIP archive.',
       });
     }
+  });
+
+  // Email OTP sign-in
+  app.post('/api/auth/email/send-otp', otpRateLimiter, async (req: Request, res: Response) => {
+    const resendKey = process.env.RESEND_API_KEY?.trim();
+    const gmailUser = process.env.GMAIL_SMTP_USER?.trim();
+    const gmailAppPassword = process.env.GMAIL_SMTP_APP_PASSWORD?.trim();
+    if (!resendKey && (!gmailUser || !gmailAppPassword)) {
+      return res.status(503).json({
+        error: 'لم يتم ضبط مزود إرسال البريد في إعدادات الأسرار (Secrets) على الخادم بعد.',
+        errorEn: 'No transactional email provider is configured in server Secrets yet.',
+      });
+    }
+    const email = normalizeValidEmail(req.body?.email);
+    const lang: 'ar' | 'en' = req.body?.language === 'en' ? 'en' : 'ar';
+    if (!email) {
+      return res.status(400).json({
+        error: 'يرجى إدخال بريد إلكتروني صحيح.',
+        errorEn: 'Please enter a valid email address.',
+      });
+    }
+    const now = Date.now();
+    const existing = otpStore.get(email);
+    if (existing && now - existing.lastSentAt < OTP_RESEND_COOLDOWN_MS) {
+      const waitSec = Math.ceil((OTP_RESEND_COOLDOWN_MS - (now - existing.lastSentAt)) / 1000);
+      return res.status(429).json({
+        error: `يرجى الانتظار ${waitSec} ثانية قبل طلب رمز جديد.`,
+        errorEn: `Please wait ${waitSec}s before requesting another code.`,
+      });
+    }
+    const code = crypto.randomInt(100000, 1000000).toString();
+    const rawFrom = (process.env.EMAIL_FROM || 'فهمني <onboarding@resend.dev>').replace(/[\r\n]/g, '').trim();
+    try {
+      if (gmailUser && gmailAppPassword) {
+        const smtp = nodemailer.createTransport({
+          service: 'gmail',
+          auth: { user: gmailUser, pass: gmailAppPassword.replace(/\s/g, '') },
+        });
+        await smtp.sendMail({
+          from: `فهمني — Fahhemny <${gmailUser}>`,
+          to: email,
+          subject: lang === 'ar' ? 'رمز التحقق للدخول إلى فهمني' : 'Your Fahhemny Verification Code',
+          text: lang === 'ar'
+            ? `مرحباً بك في فهمني!\nرمز التحقق الخاص بك هو: ${code}\nصالح لمدة 10 دقائق. لا تشارك هذا الرمز مع أي شخص.`
+            : `Welcome to Fahhemny!\nYour verification code is: ${code}\nValid for 10 minutes. Do not share this code with anyone.`,
+          html: `<div dir="rtl" style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;"><h2 style="color:#0f766e;">فهمني — Fahhemny</h2><p>استخدم رمز التحقق التالي للدخول:</p><div style="font-size:28px;font-weight:bold;letter-spacing:6px;background:#f0fdfa;color:#0f766e;padding:14px 20px;border-radius:10px;text-align:center;">${code}</div><p style="color:#64748b;font-size:12px;">الرمز صالح لمدة 10 دقائق فقط.</p></div>`,
+        });
+      } else {
+        const resendResp = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: rawFrom,
+            to: [email],
+            subject: lang === 'ar' ? 'رمز التحقق للدخول إلى فهمني' : 'Your Fahhemny Verification Code',
+            text: lang === 'ar'
+              ? `مرحباً بك في فهمني!\nرمز التحقق الخاص بك هو: ${code}\nصالح لمدة 10 دقائق. لا تشارك هذا الرمز مع أي شخص.`
+              : `Welcome to Fahhemny!\nYour verification code is: ${code}\nValid for 10 minutes. Do not share this code with anyone.`,
+            html: `<div dir="rtl" style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;"><h2 style="color:#0f766e;">فهمني — Fahhemny</h2><p>استخدم رمز التحقق التالي للدخول:</p><div style="font-size:28px;font-weight:bold;letter-spacing:6px;background:#f0fdfa;color:#0f766e;padding:14px 20px;border-radius:10px;text-align:center;">${code}</div><p style="color:#64748b;font-size:12px;">الرمز صالح لمدة 10 دقائق فقط.</p></div>`,
+          }),
+        });
+        if (!resendResp.ok) {
+          const resendBody = await resendResp.json().catch(() => ({})) as { message?: string };
+          return res.status(502).json({
+            error: resendBody.message
+              ? `تعذر إرسال البريد عبر Resend: ${resendBody.message}`
+              : 'تعذر إرسال رمز التحقق عبر مزود البريد حالياً.',
+            errorEn: resendBody.message
+              ? `Resend rejected email delivery: ${resendBody.message}`
+              : 'Email provider rejected the delivery request.',
+          });
+        }
+      }
+      otpStore.set(email, {
+        codeHash: hashOtp(email, code),
+        expiresAt: now + OTP_TTL_MS,
+        attempts: 0,
+        lastSentAt: now,
+      });
+      return res.json({ ok: true, email, expiresInSeconds: 600 });
+    } catch (error) {
+      console.error('Email OTP delivery failed:', error instanceof Error ? error.message : 'network error');
+      return res.status(502).json({
+        error: 'تعذر الاتصال بخدمة إرسال البريد الإلكتروني حالياً.',
+        errorEn: 'Could not reach transactional email provider.',
+      });
+    }
+  });
+
+  app.post('/api/auth/email/verify-otp', otpRateLimiter, (req: Request, res: Response) => {
+    const email = normalizeValidEmail(req.body?.email);
+    const code = typeof req.body?.code === 'string' ? req.body.code.trim() : '';
+    if (!email || !/^\d{6}$/.test(code)) {
+      return res.status(400).json({
+        error: 'أدخل البريد الإلكتروني ورمز التحقق المكون من 6 أرقام.',
+        errorEn: 'Enter your email and the 6-digit verification code.',
+      });
+    }
+    const record = otpStore.get(email);
+    if (!record || Date.now() > record.expiresAt) {
+      otpStore.delete(email);
+      return res.status(400).json({
+        error: 'انتهت صلاحية الرمز أو لم يتم إرساله بعد. اطلب رمزاً جديداً.',
+        errorEn: 'Verification code expired or not found. Request a new code.',
+      });
+    }
+    record.attempts += 1;
+    if (record.attempts >= OTP_MAX_ATTEMPTS) {
+      otpStore.delete(email);
+      return res.status(429).json({
+        error: 'تم استنفاد محاولات الإدخال الخاطئ. يرجى طلب رمز جديد.',
+        errorEn: 'Too many invalid attempts. Please request a new code.',
+      });
+    }
+    const expected = record.codeHash;
+    const actual = hashOtp(email, code);
+    if (!crypto.timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(actual, 'hex'))) {
+      return res.status(400).json({
+        error: 'رمز التحقق غير صحيح. راجع بريدك وحاول مرة أخرى.',
+        errorEn: 'Incorrect verification code. Please check your email and try again.',
+      });
+    }
+    otpStore.delete(email);
+    return res.json({
+      ok: true,
+      verified: true,
+      email,
+      sessionToken: signEmailSessionToken(email),
+      firebasePassword: deriveFirebaseEmailPassword(email),
+    });
   });
 
   // 1. Step-by-step AI lesson explanation action

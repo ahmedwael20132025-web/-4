@@ -297,6 +297,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
 // ─── 2. Auth & Flagship Split Sign-In Studio ──────────────────────────────────
 interface AuthViewProps {
   language: Language;
+  systemHealth: SystemHealth;
   authBusy: boolean;
   authError: string | null;
   authNotice: string | null;
@@ -304,12 +305,14 @@ interface AuthViewProps {
   onSignUpEmail: (email: string, password: string, displayName: string) => Promise<void>;
   onSignInEmail: (email: string, password: string) => Promise<void>;
   onResetPassword: (email: string) => Promise<string | null>;
+  onEmailVerifiedSignIn: (email: string, sessionToken: string, firebasePassword?: string) => Promise<void>;
   onEnterDemo: () => void;
   onNavigate: (r: AppRoute) => void;
 }
 
 export const AuthView: React.FC<AuthViewProps> = ({
   language,
+  systemHealth,
   authBusy,
   authError,
   authNotice,
@@ -317,18 +320,22 @@ export const AuthView: React.FC<AuthViewProps> = ({
   onSignUpEmail,
   onSignInEmail,
   onResetPassword,
+  onEmailVerifiedSignIn,
   onEnterDemo,
   onNavigate,
 }) => {
-  const [mode, setMode] = useState<'signin' | 'signup' | 'reset'>('signin');
+  const [mode, setMode] = useState<'signin' | 'signup' | 'reset' | 'emailotp'>('signin');
   const [displayName, setDisplayName] = useState('');
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
   const [localNotice, setLocalNotice] = useState<string | null>(null);
+  const [otpInput, setOtpInput] = useState('');
+  const [otpSentTo, setOtpSentTo] = useState<string | null>(null);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setLocalNotice(null);
+    if (mode === 'emailotp') return;
     if (mode === 'reset') {
       const message = await onResetPassword(emailInput);
       setLocalNotice(message);
@@ -338,6 +345,57 @@ export const AuthView: React.FC<AuthViewProps> = ({
       await onSignUpEmail(emailInput, passwordInput, displayName);
     } else {
       await onSignInEmail(emailInput, passwordInput);
+    }
+  };
+
+  const handleSendEmailOtp = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setLocalNotice(null);
+    if (!systemHealth.emailConfigured) {
+      setLocalNotice('إرسال الرموز غير مضبوط على الخادم. أضف RESEND_API_KEY أو بيانات Gmail SMTP.');
+      return;
+    }
+    try {
+      const response = await fetch('/api/auth/email/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailInput.trim(), language }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setLocalNotice(language === 'ar'
+          ? data.error || 'تعذر إرسال رمز التحقق.'
+          : data.errorEn || data.error || 'Could not send verification code.');
+        return;
+      }
+      setOtpSentTo(data.email || emailInput.trim());
+      setOtpInput('');
+      setLocalNotice('تم إرسال رمز تحقق من 6 أرقام إلى بريدك. تحقق من صندوق الوارد والرسائل غير المرغوب فيها.');
+    } catch {
+      setLocalNotice('تعذر الاتصال بالخادم لإرسال رمز التحقق.');
+    }
+  };
+
+  const handleVerifyEmailOtp = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!otpSentTo) return;
+    setLocalNotice(null);
+    try {
+      const response = await fetch('/api/auth/email/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: otpSentTo, code: otpInput.trim() }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.verified) {
+        setLocalNotice(language === 'ar'
+          ? data.error || 'رمز التحقق غير صحيح.'
+          : data.errorEn || data.error || 'Incorrect verification code.');
+        return;
+      }
+      await onEmailVerifiedSignIn(data.email, data.sessionToken, data.firebasePassword);
+    } catch {
+      setLocalNotice('تعذر التحقق من الرمز حالياً.');
     }
   };
   return (
@@ -445,6 +503,15 @@ export const AuthView: React.FC<AuthViewProps> = ({
             المتابعة باستخدام Google
           </button>
 
+          <button
+            type="button"
+            onClick={() => { setMode('emailotp'); setOtpSentTo(null); setLocalNotice(null); }}
+            className="w-full py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-bold"
+          >
+            الدخول برمز تحقق إلى البريد
+          </button>
+
+          {mode !== 'emailotp' && (
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'signup' && (
               <div>
@@ -513,6 +580,63 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     : 'تسجيل الدخول'}
             </button>
           </form>
+          )}
+
+          {mode === 'emailotp' && (
+            <div className="space-y-4">
+              {!otpSentTo ? (
+                <form onSubmit={handleSendEmailOtp} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">البريد الإلكتروني</label>
+                    <input
+                      type="email"
+                      required
+                      dir="ltr"
+                      autoComplete="email"
+                      value={emailInput}
+                      onChange={(event) => setEmailInput(event.target.value)}
+                      placeholder="student@example.com"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                    />
+                  </div>
+                  <button type="submit" className="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold">
+                    إرسال رمز التحقق إلى بريدي
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={handleVerifyEmailOtp} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                      أدخل رمز التحقق المرسل إلى {otpSentTo}
+                    </label>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      pattern="\d{6}"
+                      maxLength={6}
+                      required
+                      dir="ltr"
+                      value={otpInput}
+                      onChange={(event) => setOtpInput(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                      placeholder="123456"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-center tracking-[0.35em]"
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <button type="submit" disabled={otpInput.length !== 6} className="flex-1 py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-bold">
+                      تأكيد الرمز والدخول
+                    </button>
+                    <button type="button" onClick={() => setOtpSentTo(null)} className="px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                      تغيير البريد
+                    </button>
+                  </div>
+                </form>
+              )}
+              <button type="button" onClick={() => setMode('signin')} className="text-xs font-bold text-slate-600 dark:text-slate-300 hover:underline">
+                العودة لتسجيل الدخول بكلمة المرور
+              </button>
+            </div>
+          )}
 
           {authError && (
             <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-200">

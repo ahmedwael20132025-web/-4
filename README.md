@@ -13,6 +13,7 @@ Fahhemny is an Arabic-first (full RTL with an English LTR toggle) educational co
 1. **Sign-In First (`auth`)**:
    - **Google Sign-In**: Verified Firebase Authentication (`signInWithPopup`) with owner-scoped Firestore persistence.
    - **Firebase Email & Password**: Account creation, sign-in, email verification, password reset, and sign-out use Firebase Authentication. Passwords are never stored in application data.
+   - **Email OTP Sign-In**: Resend or Gmail SMTP can deliver a 6-digit sign-in code. Codes expire after 10 minutes and are rate-limited and HMAC-hashed.
    - **Instant Demo Mode**: Immediate exploration using local fictional sample data without requiring login.
 2. **Profile & School Track Onboarding (`onboarding`)**:
    - Choose preferred name, education stage & grade (Grades 1–9), academic year, term, and **School Type (`مدرسة عربي` vs `مدرسة لغات`)**—which adapts AI Tutor & explanation terminology automatically.
@@ -45,6 +46,7 @@ Configure secrets strictly in your platform **Secrets** panel or deployment envi
 | Variable | Purpose | Status when Unset |
 |---|---|---|
 | `GEMINI_API_KEY` | Server-side Gemini AI explanations, tutor chat, homework review, and practice | Returns `503` honestly; static lessons, SVG diagrams, quizzes, and A4 sheets continue working |
+| `RESEND_API_KEY` or `GMAIL_SMTP_USER` + `GMAIL_SMTP_APP_PASSWORD` | Real 6-digit Email OTP delivery | The Email OTP login option reports that email delivery is not configured |
 | `VITE_FIREBASE_AUTH_DOMAIN` | Optional custom Firebase Auth domain after Hosting & OAuth Redirect URI setup | Defaults to `firebase-applet-config.json` `authDomain` |
 | `APP_URL` | Hosted application URL | Injected automatically by runtime |
 
