@@ -380,7 +380,15 @@ export function useFahhemnyStore() {
           setProfile(p);
           if (p.educationLanguage) setLanguage(p.educationLanguage);
           await loadStudentPrivateData(user.uid, adminFlag);
-          setRoute((prev) => (prev === 'auth' || prev === 'landing' ? 'welcome' : prev));
+          // Ask the programming question only once: skip the welcome gate if already answered.
+          const alreadyAnswered = p.programmingInterest && p.programmingInterest !== 'unsure';
+          setRoute((prev) =>
+            prev === 'auth' || prev === 'landing'
+              ? alreadyAnswered
+                ? 'dashboard'
+                : 'welcome'
+              : prev,
+          );
         } else {
           setProfile(null);
           setRoute((prev) => (prev === 'admin' ? 'admin' : 'onboarding'));

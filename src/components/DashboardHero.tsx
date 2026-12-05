@@ -242,6 +242,9 @@ const StoryboardScene: React.FC<StoryboardSceneProps> = ({
   const piece1Ref = useRef<THREE.Mesh>(null);
   const piece2Ref = useRef<THREE.Mesh>(null);
   const piece3Ref = useRef<THREE.Mesh>(null);
+  const piece1MatRef = useRef<THREE.MeshStandardMaterial>(null);
+  const piece2MatRef = useRef<THREE.MeshStandardMaterial>(null);
+  const piece3MatRef = useRef<THREE.MeshStandardMaterial>(null);
 
   const questionGroupRef = useRef<THREE.Group>(null);
   const checkGroupRef = useRef<THREE.Group>(null);
@@ -334,21 +337,37 @@ const StoryboardScene: React.FC<StoryboardSceneProps> = ({
       tabletScreenMatRef.current.emissiveIntensity = 0.28 + guideActive * 0.62;
     }
 
-    // 3. Three Interlocking Concept Blocks
-    const spread = 0.12 + splitAmount * 0.32;
+    // 3. Three Interlocking Concept Blocks — enhanced breakdown motion
+    const spread = 0.12 + splitAmount * 0.42;
+    const splitPulse = 0.6 + splitAmount * 0.4;
     if (diagramGroupRef.current) {
-      diagramGroupRef.current.rotation.y = Math.sin(phase) * 0.24;
-      diagramGroupRef.current.position.y = 0.96 + guideActive * 0.08;
+      diagramGroupRef.current.rotation.y = Math.sin(phase) * 0.32 + splitAmount * 0.35;
+      diagramGroupRef.current.position.y = 0.96 + guideActive * 0.08 + splitAmount * 0.06;
+      diagramGroupRef.current.scale.setScalar(1 + splitAmount * 0.08);
     }
     if (piece1Ref.current) {
-      piece1Ref.current.position.set(-spread * 1.1, Math.sin(phase) * 0.03 + splitAmount * 0.09, 0);
+      piece1Ref.current.position.set(-spread * 1.1, Math.sin(phase) * 0.04 + splitAmount * 0.12, 0);
+      piece1Ref.current.rotation.y = splitAmount * 0.9 + phase * 0.4;
+      piece1Ref.current.rotation.z = -splitAmount * 0.25;
+      piece1Ref.current.scale.setScalar(splitPulse);
     }
     if (piece2Ref.current) {
-      piece2Ref.current.position.set(spread * 0.95, 0.16 * splitAmount + Math.cos(phase) * 0.03, 0.07 * splitAmount);
+      piece2Ref.current.position.set(spread * 0.95, 0.18 * splitAmount + Math.cos(phase) * 0.04, 0.09 * splitAmount);
+      piece2Ref.current.rotation.y = splitAmount * -0.7 + phase * 0.35;
+      piece2Ref.current.rotation.x = splitAmount * 0.2;
+      piece2Ref.current.scale.setScalar(splitPulse);
     }
     if (piece3Ref.current) {
-      piece3Ref.current.position.set(0, -spread * 0.85, -0.05 * splitAmount);
+      piece3Ref.current.position.set(0, -spread * 0.85, -0.07 * splitAmount);
+      piece3Ref.current.rotation.y = splitAmount * 0.5 + phase * 0.45;
+      piece3Ref.current.rotation.z = splitAmount * 0.3;
+      piece3Ref.current.scale.setScalar(splitPulse);
     }
+    // Boost glow during breakdown (step 3)
+    const glow = 0.24 + splitAmount * 0.85;
+    if (piece1MatRef.current) piece1MatRef.current.emissiveIntensity = glow;
+    if (piece2MatRef.current) piece2MatRef.current.emissiveIntensity = glow;
+    if (piece3MatRef.current) piece3MatRef.current.emissiveIntensity = glow;
 
     // 4. Question Crest -> Understanding Checkmark Morph
     if (questionGroupRef.current) {
@@ -638,13 +657,13 @@ const StoryboardScene: React.FC<StoryboardSceneProps> = ({
       {/* ─── 6. Three-Part Decomposable Concept Blocks ─── */}
       <group ref={diagramGroupRef} position={[0.42, 0.96, 0.04]}>
         <mesh ref={piece1Ref} geometry={geometries.block1} castShadow>
-          <meshStandardMaterial color="#0ea5e9" emissive="#0284c7" emissiveIntensity={0.24} roughness={0.34} metalness={0.25} />
+          <meshStandardMaterial ref={piece1MatRef} color="#0ea5e9" emissive="#0284c7" emissiveIntensity={0.24} roughness={0.34} metalness={0.25} />
         </mesh>
         <mesh ref={piece2Ref} geometry={geometries.block2} rotation={[0, 0, (Math.PI * 2) / 3]} castShadow>
-          <meshStandardMaterial color="#14b8a6" emissive="#0d9488" emissiveIntensity={0.24} roughness={0.34} metalness={0.25} />
+          <meshStandardMaterial ref={piece2MatRef} color="#14b8a6" emissive="#0d9488" emissiveIntensity={0.24} roughness={0.34} metalness={0.25} />
         </mesh>
         <mesh ref={piece3Ref} geometry={geometries.block3} rotation={[0, 0, (Math.PI * 4) / 3]} castShadow>
-          <meshStandardMaterial color="#fb7185" emissive="#e11d48" emissiveIntensity={0.24} roughness={0.34} metalness={0.25} />
+          <meshStandardMaterial ref={piece3MatRef} color="#fb7185" emissive="#e11d48" emissiveIntensity={0.24} roughness={0.34} metalness={0.25} />
         </mesh>
       </group>
 
