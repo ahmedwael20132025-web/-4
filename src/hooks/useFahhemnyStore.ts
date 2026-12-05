@@ -517,16 +517,27 @@ export function useFahhemnyStore() {
       if (firebasePassword) {
         try {
           await signInWithEmailAndPassword(auth, email, firebasePassword);
-        } catch {
-          await createUserWithEmailAndPassword(auth, email, firebasePassword);
+        } catch (signInError: any) {
+          // If the account doesn't exist yet (or any sign-in failure), try creating it.
+          try {
+            await createUserWithEmailAndPassword(auth, email, firebasePassword);
+          } catch (createError: any) {
+            // If creation fails because the email is already registered, try signing in once more.
+            if (createError?.code === 'auth/email-already-in-use') {
+              await signInWithEmailAndPassword(auth, email, firebasePassword);
+            } else {
+              throw createError;
+            }
+          }
         }
       }
       setRoute('onboarding');
-    } catch (error) {
+    } catch (error: any) {
+      const code = error?.code || '';
       setAuthError(
-        error instanceof Error
-          ? 'تم التحقق من البريد، لكن تعذر إنشاء جلسة الدخول. تفعيل مزود البريد/كلمة المرور في Firebase مطلوب.'
-          : 'تعذر إنشاء جلسة الدخول بعد التحقق من البريد.',
+        language === 'ar'
+          ? `تم التحقق من البريد، لكن تعذر إنشاء جلسة الدخول${code ? ` (${code})` : ''}. تأكد من تفعيل مزود Email/Password في Firebase.`
+          : `Email verified, but sign-in session could not be created${code ? ` (${code})` : ''}. Ensure the Email/Password provider is enabled in Firebase.`,
       );
     } finally {
       setAuthBusy(false);

@@ -398,8 +398,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
     }
   };
 
-  const handleVerifyEmailOtp = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const handleVerifyEmailOtp = async (event?: React.FormEvent) => {
+    if (event) event.preventDefault();
     if (!otpSentTo) return;
     setLocalNotice(null);
     try {
@@ -667,7 +667,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     />
                   </div>
                   <div className="flex gap-2">
-                    <button type="submit" disabled={otpInput.length !== 6} className="flex-1 py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-bold">
+                    <button type="button" disabled={otpInput.length !== 6} onClick={() => handleVerifyEmailOtp()} className="flex-1 py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-bold">
                       تأكيد الرمز والدخول
                     </button>
                     <button type="button" onClick={() => setOtpSentTo(null)} className="px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">
