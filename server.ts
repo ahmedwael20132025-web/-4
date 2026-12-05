@@ -432,6 +432,238 @@ function buildTutorSystemInstruction(params: {
     .join('\n');
 }
 
+// ─── Automatic YouTube lesson videos (search → validate → cache → refresh) ───
+const LESSON_VIDEO_FILE = path.join(os.tmpdir(), 'fahhemny-lesson-videos.json');
+const LESSON_VIDEO_TTL_MS = 7 * 24 * 60 * 60 * 1000; // أسبوع
+const YOUTUBE_UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+const lessonVideoBuckets = new Map<string, number[]>();
+const LESSON_VIDEO_RATE_MAX = 40;
+
+interface LessonVideoEntry {
+  youtubeId: string;
+  title: string;
+  author?: string;
+  query: string;
+  resolvedAt: number;
+  source: 'auto' | 'manual';
+}
+
+let lessonVideoCache: Record<string, LessonVideoEntry> | null = null;
+
+function readLessonVideoCache(): Record<string, LessonVideoEntry> {
+  if (lessonVideoCache) return lessonVideoCache;
+  lessonVideoCache = {};
+  try {
+    if (fs.existsSync(LESSON_VIDEO_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(LESSON_VIDEO_FILE, 'utf8')) as Record<string, LessonVideoEntry>;
+      if (parsed && typeof parsed === 'object') lessonVideoCache = parsed;
+    }
+  } catch {
+    lessonVideoCache = {};
+  }
+  return lessonVideoCache!;
+}
+
+function saveLessonVideoCache() {
+  try {
+    fs.writeFileSync(LESSON_VIDEO_FILE, JSON.stringify(readLessonVideoCache()), 'utf8');
+  } catch {
+    // Non-fatal in read-only environments
+  }
+}
+
+function lessonVideoRateLimiter(req: Request, res: Response, next: NextFunction) {
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+  const stamps = (lessonVideoBuckets.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (stamps.length >= LESSON_VIDEO_RATE_MAX) {
+    return res.status(429).json({
+      error: 'طلبات فيديو كثيرة مؤقتاً. جرّب بعد شوية.',
+      errorEn: 'Too many video lookups. Please try again shortly.',
+    });
+  }
+  stamps.push(now);
+  lessonVideoBuckets.set(ip, stamps);
+  next();
+}
+
+async function isEmbeddableYouTube(videoId: string): Promise<{ title: string; author?: string } | null> {
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}&format=json`,
+      { headers: { 'User-Agent': YOUTUBE_UA }, signal: AbortSignal.timeout(8000) },
+    );
+    if (!res.ok) return null;
+    const data = (await res.json()) as { title?: string; author_name?: string };
+    if (!data?.title) return null;
+    return { title: data.title, author: data.author_name };
+  } catch {
+    return null;
+  }
+}
+
+/** بيدور على يوتيوب ويرجع أول فيديو صالح قابل للتشغيل في مشغل مدمج. */
+async function findLessonVideo(query: string): Promise<{ youtubeId: string; title: string; author?: string } | null> {
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&hl=ar&gl=EG`,
+      {
+        headers: { 'User-Agent': YOUTUBE_UA, 'Accept-Language': 'ar,en;q=0.8' },
+        signal: AbortSignal.timeout(12000),
+      },
+    );
+    if (!res.ok) return null;
+    const html = await res.text();
+    const ids = Array.from(new Set(Array.from(html.matchAll(/"videoId":"([A-Za-z0-9_-]{11})"/g)).map((m) => m[1])));
+    for (const id of ids.slice(0, 6)) {
+      const meta = await isEmbeddableYouTube(id);
+      if (meta) return { youtubeId: id, title: meta.title, author: meta.author };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// ─── Ministry textbooks sync (Primary / Preparatory / all terms) ───────────────
+const MINISTRY_CACHE_FILE = path.join(os.tmpdir(), 'fahhemny-ministry-books.json');
+const MINISTRY_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
+const MINISTRY_SOURCES = [
+  { stage: 'primary', url: 'https://studentbooks.moe.gov.eg/books/Books-Primary/books.json' },
+  { stage: 'preparatory', url: 'https://studentbooks.moe.gov.eg/books/Books-Preparatory/books.json' },
+];
+
+interface MinistryBookRow {
+  id: string;
+  stage: 'primary' | 'preparatory';
+  grade: number;
+  term: 1 | 2;
+  subject: string;
+  titleAr: string;
+  titleEn: string;
+  url: string;
+}
+
+const MINISTRY_GRADE_MAP: Record<string, number> = {
+  'الصف الأول الابتدائي': 1,
+  'الصف الثانى الابتدائي': 2,
+  'الصف الثاني الابتدائي': 2,
+  'الصف الثالث الابتدائي': 3,
+  'الصف الرابع الابتدائي': 4,
+  'الصف الخامس الابتدائي': 5,
+  'الصف السادس الابتدائي': 6,
+  'الصف الأول الإعدادي': 7,
+  'الصف الأول الاعدادي': 7,
+  'الصف الثاني الإعدادي': 8,
+  'الصف الثاني الاعدادي': 8,
+  'الصف الثالث الإعدادي': 9,
+  'الصف الثالث الاعدادي': 9,
+};
+
+const MINISTRY_SUBJECT_AR: Record<string, string> = {
+  arabic: 'اللغة العربية',
+  english: 'اللغة الإنجليزية',
+  math: 'الرياضيات',
+  science: 'العلوم',
+  social_studies: 'الدراسات الاجتماعية',
+};
+
+const MINISTRY_SUBJECT_EN: Record<string, string> = {
+  arabic: 'Arabic',
+  english: 'English',
+  math: 'Mathematics',
+  science: 'Science',
+  social_studies: 'Social Studies',
+};
+
+const MINISTRY_GRADE_AR: Record<number, string> = {
+  1: 'الصف الأول الابتدائي',
+  2: 'الصف الثاني الابتدائي',
+  3: 'الصف الثالث الابتدائي',
+  4: 'الصف الرابع الابتدائي',
+  5: 'الصف الخامس الابتدائي',
+  6: 'الصف السادس الابتدائي',
+  7: 'الصف الأول الإعدادي',
+  8: 'الصف الثاني الإعدادي',
+  9: 'الصف الثالث الإعدادي',
+};
+
+function ministrySubjectOf(name: string): string | null {
+  if (name.includes('الرياضيات')) return 'math';
+  if (name.includes('الإنجليزية') || name.includes('الانجليزية')) return 'english';
+  if (name.includes('العلوم')) return 'science';
+  if (name.includes('الاجتماعية')) return 'social_studies';
+  if (name.includes('العربية')) return 'arabic';
+  return null;
+}
+
+function readMinistryBookCache(): { books: MinistryBookRow[]; updatedAt: number } | null {
+  try {
+    if (!fs.existsSync(MINISTRY_CACHE_FILE)) return null;
+    const parsed = JSON.parse(fs.readFileSync(MINISTRY_CACHE_FILE, 'utf8')) as {
+      books?: MinistryBookRow[];
+      updatedAt?: number;
+    };
+    if (!Array.isArray(parsed.books) || typeof parsed.updatedAt !== 'number') return null;
+    return { books: parsed.books, updatedAt: parsed.updatedAt };
+  } catch {
+    return null;
+  }
+}
+
+function writeMinistryBookCache(payload: { books: MinistryBookRow[]; updatedAt: number }) {
+  try {
+    fs.writeFileSync(MINISTRY_CACHE_FILE, JSON.stringify(payload), 'utf8');
+  } catch {
+    // Non-fatal in read-only environments
+  }
+}
+
+async function fetchMinistryBooks(): Promise<MinistryBookRow[]> {
+  const rows = new Map<string, MinistryBookRow>();
+  for (const source of MINISTRY_SOURCES) {
+    try {
+      const res = await fetch(source.url, {
+        headers: { 'User-Agent': YOUTUBE_UA },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) continue;
+      const raw = (await res.json()) as Array<{
+        grade?: string;
+        term?: string;
+        subject?: string;
+        type?: string;
+        link?: string;
+      }>;
+      if (!Array.isArray(raw)) continue;
+      for (const item of raw) {
+        const grade = MINISTRY_GRADE_MAP[String(item.grade || '').trim()];
+        const subject = ministrySubjectOf(String(item.subject || ''));
+        const url = String(item.link || '').trim();
+        if (!grade || !subject || !/^https:\/\//.test(url)) continue;
+        const term = /الثانى|الثاني/.test(String(item.term || '')) ? 2 : 1;
+        const stage: 'primary' | 'preparatory' = grade <= 6 ? 'primary' : 'preparatory';
+        rows.set(`moe_${subject}_g${grade}_t${term}`, {
+          id: `moe_${subject}_g${grade}_t${term}`,
+          stage,
+          grade,
+          term,
+          subject,
+          titleAr: `${MINISTRY_SUBJECT_AR[subject]} — ${MINISTRY_GRADE_AR[grade]} — الفصل الدراسي ${
+            term === 1 ? 'الأول' : 'الثاني'
+          }`,
+          titleEn: `${MINISTRY_SUBJECT_EN[subject]} — Grade ${grade} — Term ${term}`,
+          url,
+        });
+      }
+    } catch {
+      // جرّب المصدر التالي وكمّل بالكاش لو موجود
+    }
+  }
+  return Array.from(rows.values()).sort((a, b) => a.grade - b.grade || a.term - b.term || a.subject.localeCompare(b.subject));
+}
+
 export async function createFahhemnyApp() {
   const app = express();
   app.set('trust proxy', 1);
@@ -1066,6 +1298,75 @@ Strict rules:
   });
 
   // Return JSON 404 for unknown /api/* paths so SPA fallback never masks API issues
+  /**
+   * مزامنة كتب الوزارة الرسمية (Primary/Preparatory) من مكتبة الوزارة،
+   * فالكتب الجديدة (زي الترم الثاني) بتظهر في الموقع لوحدها أول ما تنشر.
+   */
+  app.get('/api/ministry/books', async (_req: Request, res: Response) => {
+    const cache = readMinistryBookCache();
+    if (cache && Date.now() - cache.updatedAt < MINISTRY_CACHE_TTL_MS) {
+      return res.json({ ok: true, cached: true, ...cache });
+    }
+    const books = await fetchMinistryBooks();
+    if (books.length === 0) {
+      if (cache) return res.json({ ok: true, cached: true, stale: true, ...cache });
+      return res.status(502).json({
+        error: 'مقدرناش نحدّث كتب الوزارة دلوقتي.',
+        errorEn: 'Could not refresh the ministry book list right now.',
+      });
+    }
+    const payload = { books, updatedAt: Date.now() };
+    writeMinistryBookCache(payload);
+    return res.json({ ok: true, cached: false, ...payload });
+  });
+
+  /**
+   * فيديو شرح الدرس تلقائياً: بيدور على يوتيوب لو الدرس ملوش فيديو،
+   * وبيحفظ النتيجة في كاش محلي. بعد أسبوع (أو بطلب refresh=1) بيجدد البحث،
+   * فلو فيديو أحدث/أصح نزل للدرس بيتحدث في الموقع لوحده.
+   */
+  app.get('/api/lessons/video', lessonVideoRateLimiter, async (req: Request, res: Response) => {
+    const key = String(req.query.key || '').trim().slice(0, 140);
+    const query = String(req.query.q || '').trim().slice(0, 200);
+    const refresh = req.query.refresh === '1';
+    if (!key || !query) {
+      return res.status(400).json({ error: 'محتاج اسم الدرس للبحث.', errorEn: 'A lesson key and search query are required.' });
+    }
+
+    const cache = readLessonVideoCache();
+    const cached = cache[key];
+    const fresh = cached && Date.now() - cached.resolvedAt < LESSON_VIDEO_TTL_MS;
+    if (cached && cached.source === 'manual' && !refresh) {
+      return res.json({ ok: true, ...cached, cached: true });
+    }
+    if (cached && fresh && !refresh) {
+      return res.json({ ok: true, ...cached, cached: true });
+    }
+
+    const found = await findLessonVideo(query);
+    if (!found) {
+      if (cached) {
+        return res.json({ ok: true, ...cached, cached: true, stale: true });
+      }
+      return res.status(502).json({
+        error: 'مقدرتش ألاقي فيديو مناسب للدرس دلوقتي.',
+        errorEn: 'No suitable video was found for this lesson right now.',
+      });
+    }
+
+    const entry: LessonVideoEntry = {
+      youtubeId: found.youtubeId,
+      title: found.title,
+      author: found.author,
+      query,
+      resolvedAt: Date.now(),
+      source: 'auto',
+    };
+    cache[key] = entry;
+    saveLessonVideoCache();
+    return res.json({ ok: true, ...entry, cached: false });
+  });
+
   app.use('/api', (_req: Request, res: Response) => {
     res.status(404).json({
       error: 'مسار API غير موجود.',

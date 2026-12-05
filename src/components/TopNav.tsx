@@ -23,7 +23,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
   const links: Array<{ id: AppRoute; label: string }> = [
     { id: profile ? 'dashboard' : 'landing', label: t.navHome },
-    { id: 'subjects', label: t.navSubjects },
+    { id: 'study', label: language === 'ar' ? 'المذاكرة' : 'Study' },
     { id: 'tutor', label: t.navTutor },
     { id: 'progress', label: t.navProgress },
     { id: isAdminUser ? 'admin' : 'programming', label: isAdminUser ? t.navAdmin : t.navCoding },

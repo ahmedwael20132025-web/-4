@@ -14,6 +14,7 @@ export type AppRoute =
   | 'onboarding'
   | 'welcome'
   | 'dashboard'
+  | 'study'
   | 'subjects'
   | 'lesson'
   | 'tutor'
@@ -139,6 +140,7 @@ export interface CurriculumLesson {
   workedExamples: WorkedExample[];
   homeworkQuestions: HomeworkQuestion[];
   quizBank: QuizQuestion[];
+  youtubeId?: string;
   sourceTitle: string;
   sourceUrl: string;
   verificationStatus: VerificationStatus;

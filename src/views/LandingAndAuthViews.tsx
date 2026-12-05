@@ -9,7 +9,6 @@ import {
   ExternalLink,
   Globe,
   GraduationCap,
-  Headphones,
   HelpCircle,
   Lock,
   Mail,
@@ -37,6 +36,7 @@ const HeroScene3D = React.lazy(() =>
 );
 import { PROGRAMMING_PATHS } from '../data/sampleCurriculum';
 import { SUBJECT_META, UI_COPY, formatGradeLabel } from '../lib/i18n';
+import { useTilt3D } from '../hooks/useTilt3D';
 
 const AUTH_STUDIO_IMAGE = '/src/assets/images/auth_study_studio_1795787223669.jpg';
 const SCIENCE_BANNER_IMAGE = '/src/assets/images/subject_science_banner_1795783096163.jpg';
@@ -69,17 +69,23 @@ export const LandingView: React.FC<LandingViewProps> = ({
 }) => {
   const t = UI_COPY[language];
   const ArrowIcon = language === 'ar' ? ArrowLeft : ArrowRight;
+  // Same tilt/depth scene as the sign-in screen, quieter here because the
+  // HERO already carries the animated Three.js scene.
+  const copyTilt = useTilt3D<HTMLDivElement>({ max: 6, maxX: 4.5, enabled: !reducedMotion });
+  const stageTilt = useTilt3D<HTMLDivElement>({ max: 4.5, maxX: 3.5, invert: true, enabled: !reducedMotion });
+  const scienceTilt = useTilt3D<HTMLElement>({ max: 11, maxX: 8, enabled: !reducedMotion });
+  const codingTilt = useTilt3D<HTMLElement>({ max: 11, maxX: 8, enabled: !reducedMotion });
 
   return (
     <div className="space-y-16 pb-20">
       {/* Editorial Hero Split */}
       <section className="relative border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#091122] bg-studio-grid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 lg:pt-14 lg:pb-16">
+        <div className="scene-rise max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 lg:pt-14 lg:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             {/* Editorial Copy Side */}
-            <div className="lg:col-span-5 flex flex-col justify-between space-y-8 py-2">
-              <div className="space-y-5">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-teal-800 dark:text-teal-300">
+            <div ref={copyTilt} className="scene-tilt lg:col-span-5 flex flex-col justify-between space-y-8 py-2">
+              <div className="scene-preserve space-y-5">
+                <div className="scene-depth scene-depth-sm flex flex-wrap items-center gap-2 text-xs font-semibold text-teal-800 dark:text-teal-300">
                   <span>{t.creator}</span>
                   <span aria-hidden="true">·</span>
                   <span>{language === 'ar' ? 'الصفوف ١ إلى ٩' : 'Grades 1–9'}</span>
@@ -87,23 +93,23 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   <span>{language === 'ar' ? 'عربي ولغات' : 'Arabic & Languages'}</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 dark:text-white leading-[1.2] [text-wrap:balance]">
+                <h1 className="scene-depth scene-depth-lg text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 dark:text-white leading-[1.2] [text-wrap:balance]">
                   {language === 'ar'
                     ? 'فهمني — افهم دروسك بهدوء، خطوة بخطوة وبطريقتك.'
                     : 'Fahhemny — Understand your school lessons calmly, your way.'}
                 </h1>
 
-                <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+                <p className="scene-depth scene-depth-md text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
                   {language === 'ar'
                     ? 'رفيق تعليمي عربي صمّمه الطالب أحمد لمساعدة طلاب المرحلة الابتدائية والإعدادية في مصر على الفهم العميق، والتدرب بأمان دون ضغط أو مقارنة تنافسية.'
                     : 'An Arabic-first educational companion crafted by Student Ahmed for Egyptian primary and preparatory students to understand concepts clearly and practice privately.'}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="scene-depth scene-depth-md flex flex-wrap items-center gap-3 pt-2">
                   <button
                     type="button"
                     onClick={() => onNavigate(profile ? 'dashboard' : 'auth')}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition-colors whitespace-nowrap"
+                    className="scene-shine inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition-colors whitespace-nowrap"
                   >
                     <span>
                       {profile ? (language === 'ar' ? 'اذهب إلى لوحة التعلم' : 'Open Dashboard') : t.startLearning}
@@ -122,7 +128,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               </div>
 
               {/* Clean Architectural Value Strip */}
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800">
+              <div className="scene-depth scene-depth-sm grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800">
                 <div>
                   <div className="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums">1–9</div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -147,7 +153,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             </div>
 
             {/* 3D Animated Educational Scene */}
-            <div className="lg:col-span-7 flex">
+            <div ref={stageTilt} className="scene-tilt lg:col-span-7 flex">
               <React.Suspense
                 fallback={
                   <div
@@ -208,8 +214,13 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
       {/* Core Feature Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
-        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col">
-          <div className="aspect-[16/10] bg-gradient-to-br from-teal-900 to-slate-900 overflow-hidden">
+        <div className="scene-rise flex">
+        <article
+          ref={scienceTilt}
+          className="scene-tilt relative flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+        >
+          <span className="scene-spotlight scene-spotlight-light" aria-hidden="true" />
+          <div className="aspect-[16/10] overflow-hidden rounded-t-2xl bg-gradient-to-br from-teal-900 to-slate-900">
             <img
               src={SCIENCE_BANNER_IMAGE}
               alt={language === 'ar' ? 'توضيح علمي تفاعلي للدروس' : 'Interactive educational science illustration'}
@@ -217,11 +228,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}
-              className="w-full h-full object-cover"
+              className="scene-kenburns w-full h-full object-cover"
             />
           </div>
-          <div className="p-7 space-y-4 flex-1 flex flex-col justify-between">
-            <div className="space-y-2.5">
+          <div className="scene-preserve p-7 space-y-4 flex-1 flex flex-col justify-between">
+            <div className="scene-depth scene-depth-md space-y-2.5">
               <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 {language === 'ar'
                   ? 'العلوم · الرياضيات · العربية · الإنجليزية · الدراسات'
@@ -234,23 +245,29 @@ export const LandingView: React.FC<LandingViewProps> = ({
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {language === 'ar'
-                  ? 'كل درس مقسّم إلى خطوات واضحة مع الاستماع الصوتي وزر «اشرح لي أبسط» وتدريبات متدرجة وشهادات إنجاز.'
-                  : 'Every lesson features audio narration, simpler AI explanations, self-paced quizzes, and printable A4 study sheets.'}
+                  ? 'كل درس مقسّم إلى خطوات واضحة مع فيديو شرح من يوتيوب وزر «اشرح لي أبسط» وتدريبات متدرجة وشهادات إنجاز.'
+                  : 'Every lesson features a YouTube explainer video, simpler AI explanations, self-paced quizzes, and printable A4 study sheets.'}
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('subjects')}
-              className="self-start inline-flex items-center gap-1.5 text-sm font-bold text-teal-700 dark:text-teal-300 hover:underline pt-1"
+              className="scene-depth scene-depth-sm self-start inline-flex items-center gap-1.5 text-sm font-bold text-teal-700 dark:text-teal-300 hover:underline pt-1"
             >
               <span>{language === 'ar' ? 'تصفح المناهج والدروس' : 'Browse Sample Lessons'}</span>
               <ArrowIcon className="w-4 h-4" />
             </button>
           </div>
         </article>
+        </div>
 
-        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col">
-          <div className="aspect-[16/10] bg-gradient-to-br from-slate-900 to-indigo-950 overflow-hidden">
+        <div className="scene-rise scene-rise-delay flex">
+        <article
+          ref={codingTilt}
+          className="scene-tilt relative flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+        >
+          <span className="scene-spotlight scene-spotlight-light" aria-hidden="true" />
+          <div className="aspect-[16/10] overflow-hidden rounded-t-2xl bg-gradient-to-br from-slate-900 to-indigo-950">
             <img
               src={CODING_BANNER_IMAGE}
               alt={language === 'ar' ? 'مسار تعلم البرمجة للمبتدئين' : 'Beginner programming learning path illustration'}
@@ -258,11 +275,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}
-              className="w-full h-full object-cover"
+              className="scene-kenburns w-full h-full object-cover"
             />
           </div>
-          <div className="p-7 space-y-4 flex-1 flex flex-col justify-between">
-            <div className="space-y-2.5">
+          <div className="scene-preserve p-7 space-y-4 flex-1 flex flex-col justify-between">
+            <div className="scene-depth scene-depth-md space-y-2.5">
               <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 {language === 'ar'
                   ? 'مسارات البرمجة · Scratch · Python · JavaScript · HTML/CSS'
@@ -282,13 +299,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('programming')}
-              className="self-start inline-flex items-center gap-1.5 text-sm font-bold text-teal-700 dark:text-teal-300 hover:underline pt-1"
+              className="scene-depth scene-depth-sm self-start inline-flex items-center gap-1.5 text-sm font-bold text-teal-700 dark:text-teal-300 hover:underline pt-1"
             >
               <span>{language === 'ar' ? 'استكشف كورسات البرمجة' : 'Explore Coding Paths'}</span>
               <ArrowIcon className="w-4 h-4" />
             </button>
           </div>
         </article>
+        </div>
       </section>
     </div>
   );
@@ -331,6 +349,10 @@ export const AuthView: React.FC<AuthViewProps> = ({
   const [localNotice, setLocalNotice] = useState<string | null>(null);
   const [otpInput, setOtpInput] = useState('');
   const [otpSentTo, setOtpSentTo] = useState<string | null>(null);
+  // Pointer-driven 3D: the showcase panel answers the cursor quietly, the
+  // form card tilts a little more so the two read as separate planes.
+  const showcaseTilt = useTilt3D<HTMLElement>({ max: 7, maxX: 5, invert: true });
+  const formTilt = useTilt3D<HTMLElement>({ max: 13, maxX: 9 });
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -399,11 +421,26 @@ export const AuthView: React.FC<AuthViewProps> = ({
     }
   };
   return (
-    <div className="bg-studio-grid py-8 sm:py-12 px-4 sm:px-6">
+    <div className="scene bg-studio-grid py-8 sm:py-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         {/* Editorial Architectural Showcase Column */}
-        <section className="lg:col-span-6 rounded-3xl overflow-hidden bg-slate-900 text-white border border-slate-800 flex flex-col justify-between relative min-h-[420px]">
-          <div className="relative flex-1 overflow-hidden bg-gradient-to-br from-[#0a1628] via-[#0d2438] to-teal-950">
+        <div className="lg:col-span-6 min-h-[420px] scene-rise">
+        <section
+          ref={showcaseTilt}
+          className="scene-tilt relative flex h-full min-h-[420px] flex-col rounded-3xl border border-slate-800 bg-slate-900 text-white"
+        >
+          <span className="scene-spotlight scene-spotlight-dark" aria-hidden="true" />
+          <div className="scene-cube" aria-hidden="true">
+            <div className="scene-cube-box">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+          </div>
+          <div className="relative flex-1 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0a1628] via-[#0d2438] to-teal-950">
             <img
               src={AUTH_STUDIO_IMAGE}
               alt={language === 'ar' ? 'مكتب دراسة هادئ لطالب في منصة فهمني' : 'Calm student study desk'}
@@ -411,24 +448,26 @@ export const AuthView: React.FC<AuthViewProps> = ({
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}
-              className="w-full h-full object-cover opacity-80"
+              className="scene-kenburns w-full h-full object-cover opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#070f1d] via-[#070f1d]/65 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9 space-y-5">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-teal-300">
+          </div>
+
+          <div className="scene-preserve absolute inset-x-0 bottom-0 p-7 sm:p-9">
+            <div className="scene-depth scene-depth-sm flex flex-wrap items-center gap-2 text-xs font-semibold text-teal-300">
                 <span>{language === 'ar' ? 'فهمني — افهمها بطريقتك' : 'Fahhemny — Understand it your way'}</span>
                 <span aria-hidden="true">·</span>
                 <span>{language === 'ar' ? 'مشروع الطالب أحمد' : 'Created by Student Ahmed'}</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold leading-snug [text-wrap:balance]">
+              <h1 className="scene-depth scene-depth-lg mt-5 text-2xl sm:text-3xl font-extrabold leading-snug [text-wrap:balance]">
                 {language === 'ar'
                   ? 'مساحتك الدراسية الهادئة لفهم المناهج والانطلاق في البرمجة.'
                   : 'Your calm study sanctuary for school mastery and beginner coding.'}
               </h1>
 
               {/* Clean 3-Step Roadmap */}
-              <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-white/15 text-xs">
+              <ol className="scene-depth scene-depth-md mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-white/15 pt-2 text-xs">
                 <li className="space-y-1">
                   <div className="font-mono-code text-teal-300 font-bold">01</div>
                   <div className="font-bold text-white">
@@ -458,12 +497,17 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 </li>
               </ol>
             </div>
-          </div>
         </section>
+        </div>
 
         {/* Sign-In & Verification Studio */}
-        <section className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-9 flex flex-col justify-between space-y-6">
-          <div className="space-y-2">
+        <div className="lg:col-span-6 scene-rise scene-rise-delay">
+        <section
+          ref={formTilt}
+          className="scene-tilt relative h-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-9 flex flex-col justify-between space-y-6"
+        >
+          <span className="scene-spotlight scene-spotlight-light" aria-hidden="true" />
+          <div className="scene-depth scene-depth-md space-y-2">
             <div className="text-xs font-bold text-teal-700 dark:text-teal-300">
               {language === 'ar' ? 'بوابة الطلاب' : 'Student Portal'}
             </div>
@@ -569,7 +613,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             <button
               type="submit"
               disabled={authBusy}
-              className="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-bold"
+              className="scene-depth scene-depth-lg scene-shine w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-bold"
             >
               {authBusy
                 ? 'جاري التنفيذ...'
@@ -678,6 +722,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             </div>
           </div>
         </section>
+        </div>
       </div>
     </div>
   );
@@ -1202,8 +1247,8 @@ export const WelcomeAndProgrammingView: React.FC<WelcomeAndProgrammingProps> = (
                         ? 'ممتاز! تم فتح دروس وكورسات البرمجة بعد إتمامك لدرسك المدرسي.'
                         : 'Awesome! Programming courses are unlocked after your school lesson.'
                       : language === 'ar'
-                        ? 'يلزم استماع وإتمام درس مدرسي واحد على الأقل لفتح دروس البرمجة'
-                        : 'Listen to & complete 1 school lesson to unlock programming lessons'}
+                        ? 'يلزم إتمام درس مدرسي واحد على الأقل لفتح دروس البرمجة'
+                        : 'Complete 1 school lesson to unlock programming lessons'}
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -1212,8 +1257,8 @@ export const WelcomeAndProgrammingView: React.FC<WelcomeAndProgrammingProps> = (
                   ? 'يمكنك الآن الاشتراك في الكورسات، ومشاهدة أمثلة البرمجة ونواتجها، وفتح مصادر التعلّم الرسمية.'
                   : 'Subscribe to a course, review code examples and outputs, and open official learning resources.'
                     : language === 'ar'
-                      ? 'اختر الكورسات التي تحب الاشتراك بها الآن، ثم استمع لدرس واحد من موادك واضغط «تم الاستماع وفهم الدرس» لتُفتح لك دروس البرمجة فوراً.'
-                      : 'Choose the coding courses you want to join below, then listen to and complete 1 school lesson to unlock them immediately.'}
+                      ? 'اختر الكورسات التي تحب الاشتراك بها الآن، ثم اذاكر درس واحد من موادك واضغط «تم فهم الدرس» لتُفتح لك دروس البرمجة فوراً.'
+                      : 'Choose the coding courses you want to join below, then complete 1 school lesson to unlock them immediately.'}
                 </p>
               </div>
 
@@ -1224,10 +1269,10 @@ export const WelcomeAndProgrammingView: React.FC<WelcomeAndProgrammingProps> = (
                     onClick={() => onSelectLesson(firstSchoolLesson.id, 'lesson')}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold transition-colors"
                   >
-                    <Headphones className="w-4 h-4" />
+                    <BookOpen className="w-4 h-4" />
                     <span>
                       {language === 'ar'
-                        ? `استمع لدرس «${firstSchoolLesson.titleAr}» الآن وافتح البرمجة`
+                        ? `ذاكر درس «${firstSchoolLesson.titleAr}» الآن وافتح البرمجة`
                         : 'Listen to First Lesson & Unlock'}
                     </span>
                   </button>
@@ -1380,7 +1425,7 @@ export const WelcomeAndProgrammingView: React.FC<WelcomeAndProgrammingProps> = (
                         <Lock className="w-3.5 h-3.5 shrink-0" />
                         <span>
                           {language === 'ar'
-                            ? 'دروس هذا الكورس مقفلة مؤقتاً — استمع لدرس مدرسي واحد لفتحها.'
+                            ? 'دروس هذا الكورس مقفلة مؤقتاً — أتم درس مدرسي واحد لفتحها.'
                             : 'Course lessons unlock after listening to 1 school lesson.'}
                         </span>
                       </div>
@@ -1423,7 +1468,7 @@ export const WelcomeAndProgrammingView: React.FC<WelcomeAndProgrammingProps> = (
                               onClick={() => onSelectLesson(firstSchoolLesson.id, 'lesson')}
                               className="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline"
                             >
-                              {language === 'ar' ? 'استمع للدرس الآن ←' : 'Listen to lesson ->'}
+                              {language === 'ar' ? 'ابدأ الدرس الآن ←' : 'Start lesson ->'}
                             </button>
                           )}
                         </div>

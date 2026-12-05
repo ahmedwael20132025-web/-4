@@ -24,6 +24,9 @@ const DashboardView = React.lazy(() =>
 const SubjectsBrowserView = React.lazy(() =>
   import('./views/DashboardAndBrowserViews').then((module) => ({ default: module.SubjectsBrowserView })),
 );
+const StudyHubView = React.lazy(() =>
+  import('./views/StudyHubView').then((module) => ({ default: module.StudyHubView })),
+);
 const LessonView = React.lazy(() =>
   import('./views/LessonAndQuizViews').then((module) => ({ default: module.LessonView })),
 );
@@ -239,6 +242,17 @@ function FahhemnyShell() {
                   onSelectLesson={handleSelectLesson}
                   onNavigate={handleNavigate}
                   onSaveProfile={saveStudentProfile}
+                />
+              )}
+
+              {route === 'study' && (
+                <StudyHubView
+                  language={language}
+                  profile={profile}
+                  lessons={lessons}
+                  progressList={progressList}
+                  onSelectLesson={handleSelectLesson}
+                  onNavigate={handleNavigate}
                 />
               )}
 

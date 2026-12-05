@@ -18,6 +18,7 @@ export const OFFICIAL_MINISTRY_SOURCES = [
 export const SAMPLE_CURRICULUM_LESSONS: CurriculumLesson[] = [
   {
     id: 'sci_g4_2026_t1_energy',
+    youtubeId: 'GuTuB_ouIVk',
     academicYear: '2026-2027',
     stage: 'primary',
     grade: 4,
@@ -226,6 +227,7 @@ export const SAMPLE_CURRICULUM_LESSONS: CurriculumLesson[] = [
   },
   {
     id: 'math_g5_2026_t1_fractions',
+    youtubeId: 'ogZ40wQUWNU',
     academicYear: '2026-2027',
     stage: 'primary',
     grade: 5,
@@ -367,6 +369,7 @@ export const SAMPLE_CURRICULUM_LESSONS: CurriculumLesson[] = [
   },
   {
     id: 'ar_g6_2026_t1_nominal',
+    youtubeId: 'ReyRcfHUFRU',
     academicYear: '2026-2027',
     stage: 'primary',
     grade: 6,
@@ -471,6 +474,7 @@ export const SAMPLE_CURRICULUM_LESSONS: CurriculumLesson[] = [
   },
   {
     id: 'soc_g7_2026_t1_nile',
+    youtubeId: 'bTz2oQNk6gE',
     academicYear: '2026-2027',
     stage: 'preparatory',
     grade: 7,
@@ -562,6 +566,7 @@ export const SAMPLE_CURRICULUM_LESSONS: CurriculumLesson[] = [
   },
   {
     id: 'eng_g7_2026_t1_present',
+    youtubeId: 'vr-vnqeqwcI',
     academicYear: '2026-2027',
     stage: 'preparatory',
     grade: 7,
@@ -650,6 +655,7 @@ export const SAMPLE_CURRICULUM_LESSONS: CurriculumLesson[] = [
   },
   {
     id: 'sci_g8_2025_t2_matter',
+    youtubeId: 'ac7qp9ux56Y',
     academicYear: '2025-2026',
     stage: 'preparatory',
     grade: 8,

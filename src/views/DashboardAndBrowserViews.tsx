@@ -498,7 +498,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {language === 'ar'
-                    ? 'اختر بين Scratch وPython وJavaScript وHTML/CSS بعد الاستماع لدرس مدرسي واحد.'
+                    ? 'اختر بين Scratch وPython وJavaScript وHTML/CSS بعد إتمام درس مدرسي واحد.'
                     : 'Choose from Scratch, Python, JavaScript, or HTML & CSS after completing 1 school lesson.'}
                 </p>
               </>

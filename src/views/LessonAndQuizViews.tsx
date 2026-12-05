@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -6,14 +6,11 @@ import {
   CheckCircle2,
   Code2,
   ExternalLink,
-  Headphones,
   HelpCircle,
   MessageCircle,
   Printer,
   RotateCcw,
   Unlock,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import {
   AppRoute,
@@ -33,6 +30,7 @@ import {
   formatVerificationLabel,
 } from '../lib/i18n';
 import { InteractiveDiagram } from '../components/InteractiveDiagram';
+import { LessonVideo } from '../components/LessonVideo';
 
 // ─── 8. Interactive Lesson Explanation View ───────────────────────────────────
 interface LessonViewProps {
@@ -57,54 +55,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
   const t = UI_COPY[language];
   const [aiBoxBySection, setAiBoxBySection] = useState<Record<string, { loading: boolean; text?: string; error?: string }>>({});
   const [checkFeedback, setCheckFeedback] = useState<Record<string, string>>({});
-  const [isSpeaking, setIsSpeaking] = useState(false);
-  const [speechNotice, setSpeechNotice] = useState<string | null>(null);
-
   const completedSet = new Set(progress?.completedSections || []);
   const pct = lesson.sections.length > 0 ? Math.round((completedSet.size / lesson.sections.length) * 100) : 0;
   const lessonCompleted = progress?.status === 'completed';
-
-  useEffect(() => {
-    return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, [lesson.id]);
-
-  const toggleListenLesson = () => {
-    setSpeechNotice(null);
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      setSpeechNotice(
-        language === 'ar'
-          ? 'متصفحك لا يدعم القراءة الصوتية التلقائية. يمكنك قراءة الشرح بالأسفل ثم الضغط على «تم الاستماع وفهم الدرس».'
-          : 'Your browser does not support built-in audio narration. Read through the lesson and mark it completed below.',
-      );
-      return;
-    }
-
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-    const parts = [
-      language === 'ar' ? lesson.titleAr : lesson.titleEn,
-      language === 'ar' ? lesson.overviewAr : lesson.overviewEn,
-      ...lesson.sections.map((s) =>
-        `${language === 'ar' ? s.titleAr : s.titleEn}. ${language === 'ar' ? s.explanationAr : s.explanationEn}`,
-      ),
-    ];
-    const utterance = new SpeechSynthesisUtterance(parts.join(' '));
-    utterance.lang = language === 'ar' ? 'ar-EG' : 'en-US';
-    utterance.rate = 0.95;
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
-    setIsSpeaking(true);
-    window.speechSynthesis.speak(utterance);
-  };
 
   const handleCompleteLesson = async () => {
     const lastSecId = lesson.sections[lesson.sections.length - 1]?.id || 'sec_1';
@@ -238,29 +191,12 @@ export const LessonView: React.FC<LessonViewProps> = ({
             {language === 'ar' ? lesson.overviewAr : lesson.overviewEn}
           </p>
 
-          {/* Audio Lesson Listening Controls */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={toggleListenLesson}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
-                isSpeaking
-                  ? 'bg-rose-700 hover:bg-rose-800 text-white'
-                  : 'bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-sky-900 dark:text-sky-200 hover:bg-sky-100'
-              }`}
-            >
-              {isSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-              <span>
-                {isSpeaking
-                  ? language === 'ar'
-                    ? 'إيقاف الاستماع للدرس'
-                    : 'Stop Audio Lesson'
-                  : language === 'ar'
-                    ? 'استمع لشرح الدرس صوتياً'
-                    : 'Listen to Lesson Audio'}
-              </span>
-            </button>
+          {/* Lesson explanation video from YouTube */}
+          <div className="space-y-3 pt-2">
+            <LessonVideo lesson={lesson} language={language} />
+          </div>
 
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             {lessonCompleted ? (
               <button
                 type="button"
@@ -276,15 +212,11 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 onClick={handleCompleteLesson}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold"
               >
-                <Headphones className="w-3.5 h-3.5" />
-                <span>{language === 'ar' ? 'تم الاستماع وفهم الدرس — افتح البرمجة' : 'Mark Listened & Unlock Coding'}</span>
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>{language === 'ar' ? 'تم فهم الدرس — افتح البرمجة' : 'Mark understood & unlock coding'}</span>
               </button>
             )}
           </div>
-
-          {speechNotice && (
-            <p className="text-xs text-amber-800 dark:text-amber-300">{speechNotice}</p>
-          )}
 
           {/* Learning Objectives */}
           <div className="pt-2 space-y-1.5">
@@ -492,8 +424,8 @@ export const LessonView: React.FC<LessonViewProps> = ({
                     ? 'تم تسجيل إتمام هذا الدرس وفتح مسارات وكورسات البرمجة لك!'
                     : 'Lesson completed! Your programming courses are now unlocked.'
                   : language === 'ar'
-                    ? 'أنهيت الاستماع والمذاكرة؟ سجّل إتمام الدرس لفتح كورسات البرمجة.'
-                    : 'Finished listening? Mark this lesson complete to unlock programming courses.'}
+                    ? 'خلصت مذاكرة الدرس؟ سجّل إتمام الدرس لفتح كورسات البرمجة.'
+                    : 'Finished studying? Mark this lesson complete to unlock programming courses.'}
               </span>
             </div>
           </div>
@@ -513,7 +445,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>{language === 'ar' ? 'تم الاستماع وفهم الدرس بالكامل' : 'Mark Lesson Completed'}</span>
+              <span>{language === 'ar' ? 'تم فهم الدرس بالكامل' : 'Mark Lesson Completed'}</span>
             </button>
           )}
         </div>
