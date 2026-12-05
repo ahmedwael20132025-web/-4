@@ -173,7 +173,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
 
           <div className="text-xs text-slate-500 dark:text-slate-400">
             {language === 'ar' ? SUBJECT_META[lesson.subject].nameAr : SUBJECT_META[lesson.subject].nameEn} ·{' '}
-            {formatGradeLabel(lesson.grade, language)} · {lesson.academicYear}
+            {lesson.subject === 'programming' ? (language === 'ar' ? 'برمجة' : 'Programming') : formatGradeLabel(lesson.grade, language)} · {lesson.academicYear}
           </div>
         </div>
 
@@ -981,7 +981,7 @@ export const StudySheetView: React.FC<StudySheetViewProps> = ({
             </h1>
             <div className="text-xs text-slate-600">
               {language === 'ar' ? SUBJECT_META[lesson.subject].nameAr : SUBJECT_META[lesson.subject].nameEn} ·{' '}
-              {formatGradeLabel(lesson.grade, language)} · {formatAcademicYear(lesson.academicYear, language)} ·{' '}
+              {lesson.subject === 'programming' ? (language === 'ar' ? 'برمجة' : 'Programming') : formatGradeLabel(lesson.grade, language)} · {formatAcademicYear(lesson.academicYear, language)} ·{' '}
               {language === 'ar' ? `الترم ${lesson.term}` : `Term ${lesson.term}`}
             </div>
           </div>

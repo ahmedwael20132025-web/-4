@@ -264,6 +264,7 @@ export function useFahhemnyStore() {
 
     const byId = new Map<string, CurriculumLesson>();
     GENERATED_CURRICULUM_LESSONS.forEach((l) => byId.set(l.id, l));
+    PROGRAMMING_CURRICULUM_LESSONS.forEach((l) => byId.set(l.id, l));
     serverLessons.forEach((l) => byId.set(l.id, l));
     remoteLessons.forEach((l) => byId.set(l.id, l));
     setLessons(Array.from(byId.values()));
