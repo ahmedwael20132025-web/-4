@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { DashboardHero } from '../components/DashboardHero';
+const DashboardHero = React.lazy(() =>
+  import('../components/DashboardHero').then((module) => ({ default: module.DashboardHero })),
+);
 import {
   ArrowLeft,
   ArrowRight,
@@ -163,21 +165,31 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </div>
 
       {/* 3D Student & AI Guide Hero Stage */}
-      <DashboardHero
-        language={language}
-        studentName={profile?.displayName}
-        lessonTitle={
-          continueLesson
-            ? language === 'ar'
-              ? continueLesson.titleAr
-              : continueLesson.titleEn
-            : undefined
+      <React.Suspense
+        fallback={
+          <div
+            className="min-h-[360px] w-full animate-pulse rounded-3xl bg-gradient-to-br from-slate-100 to-teal-50 dark:from-slate-900 dark:to-teal-950"
+            role="status"
+            aria-label={language === 'ar' ? 'جارٍ تحميل لوحة الطالب' : 'Loading student dashboard'}
+          />
         }
-        reducedMotion={reducedMotion}
-        onToggleReducedMotion={onToggleReducedMotion}
-        onAskTutor={() => onNavigate('tutor')}
-        onOpenLesson={continueLesson ? () => onSelectLesson(continueLesson.id, 'lesson') : undefined}
-      />
+      >
+        <DashboardHero
+          language={language}
+          studentName={profile?.displayName}
+          lessonTitle={
+            continueLesson
+              ? language === 'ar'
+                ? continueLesson.titleAr
+                : continueLesson.titleEn
+              : undefined
+          }
+          reducedMotion={reducedMotion}
+          onToggleReducedMotion={onToggleReducedMotion}
+          onAskTutor={() => onNavigate('tutor')}
+          onOpenLesson={continueLesson ? () => onSelectLesson(continueLesson.id, 'lesson') : undefined}
+        />
+      </React.Suspense>
 
       {/* Editorial Study Sanctuary Banner + Continue Learning */}
       <motion.div

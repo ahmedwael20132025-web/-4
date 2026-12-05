@@ -251,8 +251,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             {language === 'ar'
-              ? 'حسابات الطلاب تعمل بتسجيل دخول آمن دون كلمة مرور (Google أو رمز البريد الإلكتروني). لتغيير كلمة مرور بوابة الإدارة الخاصة بك، انتقل إلى لوحة الإدارة.'
-              : 'Student accounts sign in passwordlessly via Google or Email OTP. To update the Admin Portal passcode, open the protected /admin portal.'}
+              ? 'حسابات الطلاب تعمل بتسجيل دخول آمن عبر Google أو البريد وكلمة المرور. لتغيير كلمة مرور بوابة الإدارة الخاصة بك، انتقل إلى لوحة الإدارة.'
+              : 'Student accounts sign in securely via Google or email and password. To update the Admin Portal passcode, open the protected /admin portal.'}
           </p>
         </div>
         <button
@@ -1185,32 +1185,6 @@ export const AdminView: React.FC<AdminViewProps> = ({
         </div>
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
           <div className="font-bold text-slate-900 dark:text-white">
-            {language === 'ar' ? 'بريد التحقق (Resend)' : 'Transactional Email (OTP)'}
-          </div>
-          <div className={systemHealth.emailConfigured ? 'text-emerald-700 dark:text-emerald-400 font-semibold' : 'text-amber-700 dark:text-amber-300'}>
-            {systemHealth.emailConfigured
-              ? language === 'ar'
-                ? 'مُفعّل لإرسال الأكواد'
-                : 'Configured'
-              : language === 'ar'
-                ? 'غير مضبوط'
-                : 'Not configured'}
-          </div>
-        </div>
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
-          <div className="font-bold text-slate-900 dark:text-white">WhatsApp Business API</div>
-          <div className={systemHealth.whatsappConfigured ? 'text-emerald-700 dark:text-emerald-400 font-semibold' : 'text-slate-500 dark:text-slate-400'}>
-            {systemHealth.whatsappConfigured
-              ? language === 'ar'
-                ? 'OTP متصل وقالب Authentication مضبوط'
-                : 'Configured'
-              : language === 'ar'
-                ? 'يتطلب اعتماد قالب OTP وإعداد Firebase Admin'
-                : 'Requires an approved OTP template and Firebase Admin'}
-          </div>
-        </div>
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
-          <div className="font-bold text-slate-900 dark:text-white">
             {language === 'ar' ? 'حماية /admin' : '/admin Protection'}
           </div>
           <div className="text-emerald-700 dark:text-emerald-400 font-semibold">
@@ -1638,12 +1612,6 @@ export const PrivacyAndAboutView: React.FC<{
           </li>
           <li>
             Gemini API (GEMINI_API_KEY): {systemHealth.aiConfigured ? 'Configured' : 'Requires server-side secret'}
-          </li>
-          <li>
-            Email OTP (RESEND_API_KEY): {systemHealth.emailConfigured ? 'Configured' : 'Requires transactional email provider credentials'}
-          </li>
-          <li>
-            WhatsApp OTP: {systemHealth.whatsappConfigured ? 'Configured' : 'Requires an approved Authentication template, WhatsApp Business API, Firebase Admin, and SESSION_SECRET'}
           </li>
         </ul>
       </section>

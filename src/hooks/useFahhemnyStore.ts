@@ -3,10 +3,13 @@ import {
   User,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
-  signInWithCustomToken,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  sendEmailVerification,
+  sendPasswordResetEmail,
   signOut,
+  updateProfile,
 } from 'firebase/auth';
 import {
   collection,
@@ -151,12 +154,11 @@ export function useFahhemnyStore() {
   const [systemHealth, setSystemHealth] = useState<SystemHealth>({
     ok: true,
     aiConfigured: false,
-    emailConfigured: false,
-    whatsappConfigured: false,
     adminPasscodeConfigured: false,
   });
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authNotice, setAuthNotice] = useState<string | null>(null);
 
   const academicYears = Array.from(
     new Set([
@@ -331,12 +333,26 @@ export function useFahhemnyStore() {
           setProgressList([]);
           setQuizAttempts([]);
           setHomeworkList([]);
+          setRoute((prev) =>
+            prev === 'landing' || prev === 'auth' || prev === 'verify' || prev === 'privacy'
+              ? prev
+              : 'auth',
+          );
         }
         setAuthReady(true);
         return;
       }
 
       setIsDemoMode(false);
+      const isPasswordProvider = user.providerData.some((provider) => provider.providerId === 'password');
+      if (isPasswordProvider && !user.emailVerified) {
+        await signOut(auth);
+        setAuthNotice('تم إنشاء الحساب أو تم اكتشافه قبل التحقق. افتح رابط التحقق المرسل إلى بريدك ثم سجّل الدخول.');
+        setAuthError(null);
+        setRoute('auth');
+        setAuthReady(true);
+        return;
+      }
       let adminFlag = user.email === ADMIN_BOOTSTRAP_EMAIL && user.emailVerified;
       if (!adminFlag) {
         try {
@@ -373,6 +389,7 @@ export function useFahhemnyStore() {
 
   const signInWithGoogle = async () => {
     setAuthError(null);
+    setAuthNotice(null);
     setAuthBusy(true);
     try {
       await signInWithPopup(auth, googleProvider);
@@ -392,11 +409,83 @@ export function useFahhemnyStore() {
         );
       } else if (msg.includes('auth/popup-closed-by-user')) {
         setAuthError(language === 'ar' ? 'تم إغلاق نافذة تسجيل Google قبل اكتمال الدخول.' : 'The Google sign-in window was closed before completion.');
+      } else if (msg.includes('auth/popup-blocked')) {
+        await signInWithRedirect(auth, googleProvider);
       } else {
         setAuthError(msg);
       }
     } finally {
       setAuthBusy(false);
+    }
+  };
+
+  const signUpWithEmail = async (email: string, password: string, displayName: string) => {
+    setAuthError(null);
+    setAuthNotice(null);
+    setAuthBusy(true);
+    try {
+      const cleanEmail = email.trim().toLowerCase();
+      const credential = await createUserWithEmailAndPassword(auth, cleanEmail, password);
+      if (displayName.trim()) {
+        await updateProfile(credential.user, { displayName: displayName.trim() });
+      }
+      await sendEmailVerification(credential.user);
+      setIsDemoMode(false);
+      setAuthNotice('تم إنشاء الحساب وإرسال رابط التحقق إلى بريدك. افتح الرابط ثم سجّل الدخول.');
+      setRoute('onboarding');
+    } catch (err: unknown) {
+      const code = err instanceof Error ? err.message : '';
+      if (code.includes('auth/email-already-in-use')) {
+        setAuthError('هذا البريد مسجل مسبقاً. سجّل الدخول أو اختر «نسيت كلمة المرور؟».');
+      } else if (code.includes('auth/invalid-email')) {
+        setAuthError('صيغة البريد الإلكتروني غير صحيحة.');
+      } else if (code.includes('auth/weak-password')) {
+        setAuthError('كلمة المرور ضعيفة. استخدم 8 أحرف على الأقل وتتضمن حرفاً ورقماً.');
+      } else if (code.includes('auth/operation-not-allowed')) {
+        setAuthError('تسجيل البريد الإلكتروني غير مفعّل في Firebase حالياً.');
+      } else {
+        setAuthError('تعذر إنشاء الحساب حالياً. تحقق من الاتصال وحاول مرة أخرى.');
+      }
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const signInWithEmail = async (email: string, password: string) => {
+    setAuthError(null);
+    setAuthNotice(null);
+    setAuthBusy(true);
+    try {
+      await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
+    } catch (err: unknown) {
+      const code = err instanceof Error ? err.message : '';
+      if (code.includes('auth/user-not-found') || code.includes('auth/invalid-credential') || code.includes('auth/wrong-password')) {
+        setAuthError('البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+      } else if (code.includes('auth/invalid-email')) {
+        setAuthError('صيغة البريد الإلكتروني غير صحيحة.');
+      } else if (code.includes('auth/user-disabled')) {
+        setAuthError('تم تعطيل هذا الحساب. تواصل مع إدارة فهمني.');
+      } else if (code.includes('auth/too-many-requests')) {
+        setAuthError('محاولات كثيرة جداً. انتظر قليلاً ثم حاول مرة أخرى.');
+      } else {
+        setAuthError('تعذر تسجيل الدخول حالياً. تحقق من الاتصال وحاول مرة أخرى.');
+      }
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const resetPasswordByEmail = async (email: string): Promise<string | null> => {
+    setAuthError(null);
+    try {
+      await sendPasswordResetEmail(auth, email.trim().toLowerCase());
+      return 'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.';
+    } catch (err: unknown) {
+      const code = err instanceof Error ? err.message : '';
+      if (code.includes('auth/invalid-email')) return 'صيغة البريد الإلكتروني غير صحيحة.';
+      if (code.includes('auth/user-not-found')) return 'لا يوجد حساب مسجل بهذا البريد الإلكتروني.';
+      if (code.includes('auth/too-many-requests')) return 'طلبات كثيرة جداً. انتظر قليلاً ثم حاول مرة أخرى.';
+      return 'تعذر إرسال رابط الاستعادة حالياً. حاول مرة أخرى.';
     }
   };
 
@@ -410,72 +499,12 @@ export function useFahhemnyStore() {
     setRoute('onboarding');
   };
 
-  const enterEmailVerifiedSession = async (email: string, sessionToken: string, firebasePassword?: string) => {
-    setIsDemoMode(false);
-    setEmailSessionToken(sessionToken);
-    if (firebasePassword) {
-      try {
-        try {
-          await signInWithEmailAndPassword(auth, email, firebasePassword);
-        } catch (signInError) {
-          await createUserWithEmailAndPassword(auth, email, firebasePassword);
-        }
-      } catch (err) {
-        console.warn('Firebase password auth unavailable; continuing with server-verified session:', err);
-      }
-    }
-    const cleanUid = `email_${email.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64)}`;
-    setProfile({
-      uid: cleanUid,
-      displayName: '',
-      email,
-      stage: 'primary',
-      grade: 4,
-      academicYear: '2026-2027',
-      track: 'arabic',
-      term: 1,
-      schoolName: '',
-      educationLanguage: language,
-      learningPreferences: ['short_steps', 'examples'],
-      programmingInterest: 'unsure',
-      selectedProgrammingPath: 'none',
-      enrolledProgrammingPaths: [],
-      parentalConsentConfirmed: true,
-      studyGoal: '',
-      studyPlan: [],
-      role: 'student',
-      isDemo: false,
-    });
-    setProgressList([]);
-    setQuizAttempts([]);
-    setHomeworkList([]);
-    setRoute('onboarding');
-  };
-
-  const enterWhatsappVerifiedSession = async (firebaseCustomToken: string) => {
-    setAuthError(null);
-    setAuthBusy(true);
-    setIsDemoMode(false);
-    setEmailSessionToken(null);
-    try {
-      await signInWithCustomToken(auth, firebaseCustomToken);
-    } catch (error) {
-      console.error('WhatsApp Firebase sign-in failed:', error instanceof Error ? error.message : 'unknown error');
-      setAuthError(
-        language === 'ar'
-          ? 'تم التحقق من رقم واتساب، لكن تعذر إنشاء جلسة Firebase. تحقق من إعدادات Firebase Admin.'
-          : 'WhatsApp was verified, but Firebase could not create a session. Check Firebase Admin configuration.',
-      );
-    } finally {
-      setAuthBusy(false);
-    }
-  };
-
   const logout = async () => {
     if (auth.currentUser) {
       await signOut(auth);
     }
     setIsDemoMode(false);
+    setAuthNotice(null);
     setEmailSessionToken(null);
     setAdminSessionToken(null);
     setFirebaseAdminFlag(false);
@@ -1129,10 +1158,12 @@ export function useFahhemnyStore() {
     systemHealth,
     authBusy,
     authError,
+    authNotice,
     signInWithGoogle,
+    signUpWithEmail,
+    signInWithEmail,
+    resetPasswordByEmail,
     enterDemoMode,
-    enterEmailVerifiedSession,
-    enterWhatsappVerifiedSession,
     logout,
     bootstrapAdminPasscode,
     loginWithAdminPasscode,

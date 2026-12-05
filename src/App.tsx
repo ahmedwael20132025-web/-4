@@ -17,18 +17,40 @@ import {
   VerifyAndRecoveryView,
   WelcomeAndProgrammingView,
 } from './views/LandingAndAuthViews';
-import { DashboardView, SubjectsBrowserView } from './views/DashboardAndBrowserViews';
-import { LessonView, QuizView, StudySheetView } from './views/LessonAndQuizViews';
-import {
-  HomeworkReviewView,
-  ProgressView,
-  TutorChatView,
-} from './views/TutorHomeworkProgressViews';
-import {
-  AdminView,
-  PrivacyAndAboutView,
-  SettingsView,
-} from './views/SettingsAdminPrivacyViews';
+
+const DashboardView = React.lazy(() =>
+  import('./views/DashboardAndBrowserViews').then((module) => ({ default: module.DashboardView })),
+);
+const SubjectsBrowserView = React.lazy(() =>
+  import('./views/DashboardAndBrowserViews').then((module) => ({ default: module.SubjectsBrowserView })),
+);
+const LessonView = React.lazy(() =>
+  import('./views/LessonAndQuizViews').then((module) => ({ default: module.LessonView })),
+);
+const QuizView = React.lazy(() =>
+  import('./views/LessonAndQuizViews').then((module) => ({ default: module.QuizView })),
+);
+const StudySheetView = React.lazy(() =>
+  import('./views/LessonAndQuizViews').then((module) => ({ default: module.StudySheetView })),
+);
+const HomeworkReviewView = React.lazy(() =>
+  import('./views/TutorHomeworkProgressViews').then((module) => ({ default: module.HomeworkReviewView })),
+);
+const ProgressView = React.lazy(() =>
+  import('./views/TutorHomeworkProgressViews').then((module) => ({ default: module.ProgressView })),
+);
+const TutorChatView = React.lazy(() =>
+  import('./views/TutorHomeworkProgressViews').then((module) => ({ default: module.TutorChatView })),
+);
+const AdminView = React.lazy(() =>
+  import('./views/SettingsAdminPrivacyViews').then((module) => ({ default: module.AdminView })),
+);
+const PrivacyAndAboutView = React.lazy(() =>
+  import('./views/SettingsAdminPrivacyViews').then((module) => ({ default: module.PrivacyAndAboutView })),
+);
+const SettingsView = React.lazy(() =>
+  import('./views/SettingsAdminPrivacyViews').then((module) => ({ default: module.SettingsView })),
+);
 
 function FahhemnyShell() {
   const store = useFahhemnyStore();
@@ -61,10 +83,12 @@ function FahhemnyShell() {
     systemHealth,
     authBusy,
     authError,
+    authNotice,
     signInWithGoogle,
+    signUpWithEmail,
+    signInWithEmail,
+    resetPasswordByEmail,
     enterDemoMode,
-    enterEmailVerifiedSession,
-    enterWhatsappVerifiedSession,
     logout,
     bootstrapAdminPasscode,
     loginWithAdminPasscode,
@@ -123,6 +147,18 @@ function FahhemnyShell() {
         />
 
         <main className="flex-1">
+          <React.Suspense
+            fallback={
+              <div
+                className="mx-auto min-h-[50vh] max-w-7xl px-4 py-10 sm:px-6"
+                role="status"
+                aria-live="polite"
+                aria-label={language === 'ar' ? 'جارٍ تحميل الصفحة' : 'Loading page'}
+              >
+                <div className="h-40 animate-pulse rounded-3xl bg-slate-100 dark:bg-slate-900" />
+              </div>
+            }
+          >
           <AnimatePresence mode="wait">
             <motion.div
               key={route}
@@ -148,12 +184,13 @@ function FahhemnyShell() {
               {route === 'auth' && (
                 <AuthView
                   language={language}
-                  systemHealth={systemHealth}
                   authBusy={authBusy}
                   authError={authError}
+                  authNotice={authNotice}
                   onGoogleSignIn={signInWithGoogle}
-                  onEmailVerifiedSignIn={enterEmailVerifiedSession}
-                  onPhoneVerifiedSignIn={enterWhatsappVerifiedSession}
+                  onSignUpEmail={signUpWithEmail}
+                  onSignInEmail={signInWithEmail}
+                  onResetPassword={resetPasswordByEmail}
                   onEnterDemo={enterDemoMode}
                   onNavigate={handleNavigate}
                 />
@@ -331,6 +368,7 @@ function FahhemnyShell() {
               )}
             </motion.div>
           </AnimatePresence>
+          </React.Suspense>
         </main>
 
         {/* Quiet, Organized Footer */}

@@ -10,11 +10,14 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    min-width: 320px;
   }
 
   body {
     background-color: #f6f7f9;
     color: #0f172a;
+    min-width: 320px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -26,6 +29,15 @@
 
   button, a, select, input, textarea {
     outline-offset: 2px;
+  }
+
+  :where(button, a, select, input, textarea):focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 3px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 }
 

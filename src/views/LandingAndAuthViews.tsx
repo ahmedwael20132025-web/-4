@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Code2,
   Compass,
+  ExternalLink,
   Globe,
   GraduationCap,
   Headphones,
@@ -31,7 +32,9 @@ import {
   ThemeMode,
   UserProfile,
 } from '../types/fahhemny';
-import { HeroScene3D } from '../components/HeroScene3D';
+const HeroScene3D = React.lazy(() =>
+  import('../components/HeroScene3D').then((module) => ({ default: module.HeroScene3D })),
+);
 import { PROGRAMMING_PATHS } from '../data/sampleCurriculum';
 import { SUBJECT_META, UI_COPY, formatGradeLabel } from '../lib/i18n';
 
@@ -145,11 +148,21 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
             {/* 3D Animated Educational Scene */}
             <div className="lg:col-span-7 flex">
-              <HeroScene3D
-                language={language}
-                reducedMotion={reducedMotion}
-                onToggleReducedMotion={() => setReducedMotion(!reducedMotion)}
-              />
+              <React.Suspense
+                fallback={
+                  <div
+                    className="min-h-[320px] w-full animate-pulse rounded-3xl bg-gradient-to-br from-slate-100 to-teal-50 dark:from-slate-900 dark:to-teal-950"
+                    role="status"
+                    aria-label={language === 'ar' ? 'جارٍ تحميل المشهد' : 'Loading scene'}
+                  />
+                }
+              >
+                <HeroScene3D
+                  language={language}
+                  reducedMotion={reducedMotion}
+                  onToggleReducedMotion={() => setReducedMotion(!reducedMotion)}
+                />
+              </React.Suspense>
             </div>
           </div>
 
@@ -284,171 +297,49 @@ export const LandingView: React.FC<LandingViewProps> = ({
 // ─── 2. Auth & Flagship Split Sign-In Studio ──────────────────────────────────
 interface AuthViewProps {
   language: Language;
-  systemHealth: SystemHealth;
   authBusy: boolean;
   authError: string | null;
+  authNotice: string | null;
   onGoogleSignIn: () => void;
-  onEmailVerifiedSignIn: (email: string, sessionToken: string, firebasePassword?: string) => void;
-  onPhoneVerifiedSignIn: (firebaseCustomToken: string) => Promise<void>;
+  onSignUpEmail: (email: string, password: string, displayName: string) => Promise<void>;
+  onSignInEmail: (email: string, password: string) => Promise<void>;
+  onResetPassword: (email: string) => Promise<string | null>;
   onEnterDemo: () => void;
   onNavigate: (r: AppRoute) => void;
 }
 
 export const AuthView: React.FC<AuthViewProps> = ({
   language,
-  systemHealth,
   authBusy,
   authError,
+  authNotice,
   onGoogleSignIn,
-  onEmailVerifiedSignIn,
-  onPhoneVerifiedSignIn,
+  onSignUpEmail,
+  onSignInEmail,
+  onResetPassword,
   onEnterDemo,
   onNavigate,
 }) => {
-  const [method, setMethod] = useState<'google' | 'email' | 'whatsapp'>('google');
+  const [mode, setMode] = useState<'signin' | 'signup' | 'reset'>('signin');
+  const [displayName, setDisplayName] = useState('');
   const [emailInput, setEmailInput] = useState('');
-  const [otpInput, setOtpInput] = useState('');
-  const [otpSentTo, setOtpSentTo] = useState<string | null>(null);
-  const [otpChallenge, setOtpChallenge] = useState<string | null>(null);
-  const [whatsappOtpSentTo, setWhatsappOtpSentTo] = useState<string | null>(null);
-  const [whatsappOtpChallengeId, setWhatsappOtpChallengeId] = useState<string | null>(null);
-  const [emailBusy, setEmailBusy] = useState(false);
-  const [phoneInput, setPhoneInput] = useState('');
-  const [notice, setNotice] = useState<string | null>(null);
-  const [errorBox, setErrorBox] = useState<string | null>(null);
+  const [passwordInput, setPasswordInput] = useState('');
+  const [localNotice, setLocalNotice] = useState<string | null>(null);
 
-  const handleSendEmailOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setNotice(null);
-    setErrorBox(null);
-    if (!systemHealth.emailConfigured) {
-      setNotice(
-        language === 'ar'
-          ? 'لم يتم ضبط RESEND_API_KEY في لوحة الأسرار (Secrets) على الخادم بعد. أضف RESEND_API_KEY في الأسرار ثم أعد المحاولة، أو ادخل بحساب Google.'
-          : 'RESEND_API_KEY is not configured in server Secrets yet. Add it in Secrets or use Google Sign-In.',
-      );
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setLocalNotice(null);
+    if (mode === 'reset') {
+      const message = await onResetPassword(emailInput);
+      setLocalNotice(message);
       return;
     }
-
-    setEmailBusy(true);
-    try {
-      const res = await fetch('/api/auth/email/send-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: emailInput.trim(), language }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setErrorBox(language === 'ar' ? data.error : data.errorEn || data.error);
-      } else {
-        setOtpSentTo(data.email || emailInput.trim());
-        setOtpChallenge(data.challenge || null);
-        setOtpInput('');
-        setNotice(
-          language === 'ar'
-            ? `تم إرسال رمز تحقق من 6 أرقام إلى ${data.email}. تحقق من بريدك (أو مجلد الرسائل غير المرغوب فيها) ثم أدخل الرمز بالأسفل.`
-            : `A 6-digit code was sent to ${data.email}. Check your inbox and enter it below.`,
-        );
-      }
-    } catch {
-      setErrorBox(
-        language === 'ar'
-          ? 'تعذر الاتصال بالخادم لإرسال رمز التحقق.'
-          : 'Network error sending verification code.',
-      );
-    } finally {
-      setEmailBusy(false);
+    if (mode === 'signup') {
+      await onSignUpEmail(emailInput, passwordInput, displayName);
+    } else {
+      await onSignInEmail(emailInput, passwordInput);
     }
   };
-
-  const handleVerifyEmailOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!otpSentTo) return;
-    setNotice(null);
-    setErrorBox(null);
-    setEmailBusy(true);
-    try {
-      const res = await fetch('/api/auth/email/verify-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: otpSentTo, code: otpInput.trim(), challenge: otpChallenge }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.verified) {
-        setErrorBox(language === 'ar' ? data.error : data.errorEn || data.error);
-      } else {
-        onEmailVerifiedSignIn(data.email, data.sessionToken, data.firebasePassword);
-      }
-    } catch {
-      setErrorBox(
-        language === 'ar'
-          ? 'تعذر التحقق من الرمز الآن. حاول مرة أخرى.'
-          : 'Failed to verify code. Please try again.',
-      );
-    } finally {
-      setEmailBusy(false);
-    }
-  };
-
-  const handleWhatsappCheck = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setNotice(null);
-    setErrorBox(null);
-    if (!systemHealth.whatsappConfigured) {
-      setNotice(
-        language === 'ar'
-          ? 'يتطلب OTP إعداد بيانات واتساب وقالب Authentication معتمداً وحساب Firebase Admin على الخادم.'
-          : 'WhatsApp OTP requires WhatsApp credentials, an approved Authentication template, and Firebase Admin server storage.',
-      );
-      return;
-    }
-    setEmailBusy(true);
-    try {
-      const verifying = Boolean(whatsappOtpSentTo);
-      const res = await fetch(
-        verifying ? '/api/auth/whatsapp/verify-otp' : '/api/auth/whatsapp/send-otp',
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(
-            verifying
-              ? { phone: whatsappOtpSentTo, challengeId: whatsappOtpChallengeId, code: otpInput.trim() }
-              : { phone: phoneInput.trim() },
-          ),
-        },
-      );
-      const data = await res.json();
-      if (!res.ok || (verifying && !data.verified)) {
-        setErrorBox(
-          language === 'ar'
-            ? data.error || 'تعذر إكمال التحقق عبر واتساب.'
-            : data.errorEn || data.error || 'Could not complete WhatsApp verification.',
-        );
-        return;
-      }
-      if (verifying) {
-        if (typeof data.firebaseCustomToken !== 'string') {
-          setErrorBox(language === 'ar' ? 'لم يُنشئ الخادم جلسة Firebase.' : 'The server did not create a Firebase session.');
-          return;
-        }
-        await onPhoneVerifiedSignIn(data.firebaseCustomToken);
-      } else {
-        setWhatsappOtpSentTo(data.phone);
-        setWhatsappOtpChallengeId(data.challengeId);
-        setOtpInput('');
-        setNotice(
-          language === 'ar'
-            ? `قبلت Meta طلب إرسال الرمز (معرّف الرسالة: ${data.messageId}). إذا لم يصلك الرمز، تحقق من حالة التسليم في WhatsApp Manager.`
-            : `Meta accepted the OTP request (message ID: ${data.messageId}). If it does not arrive, check delivery status in WhatsApp Manager.`,
-        );
-      }
-    } catch {
-      setErrorBox(language === 'ar' ? 'تعذر الاتصال بخدمة واتساب.' : 'Could not reach WhatsApp.');
-    } finally {
-      setEmailBusy(false);
-    }
-  };
-
   return (
     <div className="bg-studio-grid py-8 sm:py-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -486,7 +377,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     {language === 'ar' ? 'دخول وتوثيق آمن' : 'Verified Sign-In'}
                   </div>
                   <div className="text-slate-300">
-                    {language === 'ar' ? 'بريد إلكتروني أو Google' : 'Email OTP or Google'}
+                    {language === 'ar' ? 'بريد إلكتروني أو Google' : 'Email and Password or Google'}
                   </div>
                 </li>
                 <li className="space-y-1">
@@ -528,277 +419,114 @@ export const AuthView: React.FC<AuthViewProps> = ({
             </p>
           </div>
 
-          {/* Method Segmented Control */}
-          <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
+          <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
             <button
               type="button"
-              onClick={() => {
-                setMethod('google');
-                setNotice(null);
-                setErrorBox(null);
-              }}
-              className={`py-2.5 px-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
-                method === 'google'
-                  ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
+              onClick={() => { setMode('signin'); setLocalNotice(null); }}
+              className={`py-2.5 rounded-lg text-sm font-bold ${mode === 'signin' ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'}`}
             >
-              Google
+              تسجيل الدخول
             </button>
             <button
               type="button"
-              onClick={() => {
-                setMethod('email');
-                setNotice(null);
-                setErrorBox(null);
-              }}
-              className={`py-2.5 px-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
-                method === 'email'
-                  ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
+              onClick={() => { setMode('signup'); setLocalNotice(null); }}
+              className={`py-2.5 rounded-lg text-sm font-bold ${mode === 'signup' ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'}`}
             >
-              {language === 'ar' ? 'البريد (OTP)' : 'Email OTP'}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMethod('whatsapp');
-                setNotice(null);
-                setErrorBox(null);
-              }}
-              className={`py-2.5 px-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
-                method === 'whatsapp'
-                  ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {language === 'ar' ? 'واتساب' : 'WhatsApp'}
+              إنشاء حساب جديد
             </button>
           </div>
 
-          {method === 'google' && (
-            <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                {language === 'ar'
-                  ? 'التسجيل الأسرع والأكثر أماناً: يحفظ ملفك وتقدمك ونتائجك عبر جلساتك المختلفة مباشرة.'
-                  : 'Fastest verified sign-in: keeps your profile, progress, and quiz certificates synced safely.'}
-              </div>
-              <button
-                type="button"
-                disabled={authBusy}
-                onClick={onGoogleSignIn}
-                className="w-full py-3.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white font-bold text-sm transition-colors"
-              >
-                {authBusy
-                  ? language === 'ar'
-                    ? 'جاري تسجيل الدخول...'
-                    : 'Signing in...'
-                  : language === 'ar'
-                    ? 'المتابعة بحساب Google'
-                    : 'Continue with Google'}
-              </button>
-              {authError && (
-                <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-200">
-                  {authError}
-                </div>
-              )}
-            </div>
-          )}
+          <button
+            type="button"
+            disabled={authBusy}
+            onClick={onGoogleSignIn}
+            className="w-full py-3.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-60 font-bold text-sm transition-colors"
+          >
+            المتابعة باستخدام Google
+          </button>
 
-          {method === 'email' && (
-            <div className="space-y-4">
-              <div
-                className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 ${
-                  systemHealth.emailConfigured
-                    ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
-                    : 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200'
-                }`}
-              >
-                <Mail className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>
-                  {systemHealth.emailConfigured
-                    ? language === 'ar'
-                      ? 'إرسال رمز التحقق عبر البريد مُفعّل وجاهز. أدخل بريدك لاستلام رمز من 6 أرقام.'
-                      : 'Email OTP verification is active. Enter your email to receive a 6-digit code.'
-                    : language === 'ar'
-                      ? 'يتطلب الإرسال الحقيقي إضافة RESEND_API_KEY في إعدادات الأسرار (Secrets) على الخادم.'
-                      : 'Sending real emails requires adding RESEND_API_KEY in server Secrets.'}
-                </span>
-              </div>
-
-              {!otpSentTo ? (
-                <form onSubmit={handleSendEmailOtp} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                      {language === 'ar' ? 'البريد الإلكتروني' : 'Email Address'}
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      dir="ltr"
-                      value={emailInput}
-                      onChange={(e) => setEmailInput(e.target.value)}
-                      placeholder="student@example.com"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:border-teal-600 focus:outline-none"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={emailBusy}
-                    className="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-bold transition-colors"
-                  >
-                    {emailBusy
-                      ? language === 'ar'
-                        ? 'جاري إرسال الرمز...'
-                        : 'Sending Code...'
-                      : systemHealth.emailConfigured
-                        ? language === 'ar'
-                          ? 'إرسال رمز التحقق إلى بريدي'
-                          : 'Send Verification Code'
-                        : language === 'ar'
-                          ? 'فحص حالة مزود التحقق'
-                          : 'Check Verification Provider'}
-                  </button>
-                </form>
-              ) : (
-                <form onSubmit={handleVerifyEmailOtp} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                      {language === 'ar'
-                        ? `أدخل رمز التحقق المرسل إلى ${otpSentTo}`
-                        : `Enter 6-digit code sent to ${otpSentTo}`}
-                    </label>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      pattern="\d{6}"
-                      maxLength={6}
-                      required
-                      dir="ltr"
-                      value={otpInput}
-                      onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                      placeholder="123456"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-center text-lg font-mono-code tracking-widest focus:border-teal-600 focus:outline-none"
-                    />
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="submit"
-                      disabled={emailBusy || otpInput.length !== 6}
-                      className="flex-1 py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-bold transition-colors"
-                    >
-                      {emailBusy
-                        ? language === 'ar'
-                          ? 'جاري التحقق...'
-                          : 'Verifying...'
-                        : language === 'ar'
-                          ? 'تأكيد الرمز والمتابعة'
-                          : 'Verify Code & Continue'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOtpSentTo(null);
-                        setNotice(null);
-                        setErrorBox(null);
-                      }}
-                      className="px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
-                    >
-                      {language === 'ar' ? 'تغيير البريد' : 'Change Email'}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          )}
-
-          {method === 'whatsapp' && (
-            <form onSubmit={handleWhatsappCheck} className="space-y-4">
-              <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
-                <MessageSquare className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>
-                  {systemHealth.whatsappConfigured
-                    ? language === 'ar'
-                      ? 'سيُرسل رمز OTP عبر قالب Authentication من نوع Copy Code معتمد من Meta إلى رقمك.'
-                      : 'An OTP will be sent to your number using a Meta-approved Copy Code Authentication template.'
-                    : language === 'ar'
-                      ? 'يتطلب حساب WhatsApp Business إنتاجياً وقالب Authentication معتمداً وإعداد Firebase Admin وSESSION_SECRET.'
-                      : 'Requires a production WhatsApp Business account, an approved Authentication template, Firebase Admin, and SESSION_SECRET.'}
-                </span>
-              </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {mode === 'signup' && (
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                  {language === 'ar' ? 'رقم الهاتف المصري' : 'Egyptian Mobile Number'}
-                </label>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">الاسم المفضل</label>
                 <input
-                  type="tel"
+                  type="text"
                   required
-                  dir="ltr"
-                  value={phoneInput}
-                  onChange={(e) => setPhoneInput(e.target.value)}
-                  placeholder="+20 10XXXXXXXX"
-                  disabled={Boolean(whatsappOtpSentTo)}
+                  minLength={2}
+                  maxLength={80}
+                  value={displayName}
+                  onChange={(event) => setDisplayName(event.target.value)}
+                  placeholder="اسم الطالب"
                   className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                 />
               </div>
-              {whatsappOtpSentTo && (
-                <>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                      {language === 'ar' ? 'رمز التحقق' : 'Verification code'}
-                    </label>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      maxLength={6}
-                      required
-                      dir="ltr"
-                      value={otpInput}
-                      onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                      placeholder="123456"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-center tracking-[0.35em]"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setWhatsappOtpSentTo(null);
-                      setWhatsappOtpChallengeId(null);
-                      setOtpInput('');
-                      setNotice(null);
-                      setErrorBox(null);
-                    }}
-                    className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:underline"
-                  >
-                    {language === 'ar' ? 'تغيير رقم الهاتف' : 'Change phone number'}
-                  </button>
-                </>
-              )}
-              <button
-                type="submit"
-                disabled={emailBusy}
-                className="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white text-sm font-semibold"
-              >
-                {emailBusy
-                  ? language === 'ar' ? 'جارٍ التنفيذ...' : 'Please wait...'
-                  : whatsappOtpSentTo
-                    ? language === 'ar' ? 'تأكيد الرمز والدخول' : 'Verify code & sign in'
-                    : language === 'ar' ? 'إرسال رمز واتساب' : 'Send WhatsApp code'}
+            )}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">البريد الإلكتروني</label>
+              <input
+                type="email"
+                required
+                dir="ltr"
+                autoComplete="email"
+                value={emailInput}
+                onChange={(event) => setEmailInput(event.target.value)}
+                placeholder="student@example.com"
+                className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+              />
+            </div>
+            {mode !== 'reset' && (
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">كلمة المرور</label>
+                <input
+                  type="password"
+                  required
+                  minLength={mode === 'signup' ? 8 : 1}
+                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                  value={passwordInput}
+                  onChange={(event) => setPasswordInput(event.target.value)}
+                  placeholder="••••••••"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                />
+              </div>
+            )}
+            {mode === 'signin' && (
+              <button type="button" onClick={() => { setMode('reset'); setLocalNotice(null); }} className="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline">
+                نسيت كلمة المرور؟
               </button>
-            </form>
-          )}
+            )}
+            {mode === 'reset' && (
+              <button type="button" onClick={() => setMode('signin')} className="text-xs font-bold text-slate-600 dark:text-slate-300 hover:underline">
+                العودة لتسجيل الدخول
+              </button>
+            )}
+            <button
+              type="submit"
+              disabled={authBusy}
+              className="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-bold"
+            >
+              {authBusy
+                ? 'جاري التنفيذ...'
+                : mode === 'signup'
+                  ? 'إنشاء حساب'
+                  : mode === 'reset'
+                    ? 'إرسال رابط الاستعادة'
+                    : 'تسجيل الدخول'}
+            </button>
+          </form>
 
-          {errorBox && (
-            <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-200 leading-relaxed">
-              {errorBox}
+          {authError && (
+            <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-200">
+              {authError}
             </div>
           )}
-
-          {notice && (
-            <div className="p-3.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-xs text-sky-900 dark:text-sky-100 leading-relaxed">
-              {notice}
+          {authNotice && (
+            <div className="p-3.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-xs text-sky-900 dark:text-sky-100">
+              {authNotice}
+            </div>
+          )}
+          {localNotice && (
+            <div className="p-3.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-xs text-sky-900 dark:text-sky-100">
+              {localNotice}
             </div>
           )}
 
@@ -843,8 +571,8 @@ export const VerifyAndRecoveryView: React.FC<{
       </h1>
       <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
         {language === 'ar'
-          ? 'يعتمد فهمني على تسجيل الدخول الموثّق عبر Google أو البريد الإلكتروني برموز مؤقتة لحماية حسابات الطلاب دون تخزين كلمات مرور مكشوفة.'
-          : 'Fahhemny uses verified Google sign-in and one-time email codes so student accounts stay protected without storing raw passwords.'}
+          ? 'يعتمد فهمني على Firebase Authentication لتسجيل الدخول الآمن عبر Google أو البريد وكلمة المرور، وإرسال روابط إعادة تعيين كلمة المرور عند الطلب.'
+          : 'Fahhemny uses Firebase Authentication for secure Google or email/password sign-in and password reset links.'}
       </p>
       <button
         type="button"
@@ -1301,11 +1029,21 @@ export const WelcomeAndProgrammingView: React.FC<WelcomeAndProgrammingProps> = (
         </div>
 
         <div className="lg:col-span-7 flex">
-          <HeroScene3D
-            language={language}
-            reducedMotion={reducedMotion}
-            onToggleReducedMotion={() => setReducedMotion(!reducedMotion)}
-          />
+          <React.Suspense
+            fallback={
+              <div
+                className="min-h-[320px] w-full animate-pulse rounded-3xl bg-gradient-to-br from-slate-100 to-teal-50 dark:from-slate-900 dark:to-teal-950"
+                role="status"
+                aria-label={language === 'ar' ? 'جارٍ تحميل المشهد' : 'Loading scene'}
+              />
+            }
+          >
+            <HeroScene3D
+              language={language}
+              reducedMotion={reducedMotion}
+              onToggleReducedMotion={() => setReducedMotion(!reducedMotion)}
+            />
+          </React.Suspense>
         </div>
       </section>
 
@@ -1347,8 +1085,8 @@ export const WelcomeAndProgrammingView: React.FC<WelcomeAndProgrammingProps> = (
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {hasCompletedSchoolLesson
                     ? language === 'ar'
-                      ? 'يمكنك الآن الاشتراك في الكورسات التي تفضلها وتجربة الأمثلة التفاعلية بحرية.'
-                      : 'Subscribe to any course below and run starter interactive coding previews.'
+                  ? 'يمكنك الآن الاشتراك في الكورسات، ومشاهدة أمثلة البرمجة ونواتجها، وفتح مصادر التعلّم الرسمية.'
+                  : 'Subscribe to a course, review code examples and outputs, and open official learning resources.'
                     : language === 'ar'
                       ? 'اختر الكورسات التي تحب الاشتراك بها الآن، ثم استمع لدرس واحد من موادك واضغط «تم الاستماع وفهم الدرس» لتُفتح لك دروس البرمجة فوراً.'
                       : 'Choose the coding courses you want to join below, then listen to and complete 1 school lesson to unlock them immediately.'}
@@ -1470,9 +1208,19 @@ export const WelcomeAndProgrammingView: React.FC<WelcomeAndProgrammingProps> = (
                               ? 'إخفاء المعاينة'
                               : 'Hide Preview'
                             : language === 'ar'
-                              ? 'ابدأ الدرس الأول في الكورس'
-                              : 'Open Starter Lesson'}
+                              ? 'عرض ناتج المثال'
+                              : 'Show Example Output'}
                         </button>
+
+                        <a
+                          href={path.resourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>{language === 'ar' ? 'افتح مصدر التعلّم' : 'Open learning resource'}</span>
+                        </a>
 
                         <button
                           type="button"
@@ -1535,15 +1283,26 @@ export const WelcomeAndProgrammingView: React.FC<WelcomeAndProgrammingProps> = (
                           </span>
                         </button>
 
-                        {firstSchoolLesson && (
-                          <button
-                            type="button"
-                            onClick={() => onSelectLesson(firstSchoolLesson.id, 'lesson')}
-                            className="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline"
+                        <div className="flex flex-wrap items-center gap-3">
+                          <a
+                            href={path.resourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline"
                           >
-                            {language === 'ar' ? 'استمع للدرس الآن ←' : 'Listen to lesson ->'}
-                          </button>
-                        )}
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            <span>{language === 'ar' ? 'مصدر تعلّم رسمي' : 'Official learning resource'}</span>
+                          </a>
+                          {firstSchoolLesson && (
+                            <button
+                              type="button"
+                              onClick={() => onSelectLesson(firstSchoolLesson.id, 'lesson')}
+                              className="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline"
+                            >
+                              {language === 'ar' ? 'استمع للدرس الآن ←' : 'Listen to lesson ->'}
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
                   )}

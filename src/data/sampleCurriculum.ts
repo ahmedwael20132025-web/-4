@@ -743,6 +743,7 @@ export interface ProgrammingPathInfo {
   purposeEn: string;
   projectIdeaAr: string;
   projectIdeaEn: string;
+  resourceUrl: string;
   sampleCode: string;
   sampleOutputAr: string;
   sampleOutputEn: string;
@@ -759,9 +760,10 @@ export const PROGRAMMING_PATHS: ProgrammingPathInfo[] = [
     purposeEn: 'Visual drag-and-drop blocks for interactive stories and simple games without syntax errors.',
     projectIdeaAr: 'قصة تفاعلية تشرح دورة الماء أو لعبة أسئلة في جدول الضرب.',
     projectIdeaEn: 'An interactive water-cycle story or a multiplication mini-quiz game.',
+    resourceUrl: 'https://scratch.mit.edu/projects/editor/',
     sampleCode: `عند النقر على العلم الأخضر\nكرر ٣ مرات:\n  تحرك ١٠ خطوات\n  قل "أهلاً بك في فهمني!" لمدة ٢ ثانية`,
-    sampleOutputAr: 'يتحرك الكائن ٣ خطوات هادئة ويعرض رسالة ترحيبية على الشاشة.',
-    sampleOutputEn: 'The sprite glides forward 3 times and displays a friendly greeting bubble.',
+    sampleOutputAr: 'يتحرك الكائن ١٠ خطوات في كل مرة (٣٠ خطوة إجمالاً)، ثم يعرض رسالة ترحيبية لمدة ثانيتين.',
+    sampleOutputEn: 'The sprite moves 10 steps each time (30 steps total), then displays a greeting for 2 seconds.',
   },
   {
     id: 'python',
@@ -773,9 +775,10 @@ export const PROGRAMMING_PATHS: ProgrammingPathInfo[] = [
     purposeEn: 'Clean, readable syntax for solving math problems, organizing data, and beginner projects.',
     projectIdeaAr: 'حاسبة مصروفاتك الأسبوعية أو برنامج يساعدك على مراجعة كلمات الإنجليزية.',
     projectIdeaEn: 'A weekly study timer or vocabulary flashcard helper.',
+    resourceUrl: 'https://www.python.org/about/gettingstarted/',
     sampleCode: `grade = 5\nsubject = "العلوم"\nprint(f"مرحباً! لنراجع درس {subject} للصف {grade}")`,
     sampleOutputAr: 'مرحباً! لنراجع درس العلوم للصف 5',
-    sampleOutputEn: 'مرحباً! لنراجع درس العلوم للصف 5',
+    sampleOutputEn: 'Hello! Let’s review the Science lesson for grade 5.',
   },
   {
     id: 'javascript',
@@ -787,6 +790,7 @@ export const PROGRAMMING_PATHS: ProgrammingPathInfo[] = [
     purposeEn: 'Adds interactivity, logic, and dynamic responses inside web browsers.',
     projectIdeaAr: 'بطاقة مراجعة تفاعلية تحسب عدد إجاباتك الصحيحة بهدوء.',
     projectIdeaEn: 'An interactive study flashcard deck that checks your answers.',
+    resourceUrl: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide',
     sampleCode: `function doubleNumber(n) {\n  return n * 2;\n}\nconsole.log("ضعف 7 يساوي:", doubleNumber(7));`,
     sampleOutputAr: 'ضعف 7 يساوي: 14',
     sampleOutputEn: 'Double of 7 is: 14',
@@ -804,6 +808,7 @@ export const PROGRAMMING_PATHS: ProgrammingPathInfo[] = [
       'Important note: HTML is a markup language for page structure and CSS is a styling language for colors and layout — they are not general-purpose programming languages, yet they form the foundation of every website.',
     projectIdeaAr: 'صفحة شخصية بسيطة تعرض هواياتك وكتبك المفضلة بألوان مريحة.',
     projectIdeaEn: 'A clean personal study card page showcasing your favorite school topics.',
+    resourceUrl: 'https://developer.mozilla.org/en-US/docs/Learn_web_development',
     sampleCode: `<section class="study-card">\n  <h2>مفكرة مذاكرتي</h2>\n  <p>هدف اليوم: فهم الكسور المتكافئة.</p>\n</section>`,
     sampleOutputAr: 'بطاقة ويب منظمة بعنوان "مفكرة مذاكرتي" وتنسيق مريح للعين.',
     sampleOutputEn: 'A clean structured web card titled "My Study Notebook".',

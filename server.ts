@@ -6,16 +6,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { GoogleGenAI, Type } from '@google/genai';
-import nodemailer from 'nodemailer';
-import whatsappSendOtpHandler from './api/auth/whatsapp-send-otp.ts';
-import whatsappVerifyOtpHandler from './api/auth/whatsapp-verify-otp.ts';
+import { ApiError, GoogleGenAI, Type, type GenerateContentParameters } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = 3000;
-const MODEL_ID = 'gemini-2.5-flash';
+const GEMINI_MODEL_IDS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'] as const;
+const GEMINI_REQUEST_TIMEOUT_MS = 15_000;
 const ALLOWED_IMAGE_MIME_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const MAX_BASE64_LENGTH = 5_600_000; // ~4 MB binary image
 const MAX_TEXT_LENGTH = 2000;
@@ -25,63 +23,7 @@ const rateBuckets = new Map<string, number[]>();
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX = 30;
 
-// Email OTP store & rate limiter (in-memory, hashed with HMAC-SHA256)
 const SESSION_HMAC_SECRET = process.env.SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
-const otpBuckets = new Map<string, number[]>();
-const OTP_RATE_MAX = 8;
-const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
-const OTP_RESEND_COOLDOWN_MS = 45 * 1000;
-const OTP_MAX_ATTEMPTS = 5;
-const otpStore = new Map<
-  string,
-  { codeHash: string; expiresAt: number; attempts: number; lastSentAt: number }
->();
-
-function otpRateLimiter(req: Request, res: Response, next: NextFunction) {
-  const ip = req.ip || req.socket.remoteAddress || 'unknown';
-  const now = Date.now();
-  const timestamps = (otpBuckets.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
-  if (timestamps.length >= OTP_RATE_MAX) {
-    return res.status(429).json({
-      error: 'تم تجاوز محاولات التحقق المسموحة مؤقتاً. انتظر بضع دقائق وحاول مجدداً.',
-      errorEn: 'Too many verification attempts. Please wait a few minutes and try again.',
-    });
-  }
-  timestamps.push(now);
-  otpBuckets.set(ip, timestamps);
-  next();
-}
-
-function normalizeValidEmail(raw: unknown): string | null {
-  if (typeof raw !== 'string') return null;
-  const trimmed = raw.trim().toLowerCase();
-  if (trimmed.length < 5 || trimmed.length > 254) return null;
-  if (/[\r\n]/.test(trimmed)) return null;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)) return null;
-  return trimmed;
-}
-
-function hashOtp(email: string, code: string): string {
-  return crypto
-    .createHmac('sha256', SESSION_HMAC_SECRET)
-    .update(`${email}:${code}`)
-    .digest('hex');
-}
-
-function signEmailSessionToken(email: string): string {
-  const payload = Buffer.from(
-    JSON.stringify({ email, iat: Date.now(), nonce: crypto.randomBytes(8).toString('hex') }),
-  ).toString('base64url');
-  const sig = crypto
-    .createHmac('sha256', SESSION_HMAC_SECRET)
-    .update(payload)
-    .digest('base64url');
-  return `${payload}.${sig}`;
-}
-
-function deriveFirebaseEmailPassword(email: string): string {
-  return crypto.createHmac('sha256', SESSION_HMAC_SECRET).update(`firebase:${email}`).digest('hex');
-}
 
 // ─── Dedicated Admin Portal Auth & Runtime Curriculum Store ──────────────────
 const adminAuthBuckets = new Map<string, number[]>();
@@ -365,11 +307,37 @@ function getAiClient(): GoogleGenAI | null {
   return new GoogleGenAI({
     apiKey,
     httpOptions: {
+      timeout: GEMINI_REQUEST_TIMEOUT_MS,
+      retryOptions: { attempts: 1 },
       headers: {
         'User-Agent': 'aistudio-build',
       },
     },
   });
+}
+
+async function generateTutorContent(
+  ai: GoogleGenAI,
+  request: Omit<GenerateContentParameters, 'model'>,
+) {
+  for (const [index, model] of GEMINI_MODEL_IDS.entries()) {
+    try {
+      return await ai.models.generateContent({ ...request, model });
+    } catch (error) {
+      const isCapacityError = error instanceof ApiError && [429, 503].includes(error.status);
+      if (!isCapacityError || index === GEMINI_MODEL_IDS.length - 1) {
+        throw error;
+      }
+      console.warn(`AI model ${model} is busy; trying fallback model.`);
+    }
+  }
+  throw new Error('No Gemini models are configured.');
+}
+
+function getAiFailureStatus(error: unknown): 502 | 503 | 504 {
+  if (error instanceof ApiError && [429, 503].includes(error.status)) return 503;
+  if (error instanceof Error && error.name === 'TimeoutError') return 504;
+  return 502;
 }
 
 function isNonEmptyString(val: unknown, maxLen = MAX_TEXT_LENGTH): val is string {
@@ -435,24 +403,10 @@ export async function createFahhemnyApp() {
   // Health & provider configuration status (never exposes secrets)
   app.get('/api/health', (_req: Request, res: Response) => {
     const aiConfigured = Boolean(process.env.GEMINI_API_KEY?.trim() && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY');
-    const emailConfigured = Boolean(
-      process.env.RESEND_API_KEY?.trim() ||
-      (process.env.GMAIL_SMTP_USER?.trim() && process.env.GMAIL_SMTP_APP_PASSWORD?.trim()),
-    );
-    const whatsappConfigured = Boolean(
-      process.env.WHATSAPP_ACCESS_TOKEN?.trim() &&
-      process.env.WHATSAPP_PHONE_NUMBER_ID?.trim() &&
-      process.env.WHATSAPP_OTP_TEMPLATE_NAME?.trim() &&
-      process.env.WHATSAPP_OTP_TEMPLATE_NAME.trim().toLowerCase() !== 'hello_world' &&
-      process.env.SESSION_SECRET?.trim() &&
-      process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim(),
-    );
     const adminPasscodeConfigured = Boolean(process.env.ADMIN_PASSCODE?.trim() || claimedAdminCredential);
     res.json({
       ok: true,
       aiConfigured,
-      emailConfigured,
-      whatsappConfigured,
       adminPasscodeConfigured,
     });
   });
@@ -613,181 +567,6 @@ export async function createFahhemnyApp() {
     }
   });
 
-  // 0a. Send Email OTP via Gmail SMTP or Resend
-  app.post('/api/auth/email/send-otp', otpRateLimiter, async (req: Request, res: Response) => {
-    const resendKey = process.env.RESEND_API_KEY?.trim();
-    const gmailUser = process.env.GMAIL_SMTP_USER?.trim();
-    const gmailAppPassword = process.env.GMAIL_SMTP_APP_PASSWORD?.trim();
-    if (!resendKey && (!gmailUser || !gmailAppPassword)) {
-      return res.status(503).json({
-        error: 'لم يتم ضبط مزود إرسال البريد في إعدادات الأسرار (Secrets) على الخادم بعد.',
-        errorEn: 'No transactional email provider is configured in server Secrets yet.',
-      });
-    }
-
-    const email = normalizeValidEmail(req.body?.email);
-    const lang: 'ar' | 'en' = req.body?.language === 'en' ? 'en' : 'ar';
-    if (!email) {
-      return res.status(400).json({
-        error: 'يرجى إدخال بريد إلكتروني صحيح.',
-        errorEn: 'Please enter a valid email address.',
-      });
-    }
-
-    const now = Date.now();
-    const existing = otpStore.get(email);
-    if (existing && now - existing.lastSentAt < OTP_RESEND_COOLDOWN_MS) {
-      const waitSec = Math.ceil((OTP_RESEND_COOLDOWN_MS - (now - existing.lastSentAt)) / 1000);
-      return res.status(429).json({
-        error: `يرجى الانتظار ${waitSec} ثانية قبل طلب رمز جديد.`,
-        errorEn: `Please wait ${waitSec}s before requesting another code.`,
-      });
-    }
-
-    const code = crypto.randomInt(100000, 1000000).toString();
-    const rawFrom = (process.env.EMAIL_FROM || 'فهمني <onboarding@resend.dev>').replace(/[\r\n]/g, '').trim();
-
-    try {
-      if (gmailUser && gmailAppPassword) {
-        const smtp = nodemailer.createTransport({
-          service: 'gmail',
-          auth: { user: gmailUser, pass: gmailAppPassword.replace(/\s/g, '') },
-        });
-        await smtp.sendMail({
-          from: `فهمني — Fahhemny <${gmailUser}>`,
-          to: email,
-          subject: lang === 'ar' ? 'رمز التحقق للدخول إلى فهمني' : 'Your Fahhemny Verification Code',
-          text:
-            lang === 'ar'
-              ? `مرحباً بك في فهمني!\nرمز التحقق الخاص بك هو: ${code}\nصالح لمدة 10 دقائق. لا تشارك هذا الرمز مع أي شخص.`
-              : `Welcome to Fahhemny!\nYour verification code is: ${code}\nValid for 10 minutes. Do not share this code with anyone.`,
-          html: `<div dir="rtl" style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;">
-            <h2 style="color:#0f766e;margin-top:0;">فهمني — Fahhemny</h2>
-            <p style="color:#334155;font-size:15px;">استخدم رمز التحقق التالي لتأكيد بريدك الإلكتروني والدخول:</p>
-            <div style="font-size:28px;font-weight:bold;letter-spacing:6px;background:#f0fdfa;color:#0f766e;padding:14px 20px;border-radius:10px;text-align:center;margin:16px 0;">${code}</div>
-            <p style="color:#64748b;font-size:12px;">الرمز صالح لمدة 10 دقائق فقط.</p>
-          </div>`,
-        });
-      } else {
-        const resendResp = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${resendKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            from: rawFrom,
-            to: [email],
-            subject: lang === 'ar' ? 'رمز التحقق للدخول إلى فهمني' : 'Your Fahhemny Verification Code',
-            text:
-              lang === 'ar'
-                ? `مرحباً بك في فهمني!\nرمز التحقق الخاص بك هو: ${code}\nصالح لمدة 10 دقائق. لا تشارك هذا الرمز مع أي شخص.`
-                : `Welcome to Fahhemny!\nYour verification code is: ${code}\nValid for 10 minutes. Do not share this code with anyone.`,
-            html: `<div dir="rtl" style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;">
-              <h2 style="color:#0f766e;margin-top:0;">فهمني — Fahhemny</h2>
-              <p style="color:#334155;font-size:15px;">استخدم رمز التحقق التالي لتأكيد بريدك الإلكتروني والدخول:</p>
-              <div style="font-size:28px;font-weight:bold;letter-spacing:6px;background:#f0fdfa;color:#0f766e;padding:14px 20px;border-radius:10px;text-align:center;margin:16px 0;">${code}</div>
-              <p style="color:#64748b;font-size:12px;">الرمز صالح لمدة 10 دقائق فقط.</p>
-            </div>`,
-          }),
-        });
-        if (!resendResp.ok) {
-          let resendErrMsg = '';
-          try {
-            const errBody = (await resendResp.json()) as { message?: string };
-            resendErrMsg = errBody?.message ? String(errBody.message) : '';
-          } catch {
-            resendErrMsg = '';
-          }
-          console.error('Resend API rejected email delivery with status:', resendResp.status);
-          return res.status(502).json({
-            error: resendErrMsg
-              ? `تعذر إرسال البريد عبر Resend: ${resendErrMsg}`
-              : 'تعذر إرسال رمز التحقق عبر مزود البريد حالياً.',
-            errorEn: resendErrMsg
-              ? `Resend rejected email delivery: ${resendErrMsg}`
-              : 'Email provider rejected the delivery request.',
-          });
-        }
-      }
-
-      otpStore.set(email, {
-        codeHash: hashOtp(email, code),
-        expiresAt: now + OTP_TTL_MS,
-        attempts: 0,
-        lastSentAt: now,
-      });
-
-      return res.json({ ok: true, email, expiresInSeconds: 600 });
-    } catch (err) {
-      console.error('Resend request failed:', err instanceof Error ? err.message : 'network error');
-      return res.status(502).json({
-        error: 'تعذر الاتصال بخدمة إرسال البريد الإلكتروني حالياً.',
-        errorEn: 'Could not reach transactional email provider.',
-      });
-    }
-  });
-
-  // 0b. Verify Email OTP
-  app.post('/api/auth/email/verify-otp', otpRateLimiter, (req: Request, res: Response) => {
-    const email = normalizeValidEmail(req.body?.email);
-    const code = typeof req.body?.code === 'string' ? req.body.code.trim() : '';
-
-    if (!email || !/^\d{6}$/.test(code)) {
-      return res.status(400).json({
-        error: 'أدخل البريد الإلكتروني ورمز التحقق المكون من 6 أرقام.',
-        errorEn: 'Enter your email and the 6-digit verification code.',
-      });
-    }
-
-    const record = otpStore.get(email);
-    if (!record || Date.now() > record.expiresAt) {
-      otpStore.delete(email);
-      return res.status(400).json({
-        error: 'انتهت صلاحية الرمز أو لم يتم إرساله بعد. اطلب رمزاً جديداً.',
-        errorEn: 'Verification code expired or not found. Request a new code.',
-      });
-    }
-
-    record.attempts += 1;
-    if (record.attempts > OTP_MAX_ATTEMPTS) {
-      otpStore.delete(email);
-      return res.status(429).json({
-        error: 'تم استنفاد محاولات الإدخال الخاطئ. يرجى طلب رمز جديد.',
-        errorEn: 'Too many invalid attempts. Please request a new code.',
-      });
-    }
-
-    const expectedHex = record.codeHash;
-    const actualHex = hashOtp(email, code);
-    const match = crypto.timingSafeEqual(Buffer.from(actualHex, 'hex'), Buffer.from(expectedHex, 'hex'));
-
-    if (!match) {
-      return res.status(400).json({
-        error: 'رمز التحقق غير صحيح. راجع بريدك وحاول مرة أخرى.',
-        errorEn: 'Incorrect verification code. Please check your email and try again.',
-      });
-    }
-
-    otpStore.delete(email);
-    const sessionToken = signEmailSessionToken(email);
-    return res.json({
-      ok: true,
-      verified: true,
-      email,
-      sessionToken,
-      firebasePassword: deriveFirebaseEmailPassword(email),
-    });
-  });
-
-  app.post('/api/auth/whatsapp/send-otp', otpRateLimiter, async (req: Request, res: Response) => {
-    await whatsappSendOtpHandler(req, res);
-  });
-
-  app.post('/api/auth/whatsapp/verify-otp', otpRateLimiter, async (req: Request, res: Response) => {
-    await whatsappVerifyOtpHandler(req, res);
-  });
-
   // 1. Step-by-step AI lesson explanation action
   app.post('/api/ai/explain', aiRateLimiter, async (req: Request, res: Response) => {
     const ai = getAiClient();
@@ -833,8 +612,7 @@ export async function createFahhemnyApp() {
     }`;
 
     try {
-      const response = await ai.models.generateContent({
-        model: MODEL_ID,
+      const response = await generateTutorContent(ai, {
         contents: prompt,
         config: {
           systemInstruction: buildTutorSystemInstruction({
@@ -852,7 +630,7 @@ export async function createFahhemnyApp() {
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Unknown Gemini API error';
       console.error('AI explain error:', message);
-      res.status(502).json({
+      res.status(getAiFailureStatus(err)).json({
         error: 'تعذر الحصول على شرح إضافي حالياً. يمكنك مراجعة محتوى الدرس والمحاولة مرة أخرى.',
         errorEn: 'Could not reach the AI service right now. Please try again shortly.',
       });
@@ -911,8 +689,7 @@ export async function createFahhemnyApp() {
     parts.push({ text: fullText });
 
     try {
-      const response = await ai.models.generateContent({
-        model: MODEL_ID,
+      const response = await generateTutorContent(ai, {
         contents: { parts },
         config: {
           systemInstruction: buildTutorSystemInstruction({
@@ -929,7 +706,7 @@ export async function createFahhemnyApp() {
     } catch (err: unknown) {
       const errMsg = err instanceof Error ? err.message : 'Unknown error';
       console.error('AI chat error:', errMsg);
-      res.status(502).json({
+      res.status(getAiFailureStatus(err)).json({
         error: 'تعذر الرد حالياً من خدمة الذكاء الاصطناعي. يرجى المحاولة بعد قليل.',
         errorEn: 'Failed to get a response from the AI service. Please try again.',
       });
@@ -983,8 +760,7 @@ Strict rules:
 3. Explain feedback step by step in a supportive way so the student understands the solution.`;
 
     try {
-      const response = await ai.models.generateContent({
-        model: MODEL_ID,
+      const response = await generateTutorContent(ai, {
         contents: {
           parts: [
             { inlineData: { mimeType, data } },
@@ -1030,7 +806,7 @@ Strict rules:
     } catch (err: unknown) {
       const errMsg = err instanceof Error ? err.message : 'Unknown error';
       console.error('AI homework review error:', errMsg);
-      res.status(502).json({
+      res.status(getAiFailureStatus(err)).json({
         error: 'تعذر تحليل صورة الواجب حالياً. يرجى المحاولة مرة أخرى لاحقاً.',
         errorEn: 'Could not analyze homework image right now. Please try again later.',
       });
@@ -1060,8 +836,7 @@ Strict rules:
       : `Create 2 multiple-choice practice questions (4 options each) based on the lesson "${lessonTitle}" for grade ${numericGrade}, with supportive explanations. Summary: ${String(summary || '').slice(0, 800)}`;
 
     try {
-      const response = await ai.models.generateContent({
-        model: MODEL_ID,
+      const response = await generateTutorContent(ai, {
         contents: prompt,
         config: {
           systemInstruction: buildTutorSystemInstruction({
@@ -1092,7 +867,7 @@ Strict rules:
       res.json({ questions: Array.isArray(parsed) ? parsed : [] });
     } catch (err: unknown) {
       console.error('AI practice error:', err);
-      res.status(502).json({
+      res.status(getAiFailureStatus(err)).json({
         error: 'تعذر إنشاء أسئلة إضافية حالياً.',
         errorEn: 'Could not generate extra practice questions right now.',
       });

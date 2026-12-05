@@ -12,7 +12,7 @@ const rulesText = fs.readFileSync(new URL('./firestore.rules', import.meta.url),
 assert.match(rulesText, /rules_version\s*=\s*'2';/, 'Rules version 2 must be declared');
 assert.match(rulesText, /match \/\{document=\*\*\}\s*\{\s*allow read, write: if false;/, 'Default deny catch-all must appear first');
 assert.match(rulesText, /request\.auth\.token\.email_verified == true/, 'Email-verified users must be recognized');
-assert.match(rulesText, /request\.auth\.token\.phone_verified == true/, 'WhatsApp custom-token users must carry a server-verified phone claim');
+assert.match(rulesText, /firebase\.sign_in_provider == 'google\.com'/, 'Google sign-in provider must be recognized');
 assert.match(rulesText, /incoming\(\)\.role == 'student'/, 'User creation must enforce student role');
 assert.match(rulesText, /incoming\(\)\.role == existing\(\)\.role/, 'User update must prevent role escalation');
 assert.match(rulesText, /isValidId\(/, 'Path variable ID hardening must be active');
@@ -43,7 +43,6 @@ const dirtyDozenChecks = [
   { name: 'Privilege escalation on user update', pass: rulesText.includes('incoming().role == existing().role') },
   { name: 'Shadow field injection guard', pass: rulesText.includes('affectedKeys().hasOnly(') && rulesText.includes('keys().hasOnly(') },
   { name: 'Email spoof protection', pass: rulesText.includes('request.auth.token.email_verified == true') },
-  { name: 'WhatsApp verified phone access', pass: rulesText.includes('request.auth.token.phone_verified == true') },
   { name: 'Owner-scoped list queries', pass: rulesText.includes('existing().userId == request.auth.uid') },
   { name: 'ID poisoning guard', pass: rulesText.includes("id.matches('^[a-zA-Z0-9_\\\\-]+$')") },
   { name: 'Chat message Master Gate', pass: rulesText.includes('get(/databases/$(database)/documents/chat_sessions/$(sessionId)).data.userId == request.auth.uid') },
