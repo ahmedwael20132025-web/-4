@@ -125,7 +125,7 @@ function FahhemnyShell() {
     window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
   };
 
-  const activeProgress = progressList.find((p) => p.lessonId === activeLesson.id);
+  const activeProgress = activeLesson ? progressList.find((p) => p.lessonId === activeLesson.id) : undefined;
 
   if (!authReady) {
     return (

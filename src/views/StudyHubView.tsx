@@ -76,10 +76,10 @@ export function buildSubjectBooks(
         subject,
         grade: lesson.grade,
         term: lesson.term,
-        titleAr: `كتاب ${SUBJECT_META[subject].nameAr} — ${formatGradeLabel(lesson.grade, 'ar')} — الفصل الدراسي ${
+        titleAr: `كتاب ${(SUBJECT_META[subject] || SUBJECT_META.science).nameAr} — ${formatGradeLabel(lesson.grade, 'ar')} — الفصل الدراسي ${
           lesson.term === 1 ? 'الأول' : 'الثاني'
         }`,
-        titleEn: `${SUBJECT_META[subject].nameEn} Book — ${formatGradeLabel(lesson.grade, 'en')} — Term ${lesson.term}`,
+        titleEn: `${(SUBJECT_META[subject] || SUBJECT_META.science).nameEn} Book — ${formatGradeLabel(lesson.grade, 'en')} — Term ${lesson.term}`,
         lessons: [lesson],
       });
     });
@@ -125,16 +125,16 @@ export const StudyHubView: React.FC<StudyHubViewProps> = ({
     const applicable = getApplicableSubjects(grade);
     // Only subjects that belong to the student's own grade/track curriculum.
     const withContent = applicable.filter((s) =>
-      ministryBooks.some((b) => b.subject === s && b.grade === grade) ||
-      lessons.some((l) => l.subject === s && l.grade === grade && (l.track === 'both' || l.track === track)),
+      ministryBooks.some((b) => b && b.subject === s && b.grade === grade) ||
+      lessons.some((l) => l && l.subject === s && l.grade === grade && (l.track === 'both' || l.track === track)),
     );
     return withContent.length > 0 ? withContent : applicable;
   }, [grade, track, lessons, ministryBooks]);
 
   const allBooks = useMemo(() => {
-    const list = subject ? buildSubjectBooks(lessons, subject, ministryBooks) : [];
+    const list = subject ? buildSubjectBooks(lessons, subject, ministryBooks).filter((b) => b.grade === grade) : [];
     return list;
-  }, [lessons, subject, ministryBooks]);
+  }, [lessons, subject, ministryBooks, grade]);
 
   const books = useMemo(() => {
     return allBooks
@@ -281,9 +281,9 @@ export const StudyHubView: React.FC<StudyHubViewProps> = ({
       {stage === 'subjects' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {subjects.map((sub, idx) => {
-            const meta = SUBJECT_META[sub];
-            const count = lessons.filter((l) => l.subject === sub).length + ministryBooks.filter((b) => b.subject === sub).length;
-            const bookCount = buildSubjectBooks(lessons, sub, ministryBooks).filter((b) => b.term === termFilter).length;
+            const meta = SUBJECT_META[sub] || SUBJECT_META.science;
+            const count = lessons.filter((l) => l && l.subject === sub && l.grade === grade).length + ministryBooks.filter((b) => b && b.subject === sub && b.grade === grade).length;
+            const bookCount = buildSubjectBooks(lessons, sub, ministryBooks).filter((b) => b.grade === grade && b.term === termFilter).length;
             return (
               <button
                 key={sub}
