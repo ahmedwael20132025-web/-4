@@ -22,6 +22,8 @@ import {
 } from '../types/fahhemny';
 import { SUBJECT_META, formatGradeLabel, getApplicableSubjects } from '../lib/i18n';
 import { MINISTRY_BOOKS, MinistryBook } from '../data/ministryBooks';
+import { getBookLessons } from '../data/bookLessons';
+import { LessonVideo } from '../components/LessonVideo';
 import { useMinistryBooks } from '../hooks/useMinistryBooks';
 
 export interface StudyBook {
@@ -128,6 +130,7 @@ export const StudyHubView: React.FC<StudyHubViewProps> = ({
     );
   }, [lessons, subject, grade, ministryBooks]);
   const activeBook = books.find((b) => b.id === bookId) || books[0];
+  const ministryLessons = activeBook ? getBookLessons(activeBook.id) : [];
   const completedIds = new Set(progressList.filter((p) => p.status === 'completed').map((p) => p.lessonId));
 
   const openSubject = (sub: SubjectId) => {
@@ -399,14 +402,73 @@ export const StudyHubView: React.FC<StudyHubViewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {activeBook.lessons.length === 0 && (
+            {ministryLessons.length > 0 ? (
+              ministryLessons.map((lesson, idx) => (
+                <article
+                  key={lesson.id}
+                  className="scene-rise bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col gap-4"
+                >
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                      <span>{lesson.unitTitleAr}</span>
+                      <span className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-300 font-bold">
+                        <PlayCircle className="w-3.5 h-3.5" />
+                        {language === 'ar' ? 'فيديو شرح' : 'Video lesson'}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                      {lesson.titleAr}
+                    </h3>
+                  </div>
+                  <LessonVideo
+                    lesson={{
+                      id: lesson.id,
+                      academicYear: '2026-2027',
+                      stage: activeBook.grade <= 6 ? 'primary' : 'preparatory',
+                      grade: activeBook.grade,
+                      track: 'both',
+                      term: activeBook.term,
+                      subject: activeBook.subject,
+                      unitTitleAr: lesson.unitTitleAr,
+                      unitTitleEn: lesson.unitTitleAr,
+                      titleAr: lesson.titleAr,
+                      titleEn: lesson.titleAr,
+                      overviewAr: '',
+                      overviewEn: '',
+                      objectivesAr: [],
+                      objectivesEn: [],
+                      sections: [],
+                      vocabulary: [],
+                      workedExamples: [],
+                      homeworkQuestions: [],
+                      quizBank: [],
+                      sourceTitle: activeBook.titleAr,
+                      sourceUrl: activeBook.pdfUrl ?? '',
+                      verificationStatus: 'verified',
+                    }}
+                    language={language}
+                  />
+                  {activeBook.pdfUrl && (
+                    <a
+                      href={activeBook.pdfUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                    >
+                      <span>{language === 'ar' ? 'فتح كتاب الوزارة PDF' : 'Open ministry PDF'}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </article>
+              ))
+            ) : activeBook.lessons.length === 0 ? (
               <div className="md:col-span-2 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">
                 {language === 'ar'
                   ? 'الكتاب متاح من الوزارة كملف PDF، وأسماء دروسه هتظهر هنا أول ما نضيفها. تقدر تفتح الكتاب من الزر اللي فوق أو تسأل المعلم المساعد في أي درس.'
                   : 'The ministry PDF is available above; lesson names will appear here once added. Open the book or ask the AI tutor about any lesson.'}
               </div>
-            )}
-            {activeBook.lessons.map((lesson) => {
+            ) : null}
+            {ministryLessons.length === 0 && activeBook.lessons.map((lesson) => {
               const done = completedIds.has(lesson.id);
               return (
                 <article
