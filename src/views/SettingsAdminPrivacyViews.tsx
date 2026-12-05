@@ -242,27 +242,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </form>
 
-      {/* Admin Passcode Notice & Shortcut */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-        <div className="space-y-1 max-w-xl">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-teal-700 dark:text-teal-300" />
-            <span>{language === 'ar' ? 'كلمة مرور بوابة الإدارة' : 'Admin Portal Passcode'}</span>
-          </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            {language === 'ar'
-              ? 'حسابات الطلاب تعمل بتسجيل دخول آمن عبر Google أو البريد وكلمة المرور. لتغيير كلمة مرور بوابة الإدارة الخاصة بك، انتقل إلى لوحة الإدارة.'
-              : 'Student accounts sign in securely via Google or email and password. To update the Admin Portal passcode, open the protected /admin portal.'}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => onNavigate('admin')}
-          className="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-teal-700 hover:bg-slate-800 dark:hover:bg-teal-600 text-white text-xs font-bold transition-colors whitespace-nowrap"
-        >
-          {language === 'ar' ? 'فتح بوابة الإدارة لتغيير كلمة المرور' : 'Open /admin to Change Passcode'}
-        </button>
-      </section>
 
       {/* Data Retention & Account Deletion */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
