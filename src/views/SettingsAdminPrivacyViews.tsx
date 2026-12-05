@@ -14,7 +14,10 @@ import {
   Plus,
   ShieldCheck,
   Trash2,
+  Users,
 } from 'lucide-react';
+import { collection, getDocs, limit, query } from 'firebase/firestore';
+import { db } from '../lib/firebase';
 import {
   AcademicYear,
   AdminAuditLog,
@@ -412,11 +415,39 @@ export const AdminView: React.FC<AdminViewProps> = ({
   const [adminError, setAdminError] = useState<string | null>(null);
   const [savingAdmin, setSavingAdmin] = useState(false);
 
+  // Read-only user directory (admin can list users; role changes remain server-side).
+  const [users, setUsers] = useState<Array<UserProfile & { email?: string }>>([]);
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [usersError, setUsersError] = useState<string | null>(null);
+
   const dedicatedAdminUrl =
     typeof window !== 'undefined' ? `${window.location.origin}/admin` : '/admin';
 
   const isFirstRunSetup =
     !adminAuthStatus.envPasscodeConfigured && !adminAuthStatus.bootstrapClaimed;
+
+  useEffect(() => {
+    if (!isAdminUser) return;
+    let active = true;
+    setUsersLoading(true);
+    setUsersError(null);
+    getDocs(query(collection(db, 'users'), limit(100)))
+      .then((snap) => {
+        if (!active) return;
+        setUsers(
+          snap.docs.map((d) => ({ ...(d.data() as UserProfile), uid: d.id })),
+        );
+      })
+      .catch(() => {
+        if (active) setUsersError(language === 'ar' ? 'تعذر تحميل قائمة المستخدمين.' : 'Could not load the user directory.');
+      })
+      .finally(() => {
+        if (active) setUsersLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isAdminUser, language]);
 
   useEffect(() => {
     if (selected) {
@@ -1148,6 +1179,89 @@ export const AdminView: React.FC<AdminViewProps> = ({
         )}
       </div>
 
+      {/* Admin KPIs */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label={language === 'ar' ? 'مؤشرات لوحة الإدارة' : 'Admin dashboard metrics'}>
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
+          <div className="font-bold text-slate-900 dark:text-white">{language === 'ar' ? 'إجمالي الدروس' : 'Total lessons'}</div>
+          <div className="text-2xl font-extrabold text-teal-700 dark:text-teal-300 tabular-nums">{lessons.length.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US')}</div>
+        </div>
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
+          <div className="font-bold text-slate-900 dark:text-white">{language === 'ar' ? 'دروس موثّقة' : 'Verified lessons'}</div>
+          <div className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">{lessons.filter((l) => l.verificationStatus === 'verified').length.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US')}</div>
+        </div>
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
+          <div className="font-bold text-slate-900 dark:text-white">{language === 'ar' ? 'بانتظار المراجعة' : 'Needs review'}</div>
+          <div className="text-2xl font-extrabold text-amber-700 dark:text-amber-300 tabular-nums">{lessons.filter((l) => l.verificationStatus === 'needs_verification').length.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US')}</div>
+        </div>
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
+          <div className="font-bold text-slate-900 dark:text-white">{language === 'ar' ? 'حسابات الطلاب' : 'Student accounts'}</div>
+          <div className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{users.length.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US')}</div>
+        </div>
+      </div>
+
+      {/* Users & Permissions (read-only directory for competition compliance) */}
+      <section aria-labelledby="admin-users-heading" className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="admin-users-heading" className="text-sm font-bold text-slate-900 dark:text-white">
+              {language === 'ar' ? 'المستخدمون والصلاحيات' : 'Users & Permissions'}
+            </h2>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              {language === 'ar'
+                ? 'عرض حسابات الطلاب ودرجاتهم وأدوارهم. تغيير الأدوار يتم من لوحة Firebase الإدارية حفاظاً على الأمان.'
+                : 'Read-only directory of students, grades, and roles. Role changes stay in the Firebase admin console for safety.'}
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 text-[11px] font-bold">
+            <Users className="w-3.5 h-3.5" />
+            {users.length.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US')}
+          </span>
+        </div>
+
+        {usersLoading && (
+          <p className="text-xs text-slate-500" role="status">{language === 'ar' ? 'جارٍ تحميل المستخدمين...' : 'Loading users...'}</p>
+        )}
+        {usersError && (
+          <p className="text-xs text-rose-700 dark:text-rose-300" role="alert">{usersError}</p>
+        )}
+        {!usersLoading && !usersError && users.length === 0 && (
+          <p className="text-xs text-slate-500">{language === 'ar' ? 'لا توجد حسابات طلاب مسجلة بعد.' : 'No student accounts yet.'}</p>
+        )}
+        {!usersLoading && !usersError && users.length > 0 && (
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs text-start">
+              <thead className="text-slate-500 dark:text-slate-400">
+                <tr className="border-b border-slate-200 dark:border-slate-800">
+                  <th scope="col" className="py-2 pe-3 text-start font-semibold">{language === 'ar' ? 'الاسم' : 'Name'}</th>
+                  <th scope="col" className="py-2 pe-3 text-start font-semibold">{language === 'ar' ? 'الصف' : 'Grade'}</th>
+                  <th scope="col" className="py-2 pe-3 text-start font-semibold">{language === 'ar' ? 'المسار' : 'Track'}</th>
+                  <th scope="col" className="py-2 pe-3 text-start font-semibold">{language === 'ar' ? 'الدور' : 'Role'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {users.slice(0, 12).map((u) => (
+                  <tr key={u.uid} className="border-b border-slate-100 dark:border-slate-800/70 last:border-0">
+                    <td className="py-2 pe-3 font-semibold text-slate-900 dark:text-slate-100">{u.displayName || '—'}</td>
+                    <td className="py-2 pe-3 text-slate-600 dark:text-slate-300">{u.grade ? formatGradeLabel(u.grade, language) : '—'}</td>
+                    <td className="py-2 pe-3 text-slate-600 dark:text-slate-300">{u.track === 'languages' ? (language === 'ar' ? 'لغات' : 'Languages') : (language === 'ar' ? 'عربي' : 'Arabic')}</td>
+                    <td className="py-2 pe-3">
+                      <span className={`inline-flex px-2 py-0.5 rounded-md text-[11px] font-bold ${u.role === 'admin' ? 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}>
+                        {u.role === 'admin' ? (language === 'ar' ? 'مدير' : 'Admin') : (language === 'ar' ? 'طالب' : 'Student')}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {users.length > 12 && (
+              <p className="pt-2 text-[11px] text-slate-500">
+                {language === 'ar' ? `يتم عرض أول 12 من ${users.length} حساباً.` : `Showing first 12 of ${users.length} accounts.`}
+              </p>
+            )}
+          </div>
+        )}
+      </section>
+
       {/* System Health (no student chats or secrets exposed) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
@@ -1218,6 +1332,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
             type="text"
             value={newYearInput}
             onChange={(e) => setNewYearInput(e.target.value)}
+            aria-label={language === 'ar' ? 'سنة دراسية جديدة' : 'New academic year'}
             placeholder="2027-2028"
             dir="ltr"
             className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono-code w-32"
@@ -1232,6 +1347,8 @@ export const AdminView: React.FC<AdminViewProps> = ({
         </div>
         {yearFeedback && (
           <div
+            role="status"
+            aria-live="polite"
             className={`w-full text-xs font-semibold ${
               yearFeedback.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'
             }`}
@@ -1257,6 +1374,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               maxLength={160}
               value={newLessonTitle}
               onChange={(e) => setNewLessonTitle(e.target.value)}
+              aria-label={language === 'ar' ? 'عنوان الدرس بالعربية' : 'Lesson title in Arabic'}
               placeholder={language === 'ar' ? 'عنوان الدرس بالعربية...' : 'Lesson Title (Arabic)...'}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
             />
@@ -1265,6 +1383,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               maxLength={160}
               value={newLessonTitleEn}
               onChange={(e) => setNewLessonTitleEn(e.target.value)}
+              aria-label={language === 'ar' ? 'عنوان الدرس بالإنجليزية' : 'Lesson title in English'}
               placeholder={language === 'ar' ? 'العنوان بالإنجليزية (اختياري)...' : 'Lesson Title (English, optional)...'}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
             />
@@ -1273,12 +1392,14 @@ export const AdminView: React.FC<AdminViewProps> = ({
               maxLength={160}
               value={newLessonUnit}
               onChange={(e) => setNewLessonUnit(e.target.value)}
+              aria-label={language === 'ar' ? 'اسم الوحدة' : 'Unit name'}
               placeholder={language === 'ar' ? 'اسم الوحدة (مثال: الوحدة الأولى)...' : 'Unit Name (e.g., Unit 1)...'}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
             />
             <div className="grid grid-cols-2 gap-2">
               <select
                 value={newLessonYear}
+                aria-label={language === 'ar' ? 'العام الدراسي للدرس' : 'Lesson academic year'}
                 onChange={(e) => setNewLessonYear(e.target.value as AcademicYear)}
                 className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
               >
@@ -1290,6 +1411,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               </select>
               <select
                 value={newLessonGrade}
+                aria-label={language === 'ar' ? 'الصف الدراسي للدرس' : 'Lesson grade'}
                 onChange={(e) => setNewLessonGrade(Number(e.target.value))}
                 className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
               >
@@ -1301,6 +1423,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               </select>
               <select
                 value={newLessonTrack}
+                aria-label={language === 'ar' ? 'المسار الدراسي للدرس' : 'Lesson school track'}
                 onChange={(e) => setNewLessonTrack(e.target.value as 'arabic' | 'languages' | 'both')}
                 className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
               >
@@ -1310,6 +1433,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               </select>
               <select
                 value={newLessonTerm}
+                aria-label={language === 'ar' ? 'الترم الدراسي للدرس' : 'Lesson term'}
                 onChange={(e) => setNewLessonTerm(Number(e.target.value) === 2 ? 2 : 1)}
                 className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
               >
@@ -1318,6 +1442,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               </select>
               <select
                 value={newLessonSubject}
+                aria-label={language === 'ar' ? 'مادة الدرس' : 'Lesson subject'}
                 onChange={(e) => setNewLessonSubject(e.target.value as SubjectId)}
                 className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
               >
@@ -1329,6 +1454,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               </select>
               <select
                 value={newLessonStatus}
+                aria-label={language === 'ar' ? 'حالة توثيق الدرس' : 'Lesson verification status'}
                 onChange={(e) => setNewLessonStatus(e.target.value as VerificationStatus)}
                 className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-semibold"
               >
@@ -1340,6 +1466,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               rows={2}
               value={newLessonOverview}
               onChange={(e) => setNewLessonOverview(e.target.value)}
+              aria-label={language === 'ar' ? 'ملخص الدرس' : 'Lesson overview'}
               placeholder={language === 'ar' ? 'ملخص الدرس...' : 'Short overview...'}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
             />
@@ -1347,6 +1474,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               rows={2}
               value={newLessonExplanation}
               onChange={(e) => setNewLessonExplanation(e.target.value)}
+              aria-label={language === 'ar' ? 'الشرح الأساسي للدرس' : 'Core lesson explanation'}
               placeholder={language === 'ar' ? 'الشرح الأساسي للدرس...' : 'Core explanation...'}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
             />
@@ -1354,6 +1482,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               type="url"
               value={newLessonSourceUrl}
               onChange={(e) => setNewLessonSourceUrl(e.target.value)}
+              aria-label={language === 'ar' ? 'رابط المصدر الرسمي' : 'Official source URL'}
               placeholder="https://studentbooks.moe.gov.eg/"
               dir="ltr"
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
@@ -1497,7 +1626,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 {language === 'ar' ? 'حفظ المراجعة وتسجيلها' : 'Save Review & Record Audit'}
               </button>
               {savedBanner && (
-                <div className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">{savedBanner}</div>
+                <div role="status" aria-live="polite" className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">{savedBanner}</div>
               )}
             </form>
           )}
