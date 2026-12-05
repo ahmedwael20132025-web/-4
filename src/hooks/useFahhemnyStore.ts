@@ -48,7 +48,7 @@ import {
   handleFirestoreError,
   testConnection,
 } from '../lib/firebase';
-import { SAMPLE_CURRICULUM_LESSONS } from '../data/sampleCurriculum';
+import { GENERATED_CURRICULUM_LESSONS } from '../data/generatedCurriculum';
 
 const ADMIN_BOOTSTRAP_EMAIL = 'mk1104239@gmail.com';
 
@@ -141,9 +141,11 @@ export function useFahhemnyStore() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const [lessons, setLessons] = useState<CurriculumLesson[]>(SAMPLE_CURRICULUM_LESSONS);
+  const [lessons, setLessons] = useState<CurriculumLesson[]>(GENERATED_CURRICULUM_LESSONS);
   const [customAcademicYears, setCustomAcademicYears] = useState<string[]>(['2026-2027', '2025-2026']);
-  const [activeLessonId, setActiveLessonId] = useState<string>(SAMPLE_CURRICULUM_LESSONS[0].id);
+  const [activeLessonId, setActiveLessonId] = useState<string>(
+    GENERATED_CURRICULUM_LESSONS.length ? GENERATED_CURRICULUM_LESSONS[0].id : '',
+  );
   const [progressList, setProgressList] = useState<LessonProgress[]>([]);
   const [quizAttempts, setQuizAttempts] = useState<QuizAttempt[]>([]);
   const [homeworkList, setHomeworkList] = useState<HomeworkSubmission[]>([]);
@@ -257,7 +259,7 @@ export function useFahhemnyStore() {
     }
 
     const byId = new Map<string, CurriculumLesson>();
-    SAMPLE_CURRICULUM_LESSONS.forEach((l) => byId.set(l.id, l));
+    GENERATED_CURRICULUM_LESSONS.forEach((l) => byId.set(l.id, l));
     serverLessons.forEach((l) => byId.set(l.id, l));
     remoteLessons.forEach((l) => byId.set(l.id, l));
     setLessons(Array.from(byId.values()));

@@ -448,17 +448,27 @@ export const StudyHubView: React.FC<StudyHubViewProps> = ({
                     }}
                     language={language}
                   />
-                  {activeBook.pdfUrl && (
-                    <a
-                      href={activeBook.pdfUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <button
+                      type="button"
+                      onClick={() => onSelectLesson(lesson.id, 'lesson')}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 text-white text-xs font-bold"
                     >
-                      <span>{language === 'ar' ? 'فتح كتاب الوزارة PDF' : 'Open ministry PDF'}</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>{language === 'ar' ? 'شرح الدرس (AI)' : 'Lesson explanation (AI)'}</span>
+                    </button>
+                    {activeBook.pdfUrl && (
+                      <a
+                        href={activeBook.pdfUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                      >
+                        <span>{language === 'ar' ? 'كتاب الوزارة PDF' : 'Ministry PDF'}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
                 </article>
               ))
             ) : activeBook.lessons.length === 0 ? (
