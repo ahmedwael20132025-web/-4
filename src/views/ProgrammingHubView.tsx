@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Code2, ExternalLink, PlayCircle } from 'lucide-react';
+import { BookOpen, Code2 } from 'lucide-react';
 import { AppRoute, CurriculumLesson, Language } from '../types/fahhemny';
 import { PROGRAMMING_COURSE_META } from '../data/programmingLessons';
 import { LessonVideo } from '../components/LessonVideo';
@@ -91,24 +91,31 @@ export const ProgrammingHubView: React.FC<ProgrammingHubViewProps> = ({
       </div>
 
       <div className="space-y-5">
-        {cls.map((lesson) => {
+        {cls.map((lesson, lessonIndex) => {
           const title = isAr ? lesson.titleAr : lesson.titleEn;
           const unit = isAr ? lesson.unitTitleAr : lesson.unitTitleEn;
           const section = lesson.sections?.[0];
           const expl = isAr ? section?.explanationAr : section?.explanationEn;
-          const hw = lesson.homeworkQuestions?.[0];
-          const hwText = isAr ? hw?.promptAr : hw?.promptEn;
+          const code = (isAr ? section?.exampleAr : section?.exampleEn) || section?.exampleEn || section?.exampleAr;
+          const homework = lesson.homeworkQuestions ?? [];
           return (
             <article
               key={lesson.id}
               className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 scene-rise"
             >
               <div className="flex items-start justify-between gap-3 flex-wrap">
-                <div>
-                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
-                    {title}
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{unit}</p>
+                <div className="flex items-start gap-3">
+                  <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 text-xs font-extrabold">
+                    {lessonIndex + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                      {title}
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      {isAr ? `الدرس ${lessonIndex + 1} من ${cls.length} · ${unit}` : `Lesson ${lessonIndex + 1} of ${cls.length} · ${unit}`}
+                    </p>
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -131,12 +138,52 @@ export const ProgrammingHubView: React.FC<ProgrammingHubViewProps> = ({
                 </div>
               )}
 
-              {hwText && (
-                <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/40 p-4">
-                  <div className="text-xs font-bold text-amber-700 dark:text-amber-300 mb-1">
-                    {isAr ? 'واجب' : 'Homework'}
+              {code && (
+                <div className="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                  <div className="px-4 pt-3 text-xs font-bold text-slate-300">
+                    {isAr ? 'مثال من الدرس' : 'Lesson example'}
                   </div>
-                  <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">{hwText}</p>
+                  <pre dir="ltr" className="px-4 pb-4 pt-2 overflow-x-auto text-xs sm:text-sm leading-relaxed text-emerald-200 font-mono whitespace-pre">
+                    <code>{code}</code>
+                  </pre>
+                </div>
+              )}
+
+              {homework.length > 0 && (
+                <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/40 p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-3 flex-wrap">
+                    <div className="text-xs font-bold text-amber-800 dark:text-amber-300">
+                      {isAr ? `واجب الدرس (${homework.length} مهام)` : `Lesson homework (${homework.length} tasks)`}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('homework')}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold"
+                    >
+                      {isAr ? 'رفع صورة الحل' : 'Upload your solution'}
+                    </button>
+                  </div>
+                  <ol className="space-y-2">
+                    {homework.map((item, hwIndex) => {
+                      const prompt = isAr ? item.promptAr : item.promptEn;
+                      const hint = isAr ? item.hintAr : item.hintEn;
+                      return (
+                        <li key={`${lesson.id}_hw_${hwIndex}`} className="flex items-start gap-2">
+                          <span className="shrink-0 mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 text-[11px] font-extrabold">
+                            {hwIndex + 1}
+                          </span>
+                          <div className="space-y-0.5">
+                            <p className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed">{prompt}</p>
+                            {hint && (
+                              <p className="text-[11px] text-amber-800/80 dark:text-amber-300/80">
+                                {isAr ? `تلميح: ${hint}` : `Hint: ${hint}`}
+                              </p>
+                            )}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
                 </div>
               )}
             </article>

@@ -141,6 +141,10 @@ export interface CurriculumLesson {
   homeworkQuestions: HomeworkQuestion[];
   quizBank: QuizQuestion[];
   youtubeId?: string;
+  /** Language family used to keep lesson videos on the right language (e.g. python, javascript, html_css, scratch). */
+  videoLanguage?: string;
+  /** Explicit YouTube search query so a lesson never inherits another language's video. */
+  videoQuery?: string;
   sourceTitle: string;
   sourceUrl: string;
   verificationStatus: VerificationStatus;

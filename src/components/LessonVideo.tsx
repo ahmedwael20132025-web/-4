@@ -12,6 +12,7 @@ interface ResolvedVideo {
   youtubeId: string;
   title: string;
   author?: string;
+  publishedText?: string;
 }
 
 /**
@@ -25,7 +26,9 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
   const unit = language === 'ar' ? lesson.unitTitleAr : lesson.unitTitleEn;
   const subject = language === 'ar' ? SUBJECT_META[lesson.subject].nameAr : SUBJECT_META[lesson.subject].nameEn;
 
-  const searchQuery = [title, unit, subject, lesson.subject === 'programming' ? '' : formatGradeLabel(lesson.grade, 'ar')].filter(Boolean).join(' ');
+  // دروس البرمجة عندها استعلام خاص باللغة نفسها، فلا يظهر فيديو جافا سكريبت داخل كورس بايثون.
+  const searchQuery = (lesson.videoQuery || '').trim()
+    || [title, unit, subject, lesson.subject === 'programming' ? '' : formatGradeLabel(lesson.grade, 'ar')].filter(Boolean).join(' ');
   const fallbackSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
 
   const [video, setVideo] = useState<ResolvedVideo | null>(
@@ -38,26 +41,30 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
       setStatus('loading');
       try {
         const params = new URLSearchParams({ key: lesson.id, q: searchQuery });
+        if (lesson.videoLanguage) params.set('lang', lesson.videoLanguage);
         if (refresh) params.set('refresh', '1');
         const res = await fetch(`/api/lessons/video?${params.toString()}`);
         if (!res.ok) throw new Error('lookup failed');
-        const data = (await res.json()) as { youtubeId?: string; title?: string; author?: string };
+        const data = (await res.json()) as { youtubeId?: string; title?: string; author?: string; publishedText?: string };
         if (!data?.youtubeId) throw new Error('no video');
-        setVideo({ youtubeId: data.youtubeId, title: data.title || title, author: data.author });
+        setVideo({ youtubeId: data.youtubeId, title: data.title || title, author: data.author, publishedText: data.publishedText });
         setStatus('ready');
       } catch {
         setStatus(video ? 'ready' : 'error');
       }
     },
-    [lesson.id, searchQuery, title, video],
+    [lesson.id, lesson.videoLanguage, searchQuery, title, video],
   );
 
   useEffect(() => {
-    if (!lesson.youtubeId) {
-      setVideo(null);
-      setStatus('loading');
-      void resolve(false);
+    if (lesson.youtubeId) {
+      setVideo({ youtubeId: lesson.youtubeId, title });
+      setStatus('ready');
+      return;
     }
+    setVideo(null);
+    setStatus('loading');
+    void resolve(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id]);
 
@@ -147,6 +154,7 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
         <div className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
           {language === 'ar' ? 'فيديو الدرس' : 'Lesson video'}
           {video.author ? ` · ${video.author}` : ''}
+          {video.publishedText ? ` · ${video.publishedText}` : ''}
         </div>
         <div className="flex items-center gap-3">
           {refreshButton}

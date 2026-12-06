@@ -96,8 +96,8 @@ for (const [bookId, lessons] of Object.entries(map)) {
     lines.push(`        id: 's1',`);
     lines.push(`        titleAr: ${JSON.stringify(title)},`);
     lines.push(`        titleEn: ${JSON.stringify(title)},`);
-    lines.push(`        explanationAr: ${JSON.stringify(`شرح مختصر: يتناول هذا الدرس موضوع «${title}» ضمن وحدة «${unit}». راجع الفيديو (YouTube) أعلاه وكتاب الوزارة PDF لتفاصيل الدرس والتمارين. يمكن سؤال المعلم (AI) لأي توضيح إضافي.`)},`);
-    lines.push(`        explanationEn: ${JSON.stringify(`Short explanation: this lesson covers "${title}" within the unit "${unit}". Review the YouTube video above and the ministry PDF for details and exercises. Ask the AI tutor for further clarification.`)},`);
+    lines.push(`        explanationAr: ${JSON.stringify(`شرح مختصر: يتناول هذا الدرس موضوع «${title}» ضمن وحدة «${unit}». راجع الفيديو (YouTube) أعلاه وكتاب الوزارة PDF لتفاصيل الدرس والتمارين. ويمكنك سؤال المعلم المساعد لأي توضيح إضافي.`)},`);
+    lines.push(`        explanationEn: ${JSON.stringify(`Short explanation: this lesson covers "${title}" within the unit "${unit}". Review the YouTube video above and the ministry PDF for details and exercises. Ask the helper tutor for further clarification.`)},`);
     lines.push(`        exampleAr: '',`);
     lines.push(`        exampleEn: '',`);
     lines.push(`      },`);

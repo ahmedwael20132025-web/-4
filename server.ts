@@ -445,6 +445,8 @@ interface LessonVideoEntry {
   title: string;
   author?: string;
   query: string;
+  langKey?: string;
+  publishedText?: string;
   resolvedAt: number;
   source: 'auto' | 'manual';
 }
@@ -503,8 +505,96 @@ async function isEmbeddableYouTube(videoId: string): Promise<{ title: string; au
   }
 }
 
-/** بيدور على يوتيوب ويرجع أول فيديو صالح قابل للتشغيل في مشغل مدمج. */
-async function findLessonVideo(query: string): Promise<{ youtubeId: string; title: string; author?: string } | null> {
+/**
+ * قواعد مطابقة لغة البرمجة: لازم اسم اللغة يظهر في عنوان الفيديو، وما ينفعش
+ * يظهر اسم لغة تانية. ده اللي يمنع فيديو JavaScript إنه يظهر جوه كورس Python.
+ */
+const VIDEO_LANGUAGE_RULES: Record<string, { require: RegExp; reject: RegExp }> = {
+  python: { require: /python|بايثون|پايثون/i, reject: /javascript|جافا\s*سكريبت|scratch|سكراتش|c\+\+|\bjava\b/i },
+  javascript: { require: /javascript|\bjs\b|جافا\s*سكريبت/i, reject: /python|بايثون|scratch|سكراتش|c\+\+/i },
+  html_css: { require: /html|css|اتش\s*تي\s*ام|سي\s*اس\s*اس/i, reject: /python|بايثون|javascript|جافا\s*سكريبت|scratch|سكراتش/i },
+  scratch: { require: /scratch|سكراتش/i, reject: /python|بايثون|javascript|جافا\s*سكريبت/i },
+};
+
+/** أقصى عمر مقبول لفيديو شرح — الأحدث أولاً، والقديم جداً يُستبعد. */
+const MAX_VIDEO_AGE_MONTHS = 48;
+
+interface YouTubeCandidate {
+  id: string;
+  title: string;
+  publishedText?: string;
+  author?: string;
+}
+
+function normalizeDigits(input: string): string {
+  return input
+    .replace(/[\u0660-\u0669]/g, (digit) => String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(digit)))
+    .replace(/[\u06f0-\u06f9]/g, (digit) => String('\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9'.indexOf(digit)));
+}
+
+/** يحوّل نص «قبل 3 أشهر» أو «3 months ago» إلى تقدير بالشهور. */
+function videoAgeMonths(publishedText?: string): number | null {
+  if (!publishedText) return null;
+  const text = normalizeDigits(publishedText).toLowerCase();
+  const units: Record<string, number> = {
+    second: 0, minute: 0, hour: 0, day: 0.1, week: 0.25, month: 1, year: 12,
+    'ثانية': 0, 'ثواني': 0, 'دقيقة': 0, 'دقائق': 0, 'ساعة': 0, 'ساعات': 0,
+    'يوم': 0.1, 'أيام': 0.1, 'أسبوع': 0.25, 'أسابيع': 0.25,
+    'شهر': 1, 'شهور': 1, 'أشهر': 1, 'سنة': 12, 'سنوات': 12, 'عام': 12, 'أعوام': 12,
+  };
+  const match = text.match(/(\d+)\s*(second|minute|hour|day|week|month|year|ثانية|ثواني|دقيقة|دقائق|ساعة|ساعات|يوم|أيام|أسبوع|أسابيع|شهر|شهور|أشهر|سنة|سنوات|عام|أعوام)/);
+  if (!match) {
+    // «قبل سنة» أو «a year ago» بدون رقم = سنة تقريباً
+    return /قبل|ago/.test(text) ? 12 : null;
+  }
+  const amount = Number(match[1]) || 1;
+  return amount * (units[match[2]] ?? 1);
+}
+
+function safeJsonText(raw: string): string {
+  try {
+    return JSON.parse(`"${raw}"`) as string;
+  } catch {
+    return raw;
+  }
+}
+
+function parseYouTubeCandidates(html: string): YouTubeCandidate[] {
+  const chunks = html.split('"videoRenderer":{').slice(1);
+  const seen = new Set<string>();
+  const candidates: YouTubeCandidate[] = [];
+  for (const chunk of chunks) {
+    const id = chunk.match(/"videoId":"([A-Za-z0-9_-]{11})"/)?.[1];
+    if (!id || seen.has(id)) continue;
+    const rawTitle =
+      chunk.match(/"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/)?.[1] ??
+      chunk.match(/"title":\{"simpleText":"((?:[^"\\]|\\.)*)"/)?.[1];
+    const title = rawTitle ? safeJsonText(rawTitle) : '';
+    if (!title) continue;
+    const rawPublished =
+      chunk.match(/"publishedTimeText":\{"simpleText":"((?:[^"\\]|\\.)*)"/)?.[1] ??
+      chunk.match(/"publishedTimeText":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/)?.[1];
+    const rawAuthor = chunk.match(/"ownerText":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/)?.[1];
+    seen.add(id);
+    candidates.push({
+      id,
+      title,
+      publishedText: rawPublished ? safeJsonText(rawPublished) : undefined,
+      author: rawAuthor ? safeJsonText(rawAuthor) : undefined,
+    });
+  }
+  return candidates;
+}
+
+/**
+ * بيدور على يوتيوب مرتّب بالأحدث، ويرشّح النتائج حسب لغة الدرس
+ * (لغة البرمجة لازم تكون في العنوان، ولغة تانية تُستبعد)، وبعدها يتأكد
+ * إن الفيديو قابل للتشغيل في مشغل مدمج.
+ */
+async function findLessonVideo(
+  query: string,
+  langKey?: string,
+): Promise<{ youtubeId: string; title: string; author?: string; publishedText?: string } | null> {
   try {
     const res = await fetch(
       `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&hl=ar&gl=EG&sp=CAI%3D`,
@@ -515,10 +605,46 @@ async function findLessonVideo(query: string): Promise<{ youtubeId: string; titl
     );
     if (!res.ok) return null;
     const html = await res.text();
-    const ids = Array.from(new Set(Array.from(html.matchAll(/"videoId":"([A-Za-z0-9_-]{11})"/g)).map((m) => m[1])));
-    for (const id of ids.slice(0, 6)) {
-      const meta = await isEmbeddableYouTube(id);
-      if (meta) return { youtubeId: id, title: meta.title, author: meta.author };
+    const rule = langKey ? VIDEO_LANGUAGE_RULES[langKey] : undefined;
+    const all = parseYouTubeCandidates(html);
+
+    let pool = rule
+      ? all.filter((item) => rule.require.test(item.title) && !rule.reject.test(item.title))
+      : all;
+    const recent = pool.filter((item) => {
+      const age = videoAgeMonths(item.publishedText);
+      return age === null || age <= MAX_VIDEO_AGE_MONTHS;
+    });
+    if (recent.length) pool = recent;
+
+    pool.sort((a, b) => (videoAgeMonths(a.publishedText) ?? 6) - (videoAgeMonths(b.publishedText) ?? 6));
+
+    if (!pool.length && rule) {
+      // ماكو نتيجة مطابقة لاسم اللغة بترتيب الأحدث — نجرب بحث عادي بدون ترتيب التاريخ.
+      const relaxed = await fetch(
+        `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&hl=ar&gl=EG`,
+        {
+          headers: { 'User-Agent': YOUTUBE_UA, 'Accept-Language': 'ar,en;q=0.8' },
+          signal: AbortSignal.timeout(12000),
+        },
+      );
+      if (relaxed.ok) {
+        pool = parseYouTubeCandidates(await relaxed.text())
+          .filter((item) => rule.require.test(item.title) && !rule.reject.test(item.title))
+          .sort((a, b) => (videoAgeMonths(a.publishedText) ?? 6) - (videoAgeMonths(b.publishedText) ?? 6));
+      }
+    }
+
+    for (const candidate of pool.slice(0, 8)) {
+      const meta = await isEmbeddableYouTube(candidate.id);
+      if (!meta) continue;
+      if (rule && !(rule.require.test(meta.title) && !rule.reject.test(meta.title))) continue;
+      return {
+        youtubeId: candidate.id,
+        title: meta.title,
+        author: meta.author,
+        publishedText: candidate.publishedText,
+      };
     }
     return null;
   } catch {
@@ -1376,6 +1502,7 @@ Strict rules:
   app.get('/api/lessons/video', lessonVideoRateLimiter, async (req: Request, res: Response) => {
     const key = String(req.query.key || '').trim().slice(0, 140);
     const query = String(req.query.q || '').trim().slice(0, 200);
+    const langKey = String(req.query.lang || '').trim().toLowerCase().slice(0, 20) || undefined;
     const refresh = req.query.refresh === '1';
     if (!key || !query) {
       return res.status(400).json({ error: 'محتاج اسم الدرس للبحث.', errorEn: 'A lesson key and search query are required.' });
@@ -1383,17 +1510,18 @@ Strict rules:
 
     const cache = readLessonVideoCache();
     const cached = cache[key];
-    const fresh = cached && Date.now() - cached.resolvedAt < LESSON_VIDEO_TTL_MS;
-    if (cached && cached.source === 'manual' && !refresh) {
+    const langMatches = !langKey || cached?.langKey === langKey;
+    const fresh = cached && langMatches && Date.now() - cached.resolvedAt < LESSON_VIDEO_TTL_MS;
+    if (cached && langMatches && cached.source === 'manual' && !refresh) {
       return res.json({ ok: true, ...cached, cached: true });
     }
     if (cached && fresh && !refresh) {
       return res.json({ ok: true, ...cached, cached: true });
     }
 
-    const found = await findLessonVideo(query);
+    const found = await findLessonVideo(query, langKey);
     if (!found) {
-      if (cached) {
+      if (cached && langMatches) {
         return res.json({ ok: true, ...cached, cached: true, stale: true });
       }
       return res.status(502).json({
@@ -1407,6 +1535,8 @@ Strict rules:
       title: found.title,
       author: found.author,
       query,
+      langKey,
+      publishedText: found.publishedText,
       resolvedAt: Date.now(),
       source: 'auto',
     };
