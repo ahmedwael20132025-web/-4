@@ -59,9 +59,6 @@ const SettingsView = React.lazy(() =>
 const ExamHubView = React.lazy(() =>
   import('./views/ExamHubView').then((module) => ({ default: module.ExamHubView })),
 );
-const ParentDashboardView = React.lazy(() =>
-  import('./views/ParentDashboardView').then((module) => ({ default: module.ParentDashboardView })),
-);
 
 function FahhemnyShell() {
   const store = useFahhemnyStore();
@@ -371,18 +368,8 @@ function FahhemnyShell() {
                 <ExamHubView
                   profile={profile}
                   lessons={lessons}
-                  onRecordAttempt={recordQuizAttempt}
-                />
-              )}
-
-              {route === 'parent' && (
-                <ParentDashboardView
-                  profile={profile}
-                  lessons={lessons}
                   progressList={progressList}
-                  quizAttempts={quizAttempts}
-                  onSelectLesson={handleSelectLesson}
-                  onNavigate={handleNavigate}
+                  onRecordAttempt={recordQuizAttempt}
                 />
               )}
 
