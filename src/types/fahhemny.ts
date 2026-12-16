@@ -23,6 +23,8 @@ export type AppRoute =
   | 'homework'
   | 'progress'
   | 'programming'
+  | 'exams'
+  | 'parent'
   | 'settings'
   | 'admin'
   | 'privacy';
