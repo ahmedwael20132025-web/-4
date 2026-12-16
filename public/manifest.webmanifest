@@ -1,0 +1,21 @@
+{
+  "name": "فهمني — Fahhemny",
+  "short_name": "فهمني",
+  "description": "منصة تعليمية مصرية لطلاب المرحلة الابتدائية والإعدادية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f7f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/src/assets/images/hero_fahhemny_poster_1795783097031.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
