@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Award, BookOpen, CheckCircle2, Clock, Printer, Sparkles, XCircle } from 'lucide-react';
-import { CurriculumLesson, QuizAttempt, SubjectId, UserProfile } from '../types/fahhemny';
+import { CurriculumLesson, LessonProgress, QuizAttempt, SubjectId, UserProfile } from '../types/fahhemny';
 import { SUBJECT_META, formatGradeLabel, getApplicableSubjects } from '../lib/i18n';
 import { printCompletionCertificate } from '../lib/certificate';
 import { ExamQuestion, buildExamQuestions, formatClock } from '../lib/examBuilder';
@@ -11,10 +11,11 @@ const QUESTION_LIMIT = 15;
 interface ExamHubViewProps {
   profile: UserProfile | null;
   lessons: CurriculumLesson[];
+  progressList?: LessonProgress[];
   onRecordAttempt: (attempt: Omit<QuizAttempt, 'id' | 'userId' | 'createdAt'>) => Promise<QuizAttempt>;
 }
 
-export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, onRecordAttempt }) => {
+export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, progressList = [], onRecordAttempt }) => {
   const grade = profile?.grade || 4;
   const subjects = getApplicableSubjects(grade);
   const [subject, setSubject] = useState<SubjectId>(subjects[0] || 'science');
@@ -92,6 +93,23 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, onRe
     setCertId('');
   };
 
+  const completedIds = new Set(progressList.filter((p) => p.status === 'completed').map((p) => p.lessonId));
+  const certStats = subjects.map((s) => {
+    const list = lessons.filter((l) => l.grade === grade && l.subject === s);
+    return { id: s, total: list.length, done: list.filter((l) => completedIds.has(l.id)).length };
+  });
+
+  const printSubjectCertificate = (subjectId: SubjectId, done: number, total: number) => {
+    printCompletionCertificate({
+      studentName: profile?.displayName || 'طالب فهمني',
+      gradeLabel: formatGradeLabel(grade, 'ar'),
+      title: `شهادة إتمام في مادة ${SUBJECT_META[subjectId].nameAr}`,
+      detail: `أتم الطالب ${done} من ${total} درساً في مادة ${SUBJECT_META[subjectId].nameAr}.`,
+      date: new Date().toLocaleDateString('ar-EG'),
+      certId: `FAH-${subjectId.toUpperCase()}-${new Date().getFullYear()}-${(profile?.uid || 'GUEST').slice(-4).toUpperCase()}`,
+    });
+  };
+
   if (phase === 'setup') {
     return (
       <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
@@ -130,6 +148,28 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, onRe
             <span>ابدأ الامتحان</span>
           </button>
         </div>
+        {certStats.some((s) => s.done > 0) && (
+          <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+              <Award className="h-4 w-4 text-teal-700 dark:text-teal-300" />
+              <span>شهادات إتمام المواد</span>
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-300">احفظ شهادة PDF لكل مادة أتممت دروسها.</p>
+            <div className="flex flex-wrap gap-2">
+              {certStats.filter((s) => s.done > 0).map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => printSubjectCertificate(s.id, s.done, s.total)}
+                  className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800"
+                >
+                  <Printer className="h-4 w-4" />
+                  <span>شهادة {SUBJECT_META[s.id].nameAr} PDF ({s.done}/{s.total})</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -183,7 +223,7 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, onRe
   }
 
   const percent = questions.length ? Math.round((score / questions.length) * 100) : 0;
-  const printCertificate = () => {
+  const printExamCertificate = () => {
     printCompletionCertificate({
       studentName: profile?.displayName || 'طالب فهمني',
       gradeLabel: formatGradeLabel(grade, 'ar'),
@@ -201,7 +241,7 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, onRe
         <div className="text-5xl font-extrabold tabular-nums text-slate-900 dark:text-white">{score}/{questions.length}</div>
         <div className="text-sm font-semibold text-slate-600 dark:text-slate-300">النسبة {percent}%</div>
         <div className="no-print flex flex-wrap justify-center gap-2">
-          <button type="button" onClick={printCertificate} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-teal-800">
+          <button type="button" onClick={printExamCertificate} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-teal-800">
             <Printer className="h-4 w-4" />
             <span>حفظ شهادة PDF</span>
           </button>
