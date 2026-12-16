@@ -24,8 +24,10 @@ export const TopNav: React.FC<TopNavProps> = ({
   const links: Array<{ id: AppRoute; label: string }> = [
     { id: profile ? 'dashboard' : 'landing', label: t.navHome },
     { id: 'study', label: language === 'ar' ? 'المذاكرة' : 'Study' },
+    { id: 'exams', label: language === 'ar' ? 'الامتحانات' : 'Exams' },
     { id: 'tutor', label: t.navTutor },
     { id: 'progress', label: t.navProgress },
+    { id: 'parent', label: language === 'ar' ? 'ولي الأمر' : 'Parents' },
     { id: isAdminUser ? 'admin' : 'programming', label: isAdminUser ? t.navAdmin : t.navCoding },
   ];
 
@@ -46,8 +48,8 @@ export const TopNav: React.FC<TopNavProps> = ({
           {t.brand}
         </button>
 
-        {/* Zone 2: 5 concise single-line text links */}
-        <nav aria-label={language === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'} className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        {/* Zone 2: concise single-line text links */}
+        <nav aria-label={language === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'} className="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600 dark:text-slate-300">
           {links.map((item) => {
             const active = route === item.id;
             return (
