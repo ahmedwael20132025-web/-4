@@ -27,7 +27,6 @@ export const TopNav: React.FC<TopNavProps> = ({
     { id: 'exams', label: language === 'ar' ? 'الامتحانات' : 'Exams' },
     { id: 'tutor', label: t.navTutor },
     { id: 'progress', label: t.navProgress },
-    { id: 'parent', label: language === 'ar' ? 'ولي الأمر' : 'Parents' },
     { id: isAdminUser ? 'admin' : 'programming', label: isAdminUser ? t.navAdmin : t.navCoding },
   ];
 
@@ -39,7 +38,6 @@ export const TopNav: React.FC<TopNavProps> = ({
   return (
     <header className="no-print sticky top-0 z-40 bg-white/95 dark:bg-[#070d19]/95 border-b border-slate-200/90 dark:border-slate-800/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Wordmark */}
         <button
           type="button"
           onClick={() => handleGo(profile ? 'dashboard' : 'landing')}
@@ -48,8 +46,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           {t.brand}
         </button>
 
-        {/* Zone 2: concise single-line text links */}
-        <nav aria-label={language === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'} className="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <nav aria-label={language === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'} className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
           {links.map((item) => {
             const active = route === item.id;
             return (
@@ -70,7 +67,6 @@ export const TopNav: React.FC<TopNavProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action + mobile menu trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
@@ -93,7 +89,6 @@ export const TopNav: React.FC<TopNavProps> = ({
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div id="mobile-navigation" role="navigation" aria-label={language === 'ar' ? 'القائمة mobile' : 'Mobile navigation'} className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070d19] px-4 py-3 space-y-1">
           {[
