@@ -7,6 +7,7 @@ import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import { Globe, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { TopNav } from './components/TopNav';
+import { MotivationBanner } from './components/MotivationBanner';
 import { useFahhemnyStore } from './hooks/useFahhemnyStore';
 import { UI_COPY } from './lib/i18n';
 import { AppRoute } from './types/fahhemny';
@@ -54,6 +55,12 @@ const PrivacyAndAboutView = React.lazy(() =>
 );
 const SettingsView = React.lazy(() =>
   import('./views/SettingsAdminPrivacyViews').then((module) => ({ default: module.SettingsView })),
+);
+const ExamHubView = React.lazy(() =>
+  import('./views/ExamHubView').then((module) => ({ default: module.ExamHubView })),
+);
+const ParentDashboardView = React.lazy(() =>
+  import('./views/ParentDashboardView').then((module) => ({ default: module.ParentDashboardView })),
 );
 
 function FahhemnyShell() {
@@ -247,18 +254,25 @@ function FahhemnyShell() {
               )}
 
               {route === 'dashboard' && (
-                <DashboardView
-                  language={language}
-                  profile={profile}
-                  lessons={lessons}
-                  progressList={progressList}
-                  quizAttempts={quizAttempts}
-                  reducedMotion={reducedMotion}
-                  onToggleReducedMotion={() => setReducedMotion((v) => !v)}
-                  onSelectLesson={handleSelectLesson}
-                  onNavigate={handleNavigate}
-                  onSaveProfile={saveStudentProfile}
-                />
+                <>
+                  <MotivationBanner
+                    profile={profile}
+                    progressList={progressList}
+                    quizAttempts={quizAttempts}
+                  />
+                  <DashboardView
+                    language={language}
+                    profile={profile}
+                    lessons={lessons}
+                    progressList={progressList}
+                    quizAttempts={quizAttempts}
+                    reducedMotion={reducedMotion}
+                    onToggleReducedMotion={() => setReducedMotion((v) => !v)}
+                    onSelectLesson={handleSelectLesson}
+                    onNavigate={handleNavigate}
+                    onSaveProfile={saveStudentProfile}
+                  />
+                </>
               )}
 
               {route === 'study' && (
@@ -350,6 +364,25 @@ function FahhemnyShell() {
                   quizAttempts={quizAttempts}
                   onSaveProfile={saveStudentProfile}
                   onSelectLesson={handleSelectLesson}
+                />
+              )}
+
+              {route === 'exams' && (
+                <ExamHubView
+                  profile={profile}
+                  lessons={lessons}
+                  onRecordAttempt={recordQuizAttempt}
+                />
+              )}
+
+              {route === 'parent' && (
+                <ParentDashboardView
+                  profile={profile}
+                  lessons={lessons}
+                  progressList={progressList}
+                  quizAttempts={quizAttempts}
+                  onSelectLesson={handleSelectLesson}
+                  onNavigate={handleNavigate}
                 />
               )}
 
