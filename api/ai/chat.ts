@@ -9,8 +9,38 @@ async function readBody(req: any): Promise<Record<string, unknown>> {
   });
 }
 
+// Lightweight in-memory rate limit for the serverless handler.
+// Vercel calls this function directly, so it does not pass through Express.
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_REQUESTS = 30;
+const rateBuckets = new Map<string, number[]>();
+
+function getClientKey(req: any): string {
+  const forwarded = req?.headers?.['x-forwarded-for'];
+  const raw = Array.isArray(forwarded) ? forwarded[0] : typeof forwarded === 'string' ? forwarded.split(',')[0] : '';
+  return (raw || req?.socket?.remoteAddress || 'unknown').toString().trim();
+}
+
+function isRateLimited(clientKey: string): boolean {
+  const now = Date.now();
+  const stamps = (rateBuckets.get(clientKey) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (stamps.length >= RATE_MAX_REQUESTS) {
+    rateBuckets.set(clientKey, stamps);
+    return true;
+  }
+  stamps.push(now);
+  rateBuckets.set(clientKey, stamps);
+  return false;
+}
+
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (isRateLimited(getClientKey(req))) {
+    return res.status(429).json({
+      error: 'تم تجاوز الحد المسموح به للطلبات مؤقتاً. يرجى الانتظار بضع دقائق والمحاولة مجدداً.',
+      errorEn: 'Rate limit reached temporarily. Please wait a few minutes and try again.',
+    });
+  }
   const key = process.env.GEMINI_API_KEY?.trim();
   if (!key) return res.status(503).json({ error: 'مفتاح الذكاء الاصطناعي غير مضبوط.', errorEn: 'AI API key is not configured.' });
   const body = await readBody(req);
@@ -60,6 +90,9 @@ export default async function handler(req: any, res: any) {
     ? `Grade ${body.grade}`
     : '';
   const lessonContext = [lessonTitle, subject, grade].filter(Boolean).join(' · ');
+  const reliabilityRule = language === 'ar'
+    ? 'إذا كانت المعلومة غير مؤكدة أو خارج نطاق الدرس، قل ذلك بصراحة في جملة قصيرة واطلب من الطالب مراجعة الكتاب المدرسي أو سؤال معلمه.'
+    : 'If information is uncertain or outside the lesson, say so in one short sentence and ask the student to check the school book or teacher.';
   const systemInstruction = language === 'ar'
     ? [
         'أنت معلم مصري هادئ وواضح لطلاب الصفوف 1 إلى 9.',
@@ -67,6 +100,7 @@ export default async function handler(req: any, res: any) {
         'اجعل الرد قصيراً ومناسباً للسؤال؛ اشرح بخطوات بسيطة فقط عندما يحتاج السؤال لذلك.',
         'لا تكرر السؤال ولا تضف خاتمة نمطية. إذا لم تعرف الإجابة، قل ذلك بوضوح ولا تخترع.',
         'لا تدّعِ أنك إنسان أو أن الشرح معتمد رسمياً.',
+        reliabilityRule,
         lessonContext ? `سياق الدرس: ${lessonContext}.` : '',
       ].filter(Boolean).join(' ')
     : [
@@ -75,6 +109,7 @@ export default async function handler(req: any, res: any) {
         'Keep replies concise and explain in simple steps only when useful.',
         'Do not restate the question or add a canned closing. If unsure, say so instead of guessing.',
         'Do not claim to be human or officially endorsed.',
+        reliabilityRule,
         lessonContext ? `Lesson context: ${lessonContext}.` : '',
       ].filter(Boolean).join(' ');
   const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
@@ -127,7 +162,15 @@ export default async function handler(req: any, res: any) {
       }
 
       const reply = data.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('').trim();
-      if (reply) return res.status(200).json({ reply });
+      if (reply) {
+        return res.status(200).json({
+          reply,
+          reliability: 'ai_unverified',
+          notice: language === 'ar'
+            ? 'الإجابة من مساعد ذكي وقد تحتاج مراجعة. راجع الكتاب المدرسي أو اسأل معلمك.'
+            : 'This answer comes from an AI assistant and may need checking. Check your school book or ask your teacher.',
+        });
+      }
       lastError = 'Gemini returned no text';
       break;
     } catch (error) {
@@ -149,7 +192,11 @@ export default async function handler(req: any, res: any) {
     });
   }
   return res.status(failureStatus).json({
-    error: `تعذر الرد من الذكاء الاصطناعي: ${lastError}`,
-    errorEn: `AI service could not respond: ${lastError}`,
+    error: failureStatus === 504
+      ? 'استغرق الرد وقتاً أطول من المتوقع. حاول مرة أخرى.'
+      : 'تعذر الرد من الذكاء الاصطناعي حالياً. حاول مرة أخرى بعد قليل.',
+    errorEn: failureStatus === 504
+      ? 'The answer took too long. Please try again.'
+      : 'The AI service could not respond right now. Please try again shortly.',
   });
 }
