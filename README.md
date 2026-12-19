@@ -1,73 +1,99 @@
-# Fahhemny (فهمني) — "Understand it your way"
+# فهمني | Fahhemny — «افهمها بطريقتك»
 
-**Creator:** Student Ahmed  
-**Category:** Student Competition — Applications and Websites  
-**Audience:** Egyptian Primary (Grades 1–6) and Preparatory (Grades 7–9) School Students  
+**صاحب المشروع:** الطالب أحمد  
+**الفئة:** مسابقة المبدع الصغير — تطبيقات ومواقع  
+**الجمهور:** طلاب المرحلة الابتدائية (الصف 1 إلى 6) والمرحلة الإعدادية (الصف 7 إلى 9) في مصر  
+**الموقع الحي:** https://fahmny.vercel.app
 
-Fahhemny is an Arabic-first (full RTL with an English LTR toggle) educational companion designed to help Egyptian school students understand lessons step by step, choose their school type (**مدرسة عربي** vs **مدرسة لغات**), practice safely without public leaderboards or pressure streaks, download printable A4 study sheets & completion certificates, and unlock optional beginner programming courses after completing a school lesson.
+فهمني منصة تعليمية مصرية بالعربية واتجاه RTL كامل، مع إمكانية التبديل للإنجليزية. تشرح الدروس خطوة بخطوة، وتفرّق بين مدرسة عربي ومدرسة لغات، وتتيح تدريباً آمناً بدون لوحة متصدرين عامة أو ضغط تنافسي، وتحمّل أوراق مراجعة A4 وشهادات إنجاز PDF، وتفتح كورسات برمجة للمبتدئين بعد إتمام درس دراسي.
 
----
-
-## Student Journey & Core Features
-
-1. **Sign-In First (`auth`)**:
-   - **Google Sign-In**: Verified Firebase Authentication (`signInWithPopup`) with owner-scoped Firestore persistence.
-   - **Firebase Email & Password**: Account creation, sign-in, email verification, password reset, and sign-out use Firebase Authentication. Passwords are never stored in application data.
-   - **Email OTP Sign-In**: Resend or Gmail SMTP can deliver a 6-digit sign-in code. Codes expire after 10 minutes and are rate-limited and HMAC-hashed.
-   - **Instant Demo Mode**: Immediate exploration using local fictional sample data without requiring login.
-2. **Profile & School Track Onboarding (`onboarding`)**:
-   - Choose preferred name, education stage & grade (Grades 1–9), academic year, term, and **School Type (`مدرسة عربي` vs `مدرسة لغات`)**—which adapts AI Tutor & explanation terminology automatically.
-3. **3D Animated Welcome & Programming Unlock Gate (`welcome` / `programming`)**:
-   - Interactive **Three.js 3D scene** with a `reduced-motion` toggle, loading placeholders, and lazy-loaded scene bundles.
-   - Asks **"هل تحب البرمجة؟" (Yes / No)**: students can pick & subscribe to beginner coding paths (`Scratch`, `Python`, `JavaScript`, `HTML & CSS`). Each path is a full lesson-by-lesson course (38 lessons: Python 10, JavaScript 10, HTML & CSS 10, Scratch 8) with a written explanation, a concrete code example, a language-locked YouTube explainer video, a multiple-choice review question, and two homework tasks (concept + hands-on) with hints. Course cards unlock after completing at least **1 school lesson**.
-4. **Interactive Lessons, Audio Playback & AI Tutor**:
-   - Step-by-step lesson sections, interactive SVG diagrams, browser audio narration (`speechSynthesis`), and server-proxied Gemini AI (`gemini-3.5-flash-lite` with `gemini-3.8-flash` capacity fallback) explanations, tutor chat, homework image feedback, and extra practice generation. Each model request has a 15-second timeout and the API key stays server-side.
-5. **Printable Study Sheets & Completion Certificates**:
-   - Clean A4 print layouts (`@media print`) for lesson summaries, homework sheets, and informal achievement certificates (accessible after quizzes and from the private Progress page).
-6. **Protected Admin Curriculum & Academic Year Management (`admin`)**:
-   - Verified admin accounts can add new **academic years** (`YYYY-YYYY`), create full lessons for each year/track/grade, verify against official Ministry textbook portals, and record revision snapshots + audit logs in Firestore.
+> ملاحظة مهمة: المشروع غير معتمد رسمياً من وزارة التربية والتعليم، ولا يدّعي ذلك في أي مكان.
 
 ---
 
-## Truthful Curriculum Verification & Safety
+## المشكلة التعليمية التي يحلها المشروع
 
-- **Academic Years Separated:** Academic years (e.g., `2026-2027`, `2025-2026`, or admin-added years like `2027-2028`) are strictly filtered independently.
-- **Official Ministry Sources Referenced:**
-  - Electronic Textbooks Portal: `https://studentbooks.moe.gov.eg/`
-  - Egyptian Ministry of Education Portal: `https://moe.gov.eg/ar/`
-- **Verification Status:** Bundled starter lessons are explicitly marked **`needs_verification` (محتوى تجريبي غير موثّق)** until manually reviewed and promoted to **`verified` (موثّق ✓)** by an Admin. Fahhemny makes zero claims of official Ministry approval or school accreditation.
+1. الطالب المصري يحتاج شرحاً مبسطاً بلغته وبأمثلة من حياته اليومية.
+2. الفروق بين مدرسة عربي واللغات تغيّر المصطلحات، والمناهج تتغير من سنة لأخرى.
+3. الضغط التنافسي والترتيب العام يصيب بعض الطلاب بالتوتر.
+4. كثير من الطلاب يحبون البرمجة لكن لا يجدون بداية منظمة بالعربية.
 
----
+**الحل:** مسار تعلم واحد هادئ: حساب آمن ← تحديد الصف والمدرسة ← شرح الدرس ← تدريب ← ورقة مراجعة أو شهادة PDF ← كورس برمجة اختياري.
 
-## Secrets & Environment Variables
+## المميزات الفعلية الموجودة في الكود
 
-Configure secrets strictly in your platform **Secrets** panel or deployment environment (never commit `.env` or hardcode API keys in source files; see `.env.example`):
+- تسجيل دخول عبر Firebase: Google، بريد وكلمة مرور، رمز تحقق OTP عبر البريد، ووضع تجريبي فوري.
+- ملف طالب: الصف (1–9)، السنة الدراسية، الفصل الدراسي، نوع المدرسة (عربي/لغات).
+- مشهد ثلاثي الأبعاد Three.js مع خيار تقليل الحركة.
+- 38 درس برمجة (Python 10، JavaScript 10، HTML & CSS 10، Scratch 8)، تُفتح بعد إتمام درس دراسي واحد على الأقل.
+- دروس تفاعلية: أقسام شرح، رسومات SVG، قراءة صوتية عبر المتصفح.
+- معلم مساعد ذكي عبر Gemini من جهة الخادم فقط (المفتاح لا يصل للمتصفح)، مع نموذج بديل عند الزحام ومهلة 15 ثانية.
+- امتحانات تجريبية: حتى 15 سؤالاً بمؤقت 15 دقيقة، نتيجة وشرح لكل سؤال، وشهادة PDF.
+- رسالة تحفيز يومية مع سلسلة أيام ونقاط.
+- شهادات PDF: شهادة لكل مادة أتممت دروسها، وشهادة بعد الامتحان التجريبي، وشهادة إنجاز بعد الاختبارات.
+- PWA: ملف manifest وتسجيل Service Worker يعمل على HTTPS، مع صفحة أوفلاين للأقسام المخزنة.
+- لوحة إدارة محمية: سنوات دراسية، دروس، حالة توثيق، سجل تعديلات، وسجل تدقيق.
+- ظهور على جوجل: عنوان ووصف، Open Graph، Twitter Card، JSON-LD، robots.txt، sitemap.xml.
 
-| Variable | Purpose | Status when Unset |
-|---|---|---|
-| `GEMINI_API_KEY` | Server-side Gemini AI explanations, tutor chat, homework review, and practice | Returns `503` honestly; static lessons, SVG diagrams, quizzes, and A4 sheets continue working |
-| `RESEND_API_KEY` or `GMAIL_SMTP_USER` + `GMAIL_SMTP_APP_PASSWORD` | Real 6-digit Email OTP delivery | The Email OTP login option reports that email delivery is not configured |
-| `VITE_FIREBASE_AUTH_DOMAIN` | Optional custom Firebase Auth domain after Hosting & OAuth Redirect URI setup | Defaults to `firebase-config.json` `authDomain` |
-| `APP_URL` | Hosted application URL | Injected automatically by runtime |
+## التقنيات والمعمارية
 
+- **الواجهة:** React 19، TypeScript، Vite 8، Tailwind CSS 4، motion، Three.js، lucide-react.
+- **الخلفية:** Express في `server.ts` (تطوير محلي)، ودوال Vercel في `api/` للنشر.
+- **البيانات:** Firebase Auth + Firestore، وقواعد أمان في `firestore.rules`.
+- **الذكاء الاصطناعي:** `@google/genai` أو استدعاء HTTP مباشر لنماذج Gemini.
+- **الاختبارات:** سكربتات tsx تعتمد `node:assert`.
 
----
+التفاصيل في [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Verification & Production Start
+## التشغيل محلياً
 
 ```bash
-# Install dependencies
 npm install
-
-# Run full-stack development server on port 3000
-npm run dev
-
-# TypeScript check, ESLint rules check, production build, and unit/security tests
-npm run lint
-npx eslint .
-npm run build
-npm test
-
-# Production start (after npm run build)
-NODE_ENV=production npm start
+cp .env.example .env   # ثم املأ القيم المطلوبة
+npm run dev            # على المنفذ 3000
+npm run lint           # فحص TypeScript
+npm test               # الاختبارات
+npm run build          # بناء الإنتاج
 ```
+
+## الاختبارات والجودة
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+سير عمل GitHub Actions في `.github/workflows/ci.yml` يشغّل الفحوصات تلقائياً على كل طلب دمج باتجاه `main`. التفاصيل في [docs/TESTING.md](docs/TESTING.md).
+
+## الأمان والخصوصية
+
+- لا توجد مفاتيح سرية في الكود؛ كلها في متغيرات البيئة (`.env.example` يوضح الأسماء فقط).
+- إعدادات Firebase في `firebase-config.json` إعدادات عميل عامة وليست أسراراً، والحماية الحقيقية في `firestore.rules`.
+- لا يُخزَّن رمز جلسة الإدارة في `localStorage`.
+- كلمة مرور الإدارة تُقارن زمنياً عبر scrypt أو SHA-256 ولا تُسجَّل.
+- المراجعة الكاملة في [docs/SECURITY.md](docs/SECURITY.md).
+
+## المناهج والتوثيق
+
+- السنوات الدراسية منفصلة (مثل 2026-2027 و2025-2026).
+- المصادر الرسمية المذكورة: بوابة الكتب الإلكترونية https://studentbooks.moe.gov.eg/ وبوابة الوزارة https://moe.gov.eg/ar/.
+- الدروس المضمّنة تبدأ بحالة `needs_verification` (غير موثّق) ولا تُرقّى إلى `verified` إلا بمراجعة بشرية من الإدارة.
+- التفاصيل في [docs/CURRICULUM.md](docs/CURRICULUM.md).
+
+## المعلم المساعد الذكي
+
+اقرأ [docs/AI_TUTOR.md](docs/AI_TUTOR.md): كيف يعمل، وكيف يتعامل مع الأخطاء والانقطاع، ولماذا هو مساعد شرح وليس بديلاً عن المعلم.
+
+## حقوق ونسبة القالب
+
+المشروع من إعداد الطالب أحمد، ويحتفظ بحقوق ونسبة القالب الأصلي المستخدم في بدايته كما وردت في المستودع. لا تُزال هذه النسبة عند التطوير.
+
+## الملفات المهمة
+
+- `src/` واجهة التطبيق.
+- `api/` دوال Vercel.
+- `server.ts` خادم Express المحلي والـAPI.
+- `public/` ملفات PWA والسيو.
+- `tests/` الاختبارات.
+- `docs/` التوثيق الفني.
