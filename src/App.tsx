@@ -8,6 +8,11 @@ import { Globe, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { TopNav } from './components/TopNav';
 import { MotivationBanner } from './components/MotivationBanner';
+import {
+  AdminVerifyAllBar,
+  applyBulkVerification,
+  useBulkVerificationOverride,
+} from './components/AdminVerifyAllButton';
 import { useFahhemnyStore } from './hooks/useFahhemnyStore';
 import { UI_COPY } from './lib/i18n';
 import { AppRoute } from './types/fahhemny';
@@ -76,10 +81,10 @@ function FahhemnyShell() {
     isAdminUser,
     adminSessionToken,
     adminAuthStatus,
-    lessons,
+    lessons: baseLessons,
     academicYears,
     addAcademicYear,
-    activeLesson,
+    activeLesson: baseActiveLesson,
     setActiveLessonId,
     progressList,
     quizAttempts,
@@ -117,6 +122,18 @@ function FahhemnyShell() {
   } = store;
 
   const t = UI_COPY[language];
+  const { override: bulkVerifyOverride, reload: reloadBulkVerification } = useBulkVerificationOverride();
+  const lessons = React.useMemo(
+    () => applyBulkVerification(baseLessons, bulkVerifyOverride),
+    [baseLessons, bulkVerifyOverride],
+  );
+  const activeLesson = React.useMemo(
+    () =>
+      baseActiveLesson
+        ? lessons.find((lesson) => lesson.id === baseActiveLesson.id) || lessons[0]
+        : lessons[0],
+    [baseActiveLesson, lessons],
+  );
 
   const handleSelectLesson = (lessonId: string, targetRoute: AppRoute = 'lesson') => {
     setActiveLessonId(lessonId);
@@ -174,253 +191,262 @@ function FahhemnyShell() {
               </div>
             }
           >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={route}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.16, ease: 'easeOut' }}
-            >
-              {route === 'landing' && (
-                <LandingView
-                  language={language}
-                  setLanguage={setLanguage}
-                  theme={theme}
-                  setTheme={setTheme}
-                  reducedMotion={reducedMotion}
-                  setReducedMotion={setReducedMotion}
-                  onNavigate={handleNavigate}
-                  onEnterDemo={enterDemoMode}
-                  profile={profile}
-                />
-              )}
-
-              {route === 'auth' && (
-                <AuthView
-                  language={language}
-                  systemHealth={systemHealth}
-                  authBusy={authBusy}
-                  authError={authError}
-                  authNotice={authNotice}
-                  onGoogleSignIn={signInWithGoogle}
-                  onSignUpEmail={signUpWithEmail}
-                  onSignInEmail={signInWithEmail}
-                  onResetPassword={resetPasswordByEmail}
-                  onEmailVerifiedSignIn={enterEmailVerifiedSession}
-                  onEnterDemo={enterDemoMode}
-                  onNavigate={handleNavigate}
-                />
-              )}
-
-              {route === 'verify' && (
-                <VerifyAndRecoveryView language={language} onNavigate={handleNavigate} />
-              )}
-
-              {route === 'onboarding' && (
-                <OnboardingView
-                  language={language}
-                  profile={profile}
-                  academicYears={academicYears}
-                  onSaveProfile={saveStudentProfile}
-                />
-              )}
-
-              {route === 'welcome' && (
-                <WelcomeAndProgrammingView
-                  mode="welcome"
-                  language={language}
-                  reducedMotion={reducedMotion}
-                  setReducedMotion={setReducedMotion}
-                  profile={profile}
-                  lessons={lessons}
-                  progressList={progressList}
-                  onSaveProfile={saveStudentProfile}
-                  onSelectLesson={handleSelectLesson}
-                  onNavigate={handleNavigate}
-                />
-              )}
-
-              {route === 'programming' && (
-                <ProgrammingHubView
-                  language={language}
-                  lessons={lessons}
-                  onSelectLesson={handleSelectLesson}
-                  onNavigate={handleNavigate}
-                />
-              )}
-
-              {route === 'dashboard' && (
-                <>
-                  <MotivationBanner
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={route}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: 'easeOut' }}
+              >
+                {route === 'landing' && (
+                  <LandingView
+                    language={language}
+                    setLanguage={setLanguage}
+                    theme={theme}
+                    setTheme={setTheme}
+                    reducedMotion={reducedMotion}
+                    setReducedMotion={setReducedMotion}
+                    onNavigate={handleNavigate}
+                    onEnterDemo={enterDemoMode}
                     profile={profile}
-                    progressList={progressList}
-                    quizAttempts={quizAttempts}
                   />
-                  <DashboardView
+                )}
+
+                {route === 'auth' && (
+                  <AuthView
+                    language={language}
+                    systemHealth={systemHealth}
+                    authBusy={authBusy}
+                    authError={authError}
+                    authNotice={authNotice}
+                    onGoogleSignIn={signInWithGoogle}
+                    onSignUpEmail={signUpWithEmail}
+                    onSignInEmail={signInWithEmail}
+                    onResetPassword={resetPasswordByEmail}
+                    onEmailVerifiedSignIn={enterEmailVerifiedSession}
+                    onEnterDemo={enterDemoMode}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+
+                {route === 'verify' && (
+                  <VerifyAndRecoveryView language={language} onNavigate={handleNavigate} />
+                )}
+
+                {route === 'onboarding' && (
+                  <OnboardingView
+                    language={language}
+                    profile={profile}
+                    academicYears={academicYears}
+                    onSaveProfile={saveStudentProfile}
+                  />
+                )}
+
+                {route === 'welcome' && (
+                  <WelcomeAndProgrammingView
+                    mode="welcome"
+                    language={language}
+                    reducedMotion={reducedMotion}
+                    setReducedMotion={setReducedMotion}
+                    profile={profile}
+                    lessons={lessons}
+                    progressList={progressList}
+                    onSaveProfile={saveStudentProfile}
+                    onSelectLesson={handleSelectLesson}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+
+                {route === 'programming' && (
+                  <ProgrammingHubView
+                    language={language}
+                    lessons={lessons}
+                    onSelectLesson={handleSelectLesson}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+
+                {route === 'dashboard' && (
+                  <>
+                    <MotivationBanner
+                      profile={profile}
+                      progressList={progressList}
+                      quizAttempts={quizAttempts}
+                    />
+                    <DashboardView
+                      language={language}
+                      profile={profile}
+                      lessons={lessons}
+                      progressList={progressList}
+                      quizAttempts={quizAttempts}
+                      reducedMotion={reducedMotion}
+                      onToggleReducedMotion={() => setReducedMotion((v) => !v)}
+                      onSelectLesson={handleSelectLesson}
+                      onNavigate={handleNavigate}
+                      onSaveProfile={saveStudentProfile}
+                    />
+                  </>
+                )}
+
+                {route === 'study' && (
+                  <StudyHubView
+                    language={language}
+                    profile={profile}
+                    lessons={lessons}
+                    progressList={progressList}
+                    onSelectLesson={handleSelectLesson}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+
+                {route === 'subjects' && (
+                  <SubjectsBrowserView
+                    language={language}
+                    profile={profile}
+                    lessons={lessons}
+                    academicYears={academicYears}
+                    onSelectLesson={handleSelectLesson}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+
+                {route === 'lesson' && (
+                  <LessonView
+                    lesson={activeLesson}
+                    language={language}
+                    profile={profile}
+                    progress={activeProgress}
+                    systemHealth={systemHealth}
+                    onMarkSection={markSectionProgress}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+
+                {route === 'quiz' && (
+                  <QuizView
+                    lesson={activeLesson}
+                    language={language}
+                    profile={profile}
+                    systemHealth={systemHealth}
+                    onRecordAttempt={recordQuizAttempt}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+
+                {route === 'study-sheet' && (
+                  <StudySheetView
+                    lesson={activeLesson}
+                    language={language}
+                    onMarkDownloaded={markSheetDownloaded}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+
+                {route === 'tutor' && (
+                  <TutorChatView
+                    language={language}
+                    profile={profile}
+                    lesson={activeLesson}
+                    lessons={lessons}
+                    onSelectLesson={(id) => setActiveLessonId(id)}
+                    chatMessages={chatMessages}
+                    setChatMessages={setChatMessages}
+                    systemHealth={systemHealth}
+                    onPersistTurn={persistChatTurn}
+                    onClearChat={clearChatHistory}
+                  />
+                )}
+
+                {route === 'homework' && (
+                  <HomeworkReviewView
+                    language={language}
+                    profile={profile}
+                    systemHealth={systemHealth}
+                    homeworkList={homeworkList}
+                    onSaveHomework={saveHomeworkRecord}
+                    onDeleteHomework={deleteHomeworkRecord}
+                  />
+                )}
+
+                {route === 'progress' && (
+                  <ProgressView
                     language={language}
                     profile={profile}
                     lessons={lessons}
                     progressList={progressList}
                     quizAttempts={quizAttempts}
-                    reducedMotion={reducedMotion}
-                    onToggleReducedMotion={() => setReducedMotion((v) => !v)}
-                    onSelectLesson={handleSelectLesson}
-                    onNavigate={handleNavigate}
                     onSaveProfile={saveStudentProfile}
+                    onSelectLesson={handleSelectLesson}
                   />
-                </>
-              )}
+                )}
 
-              {route === 'study' && (
-                <StudyHubView
-                  language={language}
-                  profile={profile}
-                  lessons={lessons}
-                  progressList={progressList}
-                  onSelectLesson={handleSelectLesson}
-                  onNavigate={handleNavigate}
-                />
-              )}
+                {route === 'exams' && (
+                  <ExamHubView
+                    profile={profile}
+                    lessons={lessons}
+                    progressList={progressList}
+                    onRecordAttempt={recordQuizAttempt}
+                  />
+                )}
 
-              {route === 'subjects' && (
-                <SubjectsBrowserView
-                  language={language}
-                  profile={profile}
-                  lessons={lessons}
-                  academicYears={academicYears}
-                  onSelectLesson={handleSelectLesson}
-                  onNavigate={handleNavigate}
-                />
-              )}
+                {route === 'settings' && (
+                  <SettingsView
+                    language={language}
+                    setLanguage={setLanguage}
+                    theme={theme}
+                    setTheme={setTheme}
+                    reducedMotion={reducedMotion}
+                    setReducedMotion={setReducedMotion}
+                    profile={profile}
+                    academicYears={academicYears}
+                    onSaveProfile={saveStudentProfile}
+                    onClearChat={clearChatHistory}
+                    onDeleteAccount={deleteAccountAndData}
+                    onLogout={logout}
+                    onNavigate={handleNavigate}
+                  />
+                )}
 
-              {route === 'lesson' && (
-                <LessonView
-                  lesson={activeLesson}
-                  language={language}
-                  profile={profile}
-                  progress={activeProgress}
-                  systemHealth={systemHealth}
-                  onMarkSection={markSectionProgress}
-                  onNavigate={handleNavigate}
-                />
-              )}
+                {route === 'admin' && (
+                  <>
+                    {isAdminUser && (
+                      <AdminVerifyAllBar
+                        language={language}
+                        totalLessons={lessons.length}
+                        onVerified={reloadBulkVerification}
+                      />
+                    )}
+                    <AdminView
+                      language={language}
+                      isAdminUser={isAdminUser}
+                      adminSessionToken={adminSessionToken}
+                      adminAuthStatus={adminAuthStatus}
+                      lessons={lessons}
+                      academicYears={academicYears}
+                      onAddAcademicYear={addAcademicYear}
+                      revisions={revisions}
+                      auditLogs={auditLogs}
+                      systemHealth={systemHealth}
+                      onAdminSaveLesson={adminSaveLesson}
+                      onBootstrapAdminPasscode={bootstrapAdminPasscode}
+                      onLoginWithAdminPasscode={loginWithAdminPasscode}
+                      onLogoutAdminPasscode={logoutAdminPasscode}
+                      onChangeAdminPasscode={changeAdminPasscode}
+                      onDownloadProjectZip={downloadProjectZip}
+                      onGoogleSignIn={signInWithGoogle}
+                      authBusy={authBusy}
+                      authError={authError}
+                      onNavigate={handleNavigate}
+                    />
+                  </>
+                )}
 
-              {route === 'quiz' && (
-                <QuizView
-                  lesson={activeLesson}
-                  language={language}
-                  profile={profile}
-                  systemHealth={systemHealth}
-                  onRecordAttempt={recordQuizAttempt}
-                  onNavigate={handleNavigate}
-                />
-              )}
-
-              {route === 'study-sheet' && (
-                <StudySheetView
-                  lesson={activeLesson}
-                  language={language}
-                  onMarkDownloaded={markSheetDownloaded}
-                  onNavigate={handleNavigate}
-                />
-              )}
-
-              {route === 'tutor' && (
-                <TutorChatView
-                  language={language}
-                  profile={profile}
-                  lesson={activeLesson}
-                  lessons={lessons}
-                  onSelectLesson={(id) => setActiveLessonId(id)}
-                  chatMessages={chatMessages}
-                  setChatMessages={setChatMessages}
-                  systemHealth={systemHealth}
-                  onPersistTurn={persistChatTurn}
-                  onClearChat={clearChatHistory}
-                />
-              )}
-
-              {route === 'homework' && (
-                <HomeworkReviewView
-                  language={language}
-                  profile={profile}
-                  systemHealth={systemHealth}
-                  homeworkList={homeworkList}
-                  onSaveHomework={saveHomeworkRecord}
-                  onDeleteHomework={deleteHomeworkRecord}
-                />
-              )}
-
-              {route === 'progress' && (
-                <ProgressView
-                  language={language}
-                  profile={profile}
-                  lessons={lessons}
-                  progressList={progressList}
-                  quizAttempts={quizAttempts}
-                  onSaveProfile={saveStudentProfile}
-                  onSelectLesson={handleSelectLesson}
-                />
-              )}
-
-              {route === 'exams' && (
-                <ExamHubView
-                  profile={profile}
-                  lessons={lessons}
-                  progressList={progressList}
-                  onRecordAttempt={recordQuizAttempt}
-                />
-              )}
-
-              {route === 'settings' && (
-                <SettingsView
-                  language={language}
-                  setLanguage={setLanguage}
-                  theme={theme}
-                  setTheme={setTheme}
-                  reducedMotion={reducedMotion}
-                  setReducedMotion={setReducedMotion}
-                  profile={profile}
-                  academicYears={academicYears}
-                  onSaveProfile={saveStudentProfile}
-                  onClearChat={clearChatHistory}
-                  onDeleteAccount={deleteAccountAndData}
-                  onLogout={logout}
-                  onNavigate={handleNavigate}
-                />
-              )}
-
-              {route === 'admin' && (
-                <AdminView
-                  language={language}
-                  isAdminUser={isAdminUser}
-                  adminSessionToken={adminSessionToken}
-                  adminAuthStatus={adminAuthStatus}
-                  lessons={lessons}
-                  academicYears={academicYears}
-                  onAddAcademicYear={addAcademicYear}
-                  revisions={revisions}
-                  auditLogs={auditLogs}
-                  systemHealth={systemHealth}
-                  onAdminSaveLesson={adminSaveLesson}
-                  onBootstrapAdminPasscode={bootstrapAdminPasscode}
-                  onLoginWithAdminPasscode={loginWithAdminPasscode}
-                  onLogoutAdminPasscode={logoutAdminPasscode}
-                  onChangeAdminPasscode={changeAdminPasscode}
-                  onDownloadProjectZip={downloadProjectZip}
-                  onGoogleSignIn={signInWithGoogle}
-                  authBusy={authBusy}
-                  authError={authError}
-                  onNavigate={handleNavigate}
-                />
-              )}
-
-              {route === 'privacy' && (
-                <PrivacyAndAboutView language={language} systemHealth={systemHealth} />
-              )}
-            </motion.div>
-          </AnimatePresence>
+                {route === 'privacy' && (
+                  <PrivacyAndAboutView language={language} systemHealth={systemHealth} />
+                )}
+              </motion.div>
+            </AnimatePresence>
           </React.Suspense>
         </main>
 
@@ -434,7 +460,6 @@ function FahhemnyShell() {
               <span aria-hidden="true">·</span>
               <span>{t.creator}</span>
             </div>
-
             <div className="flex flex-wrap items-center gap-4">
               <button
                 type="button"
