@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  models: read
 
 concurrency:
   group: author-curriculum
@@ -34,7 +33,6 @@ jobs:
       - name: Generate lesson content in resumable batches
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AUTHOR_STATUS_FILE: /tmp/author-status.json
         run: |
           set -uo pipefail

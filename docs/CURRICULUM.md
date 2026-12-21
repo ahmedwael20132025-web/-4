@@ -27,5 +27,7 @@
 - كل درس من دروس كتب الوزارة له شرح حقيقي في `src/data/authoredCurriculum.json` (ملخص، أهداف، أقسام بشرح وأمثلة، مصطلحات).
 - كل درس له **5 أسئلة واجب** مختلفة مع تلميح، و3 أسئلة اختيار من متعدد للتدريب والامتحانات.
 - التوليد يتم عبر `scripts/authorCurriculum.mjs` (سكربت قابل للاستكمال) ثم `scripts/generateCurriculum.mjs`، والتحقق عبر `scripts/verifyCurriculumContent.mjs` واختبار `tests/curriculum-content.test.ts`.
+- التوليد يحتاج سر `GEMINI_API_KEY` في GitHub Actions (Settings → Secrets and variables → Actions). خدمة GitHub Models متوقفة منذ 30 يوليو 2026 ولا تُستخدم.
+- سير العمل: `.github/workflows/author-curriculum.yml` (تشغيل يدوي أو تلقائي عند تعديل سكربت التوليد)، ويكتب كل دفعة في الفرع ثم يعيد توليد الملف النهائي ويتحقق منه.
 - الشرح المولّد آلياً ليس موثّقاً رسمياً: يظل بحالة `needs_verification` حتى تراجعه لجنة بشرية مقابل كتاب الوزارة.
 - لا تُستخدم أي عبارات قالبية مثل «شرح مختصر: يتناول هذا الدرس...» أو «راجع درس ... في كتاب الوزارة» كبديل عن الشرح.
