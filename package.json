@@ -14,7 +14,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:rules": "tsx firestore.rules.test.ts",
-    "test": "tsx firestore.rules.test.ts && tsx tests/fahhemny.test.ts && tsx tests/ai-chat.test.ts && tsx tests/platform-ux.test.ts"
+    "test": "tsx firestore.rules.test.ts && tsx tests/fahhemny.test.ts && tsx tests/ai-chat.test.ts && tsx tests/platform-ux.test.ts && tsx tests/curriculum-content.test.ts"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
