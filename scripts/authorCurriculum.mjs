@@ -14,9 +14,8 @@ const getArg = (name, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 const LIMIT = Number(getArg('limit', '10'));
-const DELAY_MS = Number(getArg('delay', process.env.AUTHOR_DELAY_MS || '4000'));
+const DELAY_MS = Number(getArg('delay', process.env.AUTHOR_DELAY_MS || '4500'));
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-const GH_MODEL = process.env.GITHUB_MODELS_MODEL || 'openai/gpt-4o-mini';
 const CONCURRENCY = 2;
 const BANNED = ['شرح مختصر: يتناول هذا الدرس', 'راجع الفيديو (YouTube)', 'راجع درس «'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -210,15 +209,20 @@ class HttpError extends Error {
 
 async function callGemini(prompt) {
   const key = process.env.GEMINI_API_KEY;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     signal: AbortSignal.timeout(120000),
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.35, maxOutputTokens: 4096, responseMimeType: 'application/json' },
+      generationConfig: {
+        temperature: 0.35,
+        maxOutputTokens: 8192,
+        responseMimeType: 'application/json',
+        thinkingConfig: { thinkingBudget: 0 },
+      },
     }),
   });
   if (!res.ok) {
@@ -227,36 +231,6 @@ async function callGemini(prompt) {
   }
   const data = await res.json();
   return (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
-}
-
-async function callGithubModels(prompt) {
-  const token = process.env.GITHUB_TOKEN;
-  const res = await fetch('https://models.github.ai/inference/chat/completions', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-    signal: AbortSignal.timeout(120000),
-    body: JSON.stringify({
-      model: GH_MODEL,
-      temperature: 0.35,
-      response_format: { type: 'json_object' },
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: prompt },
-      ],
-    }),
-  });
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new HttpError(`GitHub Models HTTP ${res.status}: ${body.slice(0, 300)}`, res.status, Number(res.headers.get('retry-after') || 0));
-  }
-  const data = await res.json();
-  return data?.choices?.[0]?.message?.content || '';
-}
-
-function providerName() {
-  if (process.env.GEMINI_API_KEY) return 'gemini';
-  if (process.env.GITHUB_TOKEN) return 'github-models';
-  return '';
 }
 
 function extractJson(text) {
@@ -281,22 +255,23 @@ function extractJson(text) {
 }
 
 async function generateOne(L) {
-  const provider = providerName();
   const prompt = buildPrompt(L);
   let lastError = '';
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const text = provider === 'gemini' ? await callGemini(prompt) : await callGithubModels(prompt);
+      const text = await callGemini(prompt);
       const result = normalize(extractJson(text), L);
       if (result.content) return result.content;
       lastError = result.error || 'invalid content';
       console.warn(`  retry ${attempt} ${L.id}: ${lastError}`);
+      await sleep(2000);
     } catch (e) {
       lastError = e instanceof Error ? e.message : String(e);
-      if (e?.status === 401 || e?.status === 403) {
-        throw new Error(`${lastError} — add GEMINI_API_KEY as a repository secret (Settings -> Secrets and variables -> Actions)`);
+      const status = Number(e?.status || 0);
+      if (status === 400 || status === 401 || status === 403 || status === 404) {
+        throw new Error(`${lastError} — check GEMINI_API_KEY secret and GEMINI_MODEL value`);
       }
-      const wait = Math.min(60000, Math.max(5000, Number(e?.retryAfter) * 1000 || 8000 * attempt));
+      const wait = Math.min(60000, Math.max(5000, Number(e?.retryAfter) * 1000 || 10000 * attempt));
       console.warn(`  retry ${attempt} ${L.id}: ${lastError} (waiting ${Math.round(wait / 1000)}s)`);
       await sleep(wait);
     }
@@ -318,7 +293,8 @@ for (const k of Object.keys(authored)) if (!lessonIds.has(k)) delete authored[k]
 
 const pending = lessons.filter((l) => !authored[l.id]);
 const doneBefore = lessons.length - pending.length;
-console.log(`Lessons: ${lessons.length} | authored: ${doneBefore} | pending: ${pending.length} | provider: ${providerName() || 'none'}`);
+const hasKey = Boolean(process.env.GEMINI_API_KEY);
+console.log(`Lessons: ${lessons.length} | authored: ${doneBefore} | pending: ${pending.length} | provider: ${hasKey ? 'gemini' : 'none'} | model: ${GEMINI_MODEL}`);
 
 const writeStatus = (extra = {}) => {
   const done = lessons.filter((l) => authored[l.id]).length;
@@ -329,8 +305,8 @@ const writeStatus = (extra = {}) => {
   return lessons.length - done;
 };
 
-if (!providerName() && pending.length > 0) {
-  console.error('No AI provider configured. Add GEMINI_API_KEY as a repository secret (Settings -> Secrets and variables -> Actions).');
+if (!hasKey && pending.length > 0) {
+  console.error('Missing GEMINI_API_KEY secret. Add it in GitHub: Settings -> Secrets and variables -> Actions -> New repository secret (name: GEMINI_API_KEY, value: the same Gemini key used on Vercel).');
   writeStatus({ error: 'no-provider' });
   process.exit(2);
 }
