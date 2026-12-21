@@ -33,6 +33,7 @@ jobs:
       - name: Author lessons with Gemini in resumable batches
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
           AUTHOR_STATUS_FILE: /tmp/author-status.json
         run: |
           set -uo pipefail
