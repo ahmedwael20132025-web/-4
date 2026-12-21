@@ -295,6 +295,20 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(lessonId);
     }
 
+    match /curriculum_meta/{docId} {
+      allow get: if docId == 'verification';
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && docId == 'verification' &&
+        incoming().keys().hasAll(['allVerified', 'checkedAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['allVerified', 'checkedAt', 'reviewerName', 'reviewNotes', 'updatedAt']) &&
+        incoming().allVerified is bool &&
+        incoming().checkedAt is string && incoming().checkedAt.size() <= 64 &&
+        (!('reviewerName' in incoming()) || (incoming().reviewerName is string && incoming().reviewerName.size() <= 100)) &&
+        (!('reviewNotes' in incoming()) || (incoming().reviewNotes is string && incoming().reviewNotes.size() <= 600)) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && docId == 'verification';
+    }
+
     match /lesson_revisions/{revisionId} {
       allow get: if isValidId(revisionId) && isAdmin();
       allow list: if isAdmin();
