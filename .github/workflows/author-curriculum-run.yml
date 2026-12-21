@@ -1,0 +1,68 @@
+name: Author Curriculum Run
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/real-curriculum-content
+    paths:
+      - .github/workflows/author-curriculum-run.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: author-curriculum
+  cancel-in-progress: false
+
+jobs:
+  author:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/real-curriculum-content
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+
+      - name: Author lessons with Gemini in resumable batches
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AUTHOR_STATUS_FILE: /tmp/author-status.json
+        run: |
+          set -uo pipefail
+          git config user.name "fahhemny-curriculum-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in $(seq 1 80); do
+            echo "=== Batch $i ==="
+            node scripts/authorCurriculum.mjs --limit 10
+            code=$?
+            if git status --porcelain -- src/data/authoredCurriculum.json | grep -q .; then
+              git add src/data/authoredCurriculum.json
+              git commit -m "chore(curriculum): author lesson content batch $i" || true
+              git push || exit 1
+            fi
+            remaining=$(node --input-type=module -e "import fs from 'node:fs'; console.log(JSON.parse(fs.readFileSync('/tmp/author-status.json','utf8')).remaining)")
+            echo "Remaining lessons: $remaining (exit code $code)"
+            if [ "$remaining" = "0" ]; then
+              echo "All lessons authored. Regenerating curriculum and verifying..."
+              node scripts/generateCurriculum.mjs || exit 1
+              node scripts/verifyCurriculumContent.mjs || exit 1
+              git add src/data/generatedCurriculum.ts
+              git commit -m "feat(curriculum): real explanations and 5-question homework for all lessons" || true
+              git push || exit 1
+              exit 0
+            fi
+            if [ "$code" != "0" ]; then
+              echo "Author script failed with code $code"
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "Batch loop finished without completing all lessons."
+          exit 1
