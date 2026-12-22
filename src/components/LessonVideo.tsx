@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, Loader2, PlayCircle, RefreshCw } from 'lucide-react';
 import { CurriculumLesson, Language } from '../types/fahhemny';
 import { SUBJECT_META, formatGradeLabel } from '../lib/i18n';
@@ -35,9 +35,12 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
     lesson.youtubeId ? { youtubeId: lesson.youtubeId, title } : null,
   );
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(lesson.youtubeId ? 'ready' : 'loading');
+  const requestIdRef = useRef(0);
+  const hasVideoRef = useRef(Boolean(lesson.youtubeId));
 
   const resolve = useCallback(
     async (refresh = false) => {
+      const currentRequestId = ++requestIdRef.current;
       setStatus('loading');
       try {
         const params = new URLSearchParams({ key: lesson.id, q: searchQuery });
@@ -47,26 +50,31 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
         if (!res.ok) throw new Error('lookup failed');
         const data = (await res.json()) as { youtubeId?: string; title?: string; author?: string; publishedText?: string };
         if (!data?.youtubeId) throw new Error('no video');
+        if (currentRequestId !== requestIdRef.current) return;
+        hasVideoRef.current = true;
         setVideo({ youtubeId: data.youtubeId, title: data.title || title, author: data.author, publishedText: data.publishedText });
         setStatus('ready');
       } catch {
-        setStatus(video ? 'ready' : 'error');
+        if (currentRequestId !== requestIdRef.current) return;
+        setStatus(hasVideoRef.current ? 'ready' : 'error');
       }
     },
-    [lesson.id, lesson.videoLanguage, searchQuery, title, video],
+    [lesson.id, lesson.videoLanguage, searchQuery, title],
   );
 
   useEffect(() => {
+    requestIdRef.current += 1;
     if (lesson.youtubeId) {
+      hasVideoRef.current = true;
       setVideo({ youtubeId: lesson.youtubeId, title });
       setStatus('ready');
       return;
     }
+    hasVideoRef.current = false;
     setVideo(null);
     setStatus('loading');
     void resolve(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lesson.id]);
+  }, [lesson.id, lesson.youtubeId, resolve, title]);
 
   const refreshButton = (
     <button

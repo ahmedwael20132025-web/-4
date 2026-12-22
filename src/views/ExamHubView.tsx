@@ -20,6 +20,12 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, prog
   const subjects = getApplicableSubjects(grade);
   const [subject, setSubject] = useState<SubjectId>(subjects[0] || 'science');
   const [phase, setPhase] = useState<'setup' | 'running' | 'result'>('setup');
+
+  useEffect(() => {
+    if (phase === 'setup' && !subjects.includes(subject)) {
+      setSubject(subjects[0] || 'arabic');
+    }
+  }, [grade, phase, subject, subjects]);
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [answers, setAnswers] = useState<Array<number | null>>([]);
   const [index, setIndex] = useState(0);

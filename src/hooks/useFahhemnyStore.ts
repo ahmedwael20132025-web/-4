@@ -464,7 +464,7 @@ export function useFahhemnyStore() {
       await sendEmailVerification(credential.user);
       setIsDemoMode(false);
       setAuthNotice('تم إنشاء الحساب وإرسال رابط التحقق إلى بريدك. افتح الرابط ثم سجّل الدخول.');
-      setRoute('onboarding');
+      setRoute('auth');
     } catch (err: unknown) {
       const code = err instanceof Error ? err.message : '';
       if (code.includes('auth/email-already-in-use')) {
@@ -864,6 +864,7 @@ export function useFahhemnyStore() {
   const markSheetDownloaded = async (lesson: CurriculumLesson) => {
     const uid = authUser?.uid || profile?.uid || DEMO_PROFILE.uid;
     const existing = progressList.find((p) => p.lessonId === lesson.id);
+    const docId = `${uid}_${lesson.id}`.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 128);
     setProgressList((prev) => {
       const idx = prev.findIndex((p) => p.lessonId === lesson.id);
       if (idx >= 0) {
@@ -873,7 +874,7 @@ export function useFahhemnyStore() {
       }
       return [
         {
-          id: `${uid}_${lesson.id}`,
+          id: docId,
           userId: uid,
           lessonId: lesson.id,
           subject: lesson.subject,
@@ -888,7 +889,6 @@ export function useFahhemnyStore() {
     });
 
     if (isDemoMode || !authUser) return;
-    const docId = `${authUser.uid}_${lesson.id}`.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 128);
     const progRef = doc(db, 'lesson_progress', docId);
     try {
       if (existing) {
@@ -1002,8 +1002,9 @@ export function useFahhemnyStore() {
           updatedAt: serverTimestamp(),
         });
       } else {
+        const existingCount = Number(snap.data().messageCount);
         await updateDoc(sessionRef, {
-          messageCount: Math.min(500, chatMessages.length + 2),
+          messageCount: Math.min(500, (Number.isFinite(existingCount) ? existingCount : 0) + 2),
           updatedAt: serverTimestamp(),
         });
       }
@@ -1030,7 +1031,9 @@ export function useFahhemnyStore() {
     setChatMessages([]);
     if (!isDemoMode && authUser && chatSessionId) {
       try {
-        const messageSnap = await getDocs(collection(db, 'chat_sessions', chatSessionId, 'messages'));
+        const messageSnap = await getDocs(
+          query(collection(db, 'chat_sessions', chatSessionId, 'messages'), where('userId', '==', authUser.uid)),
+        );
         for (const messageDoc of messageSnap.docs) {
           await deleteDoc(messageDoc.ref);
         }
@@ -1060,7 +1063,9 @@ export function useFahhemnyStore() {
       }
       const chatSnap = await getDocs(query(collection(db, 'chat_sessions'), where('userId', '==', uid)));
       for (const cs of chatSnap.docs) {
-        const messageSnap = await getDocs(collection(db, 'chat_sessions', cs.id, 'messages'));
+        const messageSnap = await getDocs(
+          query(collection(db, 'chat_sessions', cs.id, 'messages'), where('userId', '==', uid)),
+        );
         for (const messageDoc of messageSnap.docs) {
           await deleteDoc(messageDoc.ref);
         }
@@ -1098,18 +1103,20 @@ export function useFahhemnyStore() {
         const errData = await resp.json().catch(() => ({}));
         throw new Error(errData.error || 'Failed to persist lesson on server');
       }
-      const revEntry: LessonRevision = {
-        id: `rev_${Date.now()}`,
-        lessonId: lesson.id,
-        academicYear: lesson.academicYear,
-        previousStatus,
-        newStatus: lesson.verificationStatus,
-        changeSummary: (changeSummary || `Updated status to ${lesson.verificationStatus}`).slice(0, 400),
-        reviewerUid: authUser?.uid || 'admin_portal',
-        reviewerName: authUser?.displayName || 'Admin Portal',
-        createdAt: new Date().toISOString(),
-      };
-      setRevisions((prev) => [revEntry, ...prev]);
+      if (!authUser || !firebaseAdminFlag) {
+        const revEntry: LessonRevision = {
+          id: `rev_${Date.now()}`,
+          lessonId: lesson.id,
+          academicYear: lesson.academicYear,
+          previousStatus,
+          newStatus: lesson.verificationStatus,
+          changeSummary: (changeSummary || `Updated status to ${lesson.verificationStatus}`).slice(0, 400),
+          reviewerUid: authUser?.uid || 'admin_portal',
+          reviewerName: authUser?.displayName || 'Admin Portal',
+          createdAt: new Date().toISOString(),
+        };
+        setRevisions((prev) => [revEntry, ...prev]);
+      }
     }
 
     if (!authUser || !firebaseAdminFlag) return;

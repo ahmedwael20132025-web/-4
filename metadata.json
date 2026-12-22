@@ -1,0 +1,8 @@
+{
+  "name": "فهمني — Fahhemny",
+  "description": "منصة تعليمية مصرية مجانية لطلاب المرحلة الابتدائية والإعدادية: شرح الدروس خطوة بخطوة، مناهج وزارة التربية والتعليم، امتحانات تجريبية، معلم مساعد ذكي، وشهادات إنجاز PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

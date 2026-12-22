@@ -265,7 +265,9 @@ function collectProjectFiles(rootDir: string, currentDir = rootDir): Array<{ rel
       if (SKIP_DIRS.has(entry.name)) continue;
       results.push(...collectProjectFiles(rootDir, fullPath));
     } else if (entry.isFile()) {
-      if (SKIP_FILES.has(entry.name) || entry.name.endsWith('.log')) continue;
+      const isEnvSecretFile =
+        entry.name === '.env' || (entry.name.startsWith('.env.') && entry.name !== '.env.example');
+      if (SKIP_FILES.has(entry.name) || isEnvSecretFile || entry.name.endsWith('.log')) continue;
       const relPath = path.relative(rootDir, fullPath).split(path.sep).join('/');
       results.push({ relPath, fullPath });
     }
@@ -999,7 +1001,22 @@ export async function createFahhemnyApp() {
     const id = typeof lesson.id === 'string' ? lesson.id.trim() : '';
     const titleAr = typeof lesson.titleAr === 'string' ? lesson.titleAr.trim() : '';
     const academicYear = typeof lesson.academicYear === 'string' ? lesson.academicYear.trim() : '';
-    if (!/^[a-zA-Z0-9_-]{1,128}$/.test(id) || !titleAr || !/^20[2-3][0-9]-20[2-3][0-9]$/.test(academicYear)) {
+    const validStages = new Set(['primary', 'preparatory']);
+    const validSubjects = new Set(['science', 'social_studies', 'arabic', 'english', 'math', 'programming']);
+    const validStatuses = new Set(['draft', 'needs_verification', 'verified', 'outdated', 'archived']);
+    const gradeNum = Number(lesson.grade);
+    const termNum = Number(lesson.term);
+    if (
+      !/^[a-zA-Z0-9_-]{1,128}$/.test(id) ||
+      !titleAr ||
+      titleAr.length > 160 ||
+      !/^20[2-3][0-9]-20[2-3][0-9]$/.test(academicYear) ||
+      (lesson.stage !== undefined && !validStages.has(String(lesson.stage))) ||
+      (lesson.grade !== undefined && (!Number.isInteger(gradeNum) || gradeNum < 1 || gradeNum > 9)) ||
+      (lesson.term !== undefined && termNum !== 1 && termNum !== 2) ||
+      (lesson.subject !== undefined && !validSubjects.has(String(lesson.subject))) ||
+      (lesson.verificationStatus !== undefined && !validStatuses.has(String(lesson.verificationStatus)))
+    ) {
       return res.status(400).json({ error: 'Missing or invalid required lesson fields.' });
     }
     const store = readRuntimeCurriculum();
@@ -1139,7 +1156,7 @@ export async function createFahhemnyApp() {
       });
     }
     record.attempts += 1;
-    if (record.attempts >= OTP_MAX_ATTEMPTS) {
+    if (record.attempts > OTP_MAX_ATTEMPTS) {
       otpStore.delete(email);
       return res.status(429).json({
         error: 'تم استنفاد محاولات الإدخال الخاطئ. يرجى طلب رمز جديد.',
@@ -1149,6 +1166,9 @@ export async function createFahhemnyApp() {
     const expected = record.codeHash;
     const actual = hashOtp(email, code);
     if (!crypto.timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(actual, 'hex'))) {
+      if (record.attempts >= OTP_MAX_ATTEMPTS) {
+        otpStore.delete(email);
+      }
       return res.status(400).json({
         error: 'رمز التحقق غير صحيح. راجع بريدك وحاول مرة أخرى.',
         errorEn: 'Incorrect verification code. Please check your email and try again.',
@@ -1262,10 +1282,15 @@ export async function createFahhemnyApp() {
           errorEn: 'Unsupported image type. Please upload PNG, JPG, or WebP.',
         });
       }
-      if (typeof data !== 'string' || data.length === 0 || data.length > MAX_BASE64_LENGTH) {
+      if (
+        typeof data !== 'string' ||
+        data.length === 0 ||
+        data.length > MAX_BASE64_LENGTH ||
+        !/^[A-Za-z0-9+/]+={0,2}$/.test(data)
+      ) {
         return res.status(400).json({
-          error: 'حجم الصورة كبير جداً. الحد الأقصى المسموح هو 4 ميجابايت.',
-          errorEn: 'Image is too large. Maximum allowed size is 4 MB.',
+          error: 'حجم أو صيغة الصورة غير صالحة. الحد الأقصى المسموح هو 4 ميجابايت.',
+          errorEn: 'Image is invalid or too large. Maximum allowed size is 4 MB.',
         });
       }
       parts.push({ inlineData: { mimeType, data } });
@@ -1335,10 +1360,15 @@ export async function createFahhemnyApp() {
         errorEn: 'Unsupported file type. Use PNG, JPG, or WebP.',
       });
     }
-    if (typeof data !== 'string' || data.length === 0 || data.length > MAX_BASE64_LENGTH) {
+    if (
+      typeof data !== 'string' ||
+      data.length === 0 ||
+      data.length > MAX_BASE64_LENGTH ||
+      !/^[A-Za-z0-9+/]+={0,2}$/.test(data)
+    ) {
       return res.status(400).json({
-        error: 'حجم الصورة يتجاوز الحد المسموح (4 ميجابايت).',
-        errorEn: 'Image exceeds maximum size (4 MB).',
+        error: 'حجم أو صيغة الصورة غير صالحة (الحد الأقصى 4 ميجابايت).',
+        errorEn: 'Image is invalid or exceeds maximum size (4 MB).',
       });
     }
 

@@ -356,6 +356,11 @@ export const HomeworkReviewView: React.FC<HomeworkReviewViewProps> = ({
   const subjects = getApplicableSubjects(grade);
   const [subject, setSubject] = useState<SubjectId>(subjects[0] || 'science');
   const [notes, setNotes] = useState('');
+  React.useEffect(() => {
+    if (!subjects.includes(subject)) {
+      setSubject(subjects[0] || 'arabic');
+    }
+  }, [grade, subject, subjects]);
   const [file, setFile] = useState<File | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [err, setErr] = useState<string | null>(null);
