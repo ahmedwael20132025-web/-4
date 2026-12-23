@@ -5,6 +5,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown, ChevronUp, Eye, Pause, Play, Sparkles } from 'lucide-react';
 import { Language } from '../types/fahhemny';
+import FALLBACK_BANNER from '../assets/images/student_hub_banner_1795787223878.jpg';
 
 export interface DashboardHeroProps {
   language: Language;
@@ -16,7 +17,6 @@ export interface DashboardHeroProps {
   onOpenLesson?: () => void;
 }
 
-const FALLBACK_BANNER = '/src/assets/images/student_hub_banner_1795787223878.jpg';
 const LOOP_DURATION = 11.5; // Smooth 11.5-second storyboard loop (between 10-12s)
 
 // Pre-allocated scratch helpers (zero GC inside useFrame)

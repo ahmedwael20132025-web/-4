@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   Award,
+  Bookmark,
   CheckCircle2,
   Code2,
   ExternalLink,
@@ -31,24 +32,36 @@ import {
 } from '../lib/i18n';
 import { InteractiveDiagram } from '../components/InteractiveDiagram';
 import { LessonVideo } from '../components/LessonVideo';
+import { getAppreciationLabel, printCompletionCertificate } from '../lib/certificate';
+import { MinistryBookReader } from '../components/MinistryBookReader';
+import { StudyTimer } from '../components/StudyTimer';
+import { getQuizCheer, useEncourage } from '../components/EncouragementToast';
 
 // ─── 8. Interactive Lesson Explanation View ───────────────────────────────────
 interface LessonViewProps {
   lesson: CurriculumLesson;
+  lessons?: CurriculumLesson[];
   language: Language;
   profile: UserProfile | null;
   progress: LessonProgress | undefined;
   systemHealth: SystemHealth;
+  bookmarked?: boolean;
+  onToggleBookmark?: (lessonId: string) => void;
+  onSelectLesson?: (lessonId: string, targetRoute?: AppRoute) => void;
   onMarkSection: (lesson: CurriculumLesson, sectionId: string, completeLesson?: boolean) => Promise<void>;
   onNavigate: (r: AppRoute) => void;
 }
 
 export const LessonView: React.FC<LessonViewProps> = ({
   lesson,
+  lessons = [],
   language,
   profile,
   progress,
   systemHealth,
+  bookmarked = false,
+  onToggleBookmark,
+  onSelectLesson,
   onMarkSection,
   onNavigate,
 }) => {
@@ -58,6 +71,23 @@ export const LessonView: React.FC<LessonViewProps> = ({
   const completedSet = new Set(progress?.completedSections || []);
   const pct = lesson.sections.length > 0 ? Math.round((completedSet.size / lesson.sections.length) * 100) : 0;
   const lessonCompleted = progress?.status === 'completed';
+
+  const { prevLesson, nextLesson } = useMemo(() => {
+    const siblings = lessons.filter(
+      (l) =>
+        l.subject === lesson.subject &&
+        l.grade === lesson.grade &&
+        l.term === lesson.term &&
+        l.academicYear === lesson.academicYear &&
+        l.verificationStatus !== 'draft' &&
+        l.verificationStatus !== 'archived',
+    );
+    const idx = siblings.findIndex((l) => l.id === lesson.id);
+    return {
+      prevLesson: idx > 0 ? siblings[idx - 1] : null,
+      nextLesson: idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null,
+    };
+  }, [lessons, lesson]);
 
   const handleCompleteLesson = async () => {
     const lastSecId = lesson.sections[lesson.sections.length - 1]?.id || 'sec_1';
@@ -171,9 +201,33 @@ export const LessonView: React.FC<LessonViewProps> = ({
             <span>{language === 'ar' ? 'العودة لقائمة الدروس' : 'Back to Lessons'}</span>
           </button>
 
-          <div className="text-xs text-slate-500 dark:text-slate-400">
-            {language === 'ar' ? SUBJECT_META[lesson.subject].nameAr : SUBJECT_META[lesson.subject].nameEn} ·{' '}
-            {lesson.subject === 'programming' ? (language === 'ar' ? 'برمجة' : 'Programming') : formatGradeLabel(lesson.grade, language)} · {lesson.academicYear}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="text-xs text-slate-500 dark:text-slate-400">
+              {language === 'ar' ? SUBJECT_META[lesson.subject].nameAr : SUBJECT_META[lesson.subject].nameEn} ·{' '}
+              {lesson.subject === 'programming' ? (language === 'ar' ? 'برمجة' : 'Programming') : formatGradeLabel(lesson.grade, language)} · {lesson.academicYear}
+            </div>
+            {onToggleBookmark && (
+              <button
+                type="button"
+                onClick={() => onToggleBookmark(lesson.id)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+                  bookmarked
+                    ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300'
+                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-amber-400'
+                }`}
+              >
+                <Bookmark className={`w-3.5 h-3.5 ${bookmarked ? 'fill-current' : ''}`} />
+                <span>
+                  {bookmarked
+                    ? language === 'ar'
+                      ? 'محفوظ للمراجعة'
+                      : 'Saved'
+                    : language === 'ar'
+                      ? 'احفظ للمراجعة'
+                      : 'Save Lesson'}
+                </span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -245,7 +299,17 @@ export const LessonView: React.FC<LessonViewProps> = ({
               />
             </div>
           </div>
+
+          <StudyTimer language={language} />
         </div>
+
+        {/* Official Ministry of Education Textbook PDF Reader */}
+        <MinistryBookReader
+          lesson={lesson}
+          language={language}
+          profile={profile}
+          systemHealth={systemHealth}
+        />
       </div>
 
       {/* Step-by-step Sections */}
@@ -474,17 +538,61 @@ export const LessonView: React.FC<LessonViewProps> = ({
             </button>
           </div>
         </div>
-        <a
-          href={lesson.sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
-        >
-          <span>{lesson.sourceTitle}</span>
-          <ExternalLink className="w-3 h-3" />
-        </a>
+        {lesson.sourceUrl && lesson.sourceUrl.startsWith('https://') && (
+          <a
+            href={lesson.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
+          >
+            <span>{lesson.sourceTitle}</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        )}
         {profile?.displayName && <span className="sr-only">{profile.displayName}</span>}
       </div>
+
+      {/* Previous / Next Lesson Navigation */}
+      {onSelectLesson && (prevLesson || nextLesson) && (
+        <nav
+          aria-label={language === 'ar' ? 'التنقل بين الدروس' : 'Lesson navigation'}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+        >
+          {prevLesson ? (
+            <button
+              type="button"
+              onClick={() => onSelectLesson(prevLesson.id, 'lesson')}
+              className="text-start rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-teal-600 transition-colors space-y-1"
+            >
+              <div className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                {language === 'ar' ? <ArrowRight className="w-3.5 h-3.5" /> : <ArrowLeft className="w-3.5 h-3.5" />}
+                <span>{language === 'ar' ? 'الدرس السابق' : 'Previous Lesson'}</span>
+              </div>
+              <div className="text-sm font-bold text-slate-900 dark:text-white line-clamp-1">
+                {language === 'ar' ? prevLesson.titleAr : prevLesson.titleEn}
+              </div>
+            </button>
+          ) : (
+            <div />
+          )}
+
+          {nextLesson && (
+            <button
+              type="button"
+              onClick={() => onSelectLesson(nextLesson.id, 'lesson')}
+              className="text-end rounded-2xl border border-teal-200 dark:border-teal-800 bg-teal-50/50 dark:bg-teal-950/30 p-4 hover:border-teal-600 transition-colors space-y-1"
+            >
+              <div className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-700 dark:text-teal-300">
+                <span>{language === 'ar' ? 'الدرس التالي' : 'Next Lesson'}</span>
+                {language === 'ar' ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+              </div>
+              <div className="text-sm font-bold text-slate-900 dark:text-white line-clamp-1">
+                {language === 'ar' ? nextLesson.titleAr : nextLesson.titleEn}
+              </div>
+            </button>
+          )}
+        </nav>
+      )}
     </div>
   );
 };
@@ -514,6 +622,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
   onRecordAttempt,
   onNavigate,
 }) => {
+  const { encourage } = useEncourage();
   const [questionSet, setQuestionSet] = useState<1 | 2>(1);
   const activeQuestions = useMemo(() => {
     const matching = lesson.quizBank.filter((q) => q.setIndex === questionSet);
@@ -527,6 +636,31 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [aiPracticeAnswers, setAiPracticeAnswers] = useState<Record<number, number>>({});
   const [aiPracticeBusy, setAiPracticeBusy] = useState(false);
   const [aiPracticeError, setAiPracticeError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setQuestionSet(1);
+    setAnswers({});
+    setSubmitted(false);
+    setLastAttempt(null);
+    setAiPractice([]);
+    setAiPracticeAnswers({});
+    setAiPracticeError(null);
+  }, [lesson.id]);
+
+  const answeredCount = useMemo(
+    () =>
+      activeQuestions.filter((q) => {
+        const val = answers[q.id];
+        if (val === undefined || val === null) return false;
+        if (typeof val === 'string') return val.trim().length > 0;
+        if (q.type === 'match' && q.matchPairs) {
+          const mapVal = val as Record<number, number>;
+          return Object.keys(mapVal).length > 0;
+        }
+        return true;
+      }).length,
+    [activeQuestions, answers],
+  );
 
   const generateExtraPractice = async () => {
     if (!systemHealth.aiConfigured || aiPracticeBusy) return;
@@ -609,6 +743,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
     });
     setLastAttempt(attempt);
     setSubmitted(true);
+    const pct = activeQuestions.length > 0 ? Math.round((correctCount / activeQuestions.length) * 100) : 0;
+    encourage(getQuizCheer(pct, language), pct >= 60 ? 'success' : 'cheer');
   };
 
   const handleRetrySet = () => {
@@ -730,12 +866,18 @@ export const QuizView: React.FC<QuizViewProps> = ({
                         <select
                           disabled={submitted}
                           value={currentMap[pairIdx] ?? ''}
-                          onChange={(e) =>
-                            setAnswers((prev) => ({
-                              ...prev,
-                              [q.id]: { ...currentMap, [pairIdx]: Number(e.target.value) },
-                            }))
-                          }
+                          onChange={(e) => {
+                            const raw = e.target.value;
+                            setAnswers((prev) => {
+                              const nextMap = { ...currentMap };
+                              if (raw === '') {
+                                delete nextMap[pairIdx];
+                              } else {
+                                nextMap[pairIdx] = Number(raw);
+                              }
+                              return { ...prev, [q.id]: nextMap };
+                            });
+                          }}
                           className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
                         >
                           <option value="">{language === 'ar' ? 'اختر المطابق...' : 'Select match...'}</option>
@@ -785,12 +927,26 @@ export const QuizView: React.FC<QuizViewProps> = ({
         })}
 
         {!submitted ? (
-          <button
-            type="submit"
-            className="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm"
-          >
-            {language === 'ar' ? 'إرسال الإجابات وعرض التوضيح' : 'Submit & View Explanations'}
-          </button>
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+              <span>
+                {language === 'ar'
+                  ? `تمت الإجابة عن ${answeredCount} من ${activeQuestions.length} سؤال`
+                  : `Answered ${answeredCount} of ${activeQuestions.length} questions`}
+              </span>
+              {answeredCount < activeQuestions.length && (
+                <span className="text-amber-700 dark:text-amber-300 font-semibold">
+                  {language === 'ar' ? 'يمكنك استكمال الباقي قبل الإرسال' : 'You can answer the rest before submitting'}
+                </span>
+              )}
+            </div>
+            <button
+              type="submit"
+              className="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm"
+            >
+              {language === 'ar' ? 'إرسال الإجابات وعرض التوضيح' : 'Submit & View Explanations'}
+            </button>
+          </div>
         ) : (
           <div className="flex flex-wrap gap-3">
             <button
@@ -889,44 +1045,87 @@ export const QuizView: React.FC<QuizViewProps> = ({
       )}
 
       {/* Informal Completion Certificate */}
-      {submitted && lastAttempt && lastAttempt.certificateRef && (
-        <section className="print-only-sheet bg-white dark:bg-slate-900 border-2 border-teal-700 rounded-2xl p-8 text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 mx-auto">
-            <Award className="w-6 h-6" />
-          </div>
-          <div className="text-xs font-bold text-teal-700 dark:text-teal-300">
-            {language === 'ar' ? 'منصة فهمني — Fahhemny' : 'Fahhemny Learning Companion'}
-          </div>
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-            {language === 'ar' ? 'شهادة إتمام تدريب تعليمي' : 'Learning Achievement Certificate'}
-          </h2>
-          <p className="text-sm text-slate-700 dark:text-slate-200">
-            {language === 'ar'
-              ? `يُشيد تطبيق فهمني بجهد الطالب/ة: ${profile?.displayName || 'طالب فهمني'}`
-              : `Awarded for completing practice in: ${profile?.displayName || 'Fahhemny Learner'}`}
-          </p>
-          <div className="text-base font-bold text-slate-900 dark:text-white">
-            {language === 'ar' ? SUBJECT_META[lesson.subject].nameAr : SUBJECT_META[lesson.subject].nameEn} —{' '}
-            {language === 'ar' ? lesson.titleAr : lesson.titleEn}
-          </div>
-          <div className="text-xs text-slate-500 font-mono-code tabular-nums">
-            {new Date().toISOString().slice(0, 10)} · Ref: {lastAttempt.certificateRef}
-          </div>
-          <p className="text-xs font-semibold text-amber-800 dark:text-amber-300 pt-2 border-t border-slate-200 dark:border-slate-800">
-            {language === 'ar'
-              ? 'إنجاز تعلّم غير رسمي من فهمني. هذه ليست شهادة مدرسية أو حكومية رسمية.'
-              : 'Informal learning achievement from Fahhemny. Not an official school or government certificate.'}
-          </p>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="no-print inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-bold"
-          >
-            <Printer className="w-4 h-4" />
-            <span>{language === 'ar' ? 'طباعة الشهادة أو حفظها كـ PDF' : 'Print / Save Certificate PDF'}</span>
-          </button>
-        </section>
-      )}
+      {submitted && lastAttempt && lastAttempt.certificateRef && (() => {
+        const certPct = lastAttempt.totalQuestions > 0
+          ? Math.round((lastAttempt.score / lastAttempt.totalQuestions) * 100)
+          : 0;
+        const certTier = getAppreciationLabel(certPct, language);
+        const subjectName = language === 'ar' ? SUBJECT_META[lesson.subject].nameAr : SUBJECT_META[lesson.subject].nameEn;
+        const lessonTitle = language === 'ar' ? lesson.titleAr : lesson.titleEn;
+        const handlePrintCert = () => {
+          printCompletionCertificate({
+            studentName: profile?.displayName || (language === 'ar' ? 'طالب فهمني' : 'Fahhemny Learner'),
+            gradeLabel:
+              lesson.subject === 'programming'
+                ? language === 'ar'
+                  ? 'مسار البرمجة'
+                  : 'Programming Track'
+                : formatGradeLabel(lesson.grade, language),
+            subjectLabel: subjectName,
+            title:
+              language === 'ar'
+                ? `شهادة تقدير وإتمام تدريب — ${lessonTitle}`
+                : `Certificate of Appreciation — ${lessonTitle}`,
+            detail:
+              language === 'ar'
+                ? `أتم الطالب/ة تدريب درس «${lessonTitle}» في مادة ${subjectName} بتقدير «${certTier}».`
+                : `Completed the practice quiz for "${lessonTitle}" in ${subjectName} with tier "${certTier}".`,
+            date: new Date().toLocaleDateString(language === 'ar' ? 'ar-EG' : 'en-US'),
+            certId: lastAttempt.certificateRef || '',
+            language,
+            score: lastAttempt.score,
+            totalQuestions: lastAttempt.totalQuestions,
+            percent: certPct,
+            appreciation: certTier,
+          });
+        };
+        return (
+          <section className="print-only-sheet bg-white dark:bg-slate-900 border-2 border-teal-700 rounded-2xl p-8 text-center space-y-4">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 mx-auto">
+              <Award className="w-6 h-6" />
+            </div>
+            <div className="text-xs font-bold text-teal-700 dark:text-teal-300">
+              {language === 'ar' ? 'منصة فهمني — Fahhemny' : 'Fahhemny Learning Companion'}
+            </div>
+            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+              {language === 'ar' ? 'شهادة تقدير وإتمام تدريب تعليمي' : 'Learning Achievement Certificate'}
+            </h2>
+            <p className="text-sm text-slate-700 dark:text-slate-200">
+              {language === 'ar'
+                ? `يُشيد تطبيق فهمني بجهد الطالب/ة: ${profile?.displayName || 'طالب فهمني'}`
+                : `Awarded for completing practice in: ${profile?.displayName || 'Fahhemny Learner'}`}
+            </p>
+            <div className="text-base font-bold text-slate-900 dark:text-white">
+              {subjectName} — {lessonTitle}
+            </div>
+            <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-xl border border-teal-200 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/40 px-4 py-2 text-xs font-bold text-teal-900 dark:text-teal-100">
+              <span className="tabular-nums">
+                {language === 'ar' ? 'الدرجة:' : 'Score:'} {lastAttempt.score}/{lastAttempt.totalQuestions}
+              </span>
+              <span aria-hidden="true">•</span>
+              <span className="tabular-nums">{certPct}%</span>
+              <span aria-hidden="true">•</span>
+              <span className="text-amber-800 dark:text-amber-300">{certTier}</span>
+            </div>
+            <div className="text-xs text-slate-500 font-mono-code tabular-nums">
+              {new Date().toISOString().slice(0, 10)} · Ref: {lastAttempt.certificateRef}
+            </div>
+            <p className="text-xs font-semibold text-amber-800 dark:text-amber-300 pt-2 border-t border-slate-200 dark:border-slate-800">
+              {language === 'ar'
+                ? 'إنجاز تعلّم غير رسمي من فهمني. هذه ليست شهادة مدرسية أو حكومية رسمية.'
+                : 'Informal learning achievement from Fahhemny. Not an official school or government certificate.'}
+            </p>
+            <button
+              type="button"
+              onClick={handlePrintCert}
+              className="no-print inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold"
+            >
+              <Printer className="w-4 h-4" />
+              <span>{language === 'ar' ? 'طباعة الشهادة أو حفظها كـ PDF' : 'Print / Save Certificate PDF'}</span>
+            </button>
+          </section>
+        );
+      })()}
     </div>
   );
 };
@@ -1020,19 +1219,21 @@ export const StudySheetView: React.FC<StudySheetViewProps> = ({
           </div>
         </section>
 
-        <section className="space-y-2">
-          <h2 className="text-sm font-bold text-slate-900">
-            {language === 'ar' ? '٣. المفردات والقواعد الأساسية' : '3. Key Vocabulary & Rules'}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {lesson.vocabulary.map((v, i) => (
-              <div key={i} className="p-3 rounded-lg border border-slate-200 text-xs">
-                <div className="font-bold text-slate-900">{language === 'ar' ? v.termAr : v.termEn}</div>
-                <div className="text-slate-600 mt-0.5">{language === 'ar' ? v.meaningAr : v.meaningEn}</div>
-              </div>
-            ))}
-          </div>
-        </section>
+        {lesson.vocabulary.length > 0 && (
+          <section className="space-y-2">
+            <h2 className="text-sm font-bold text-slate-900">
+              {language === 'ar' ? '٣. المفردات والقواعد الأساسية' : '3. Key Vocabulary & Rules'}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {lesson.vocabulary.map((v, i) => (
+                <div key={i} className="p-3 rounded-lg border border-slate-200 text-xs">
+                  <div className="font-bold text-slate-900">{language === 'ar' ? v.termAr : v.termEn}</div>
+                  <div className="text-slate-600 mt-0.5">{language === 'ar' ? v.meaningAr : v.meaningEn}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {lesson.workedExamples.length > 0 && (
           <section className="space-y-2">
@@ -1078,7 +1279,17 @@ export const StudySheetView: React.FC<StudySheetViewProps> = ({
               ? 'مادة مساعدة للدراسة من منصة فهمني (مشروع الطالب أحمد) — لا تغني عن الكتاب المدرسي.'
               : 'Fahhemny Study Aid (Created by Student Ahmed) — Always cross-check with your school textbook.'}
           </span>
-          <span>{lesson.sourceUrl}</span>
+          {lesson.sourceUrl && lesson.sourceUrl.startsWith('https://') && (
+            <a
+              href={lesson.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-teal-800 hover:underline break-all"
+            >
+              <ExternalLink className="w-3 h-3 shrink-0" />
+              <span>{language === 'ar' ? 'رابط كتاب الوزارة PDF' : 'Ministry Textbook PDF'}</span>
+            </a>
+          )}
         </footer>
       </article>
     </div>

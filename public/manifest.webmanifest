@@ -12,7 +12,7 @@
   "theme_color": "#0f766e",
   "icons": [
     {
-      "src": "/src/assets/images/hero_fahhemny_poster_1795783097031.jpg",
+      "src": "/app-icon.jpg",
       "sizes": "any",
       "type": "image/jpeg",
       "purpose": "any"

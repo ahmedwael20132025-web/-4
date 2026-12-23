@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Award, BookOpen, CheckCircle2, Clock, Printer, Sparkles, XCircle } from 'lucide-react';
 import { CurriculumLesson, LessonProgress, QuizAttempt, SubjectId, UserProfile } from '../types/fahhemny';
 import { SUBJECT_META, formatGradeLabel, getApplicableSubjects } from '../lib/i18n';
-import { printCompletionCertificate } from '../lib/certificate';
+import { getAppreciationLabel, printCompletionCertificate } from '../lib/certificate';
 import { ExamQuestion, buildExamQuestions, formatClock } from '../lib/examBuilder';
+import { getQuizCheer, useEncourage } from '../components/EncouragementToast';
 
 const EXAM_SECONDS = 15 * 60;
 const QUESTION_LIMIT = 15;
@@ -16,6 +17,7 @@ interface ExamHubViewProps {
 }
 
 export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, progressList = [], onRecordAttempt }) => {
+  const { encourage } = useEncourage();
   const grade = profile?.grade || 4;
   const subjects = getApplicableSubjects(grade);
   const [subject, setSubject] = useState<SubjectId>(subjects[0] || 'science');
@@ -44,6 +46,8 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, prog
       new Set(questions.filter((q, i) => (answers[i] ?? -1) !== q.correctIndex).map((q) => q.topic)),
     ).slice(0, 8);
     if (questions.length > 0) {
+      const pct = Math.round((correct / questions.length) * 100);
+      encourage(getQuizCheer(pct, 'ar'), pct >= 60 ? 'success' : 'cheer');
       void onRecordAttempt({
         lessonId: `mock-exam-${subject}`,
         lessonTitle: `امتحان تجريبي — ${SUBJECT_META[subject].nameAr}`,
@@ -106,13 +110,18 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, prog
   });
 
   const printSubjectCertificate = (subjectId: SubjectId, done: number, total: number) => {
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
     printCompletionCertificate({
       studentName: profile?.displayName || 'طالب فهمني',
       gradeLabel: formatGradeLabel(grade, 'ar'),
-      title: `شهادة إتمام في مادة ${SUBJECT_META[subjectId].nameAr}`,
-      detail: `أتم الطالب ${done} من ${total} درساً في مادة ${SUBJECT_META[subjectId].nameAr}.`,
+      subjectLabel: SUBJECT_META[subjectId].nameAr,
+      title: `شهادة تقدير وإتمام مادة ${SUBJECT_META[subjectId].nameAr}`,
+      detail: `أتم الطالب/ة بنجاح ${done} من أصل ${total} درساً في مادة ${SUBJECT_META[subjectId].nameAr} عبر منصة فهمني التعليمية.`,
       date: new Date().toLocaleDateString('ar-EG'),
       certId: `FAH-${subjectId.toUpperCase()}-${new Date().getFullYear()}-${(profile?.uid || 'GUEST').slice(-4).toUpperCase()}`,
+      language: 'ar',
+      percent: pct,
+      appreciation: pct === 100 ? 'إتمام كامل للمنهج' : getAppreciationLabel(pct, 'ar'),
     });
   };
 
@@ -229,14 +238,21 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, prog
   }
 
   const percent = questions.length ? Math.round((score / questions.length) * 100) : 0;
+  const appreciation = getAppreciationLabel(percent, 'ar');
   const printExamCertificate = () => {
     printCompletionCertificate({
       studentName: profile?.displayName || 'طالب فهمني',
       gradeLabel: formatGradeLabel(grade, 'ar'),
-      title: `شهادة اجتياز امتحان تجريبي — ${SUBJECT_META[subject].nameAr}`,
-      detail: `حصل الطالب على ${score} من ${questions.length} (${percent}%) في الامتحان التجريبي لمادة ${SUBJECT_META[subject].nameAr}.`,
+      subjectLabel: SUBJECT_META[subject].nameAr,
+      title: `شهادة تقدير — امتحان ${SUBJECT_META[subject].nameAr}`,
+      detail: `أتم الطالب/ة الامتحان التجريبي لمادة ${SUBJECT_META[subject].nameAr} بتقدير «${appreciation}»، ويُمنح هذه الشهادة تشجيعاً لتقدمه الدراسي.`,
       date: new Date().toLocaleDateString('ar-EG'),
       certId: certId || `EXAM-${Date.now().toString(36).toUpperCase()}`,
+      language: 'ar',
+      score,
+      totalQuestions: questions.length,
+      percent,
+      appreciation,
     });
   };
 
@@ -245,7 +261,11 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ profile, lessons, prog
       <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-slate-900">
         <div className="text-sm font-bold text-teal-700 dark:text-teal-300">نتيجة الامتحان التجريبي — {SUBJECT_META[subject].nameAr}</div>
         <div className="text-5xl font-extrabold tabular-nums text-slate-900 dark:text-white">{score}/{questions.length}</div>
-        <div className="text-sm font-semibold text-slate-600 dark:text-slate-300">النسبة {percent}%</div>
+        <div className="flex flex-wrap items-center justify-center gap-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
+          <span>النسبة {percent}%</span>
+          <span aria-hidden="true">•</span>
+          <span className="font-bold text-amber-700 dark:text-amber-300">التقدير: {appreciation}</span>
+        </div>
         <div className="no-print flex flex-wrap justify-center gap-2">
           <button type="button" onClick={printExamCertificate} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-teal-800">
             <Printer className="h-4 w-4" />

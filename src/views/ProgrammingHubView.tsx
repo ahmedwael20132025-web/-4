@@ -8,7 +8,7 @@ interface ProgrammingHubViewProps {
   language: Language;
   lessons: CurriculumLesson[];
   onSelectLesson: (lessonId: string, targetRoute?: AppRoute) => void;
-  onNavigate: (r: any) => void;
+  onNavigate: (r: AppRoute) => void;
 }
 
 export const ProgrammingHubView: React.FC<ProgrammingHubViewProps> = ({
@@ -70,7 +70,10 @@ export const ProgrammingHubView: React.FC<ProgrammingHubViewProps> = ({
     );
   }
 
-  const course = PROGRAMMING_COURSE_META.find((c) => c.id === activeCourse)!;
+  const course = PROGRAMMING_COURSE_META.find((c) => c.id === activeCourse);
+  if (!course) {
+    return null;
+  }
   const cls = courseLessons(course.lessonIds);
 
   return (

@@ -49,7 +49,17 @@ import {
   testConnection,
 } from '../lib/firebase';
 import { GENERATED_CURRICULUM_LESSONS } from '../data/generatedCurriculum';
+import { COMPLETE_TERM1_LESSONS } from '../data/completeTerm1Lessons';
 import { PROGRAMMING_CURRICULUM_LESSONS } from '../data/programmingLessons';
+import { CURATED_LESSONS } from '../data/curatedLessons';
+import { SAMPLE_CURRICULUM_LESSONS } from '../data/sampleCurriculum';
+import { VERIFIED_LESSON_VIDEOS } from '../data/verifiedVideos';
+
+function attachVerifiedVideo(lesson: CurriculumLesson): CurriculumLesson {
+  if (lesson.youtubeId) return lesson;
+  const verified = VERIFIED_LESSON_VIDEOS[lesson.id];
+  return verified ? { ...lesson, youtubeId: verified.youtubeId } : lesson;
+}
 
 const ADMIN_BOOTSTRAP_EMAIL = 'mk1104239@gmail.com';
 
@@ -142,13 +152,18 @@ export function useFahhemnyStore() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const [lessons, setLessons] = useState<CurriculumLesson[]>([
-    ...GENERATED_CURRICULUM_LESSONS,
-    ...PROGRAMMING_CURRICULUM_LESSONS,
-  ]);
+  const [lessons, setLessons] = useState<CurriculumLesson[]>(() => {
+    const byId = new Map<string, CurriculumLesson>();
+    GENERATED_CURRICULUM_LESSONS.forEach((l) => byId.set(l.id, l));
+    COMPLETE_TERM1_LESSONS.forEach((l) => byId.set(l.id, l));
+    PROGRAMMING_CURRICULUM_LESSONS.forEach((l) => byId.set(l.id, l));
+    CURATED_LESSONS.forEach((l) => byId.set(l.id, l));
+    SAMPLE_CURRICULUM_LESSONS.forEach((l) => byId.set(l.id, l));
+    return Array.from(byId.values()).map(attachVerifiedVideo);
+  });
   const [customAcademicYears, setCustomAcademicYears] = useState<string[]>(['2026-2027', '2025-2026']);
   const [activeLessonId, setActiveLessonId] = useState<string>(
-    GENERATED_CURRICULUM_LESSONS.length ? GENERATED_CURRICULUM_LESSONS[0].id : '',
+    SAMPLE_CURRICULUM_LESSONS[0]?.id || GENERATED_CURRICULUM_LESSONS[0]?.id || '',
   );
   const [progressList, setProgressList] = useState<LessonProgress[]>([]);
   const [quizAttempts, setQuizAttempts] = useState<QuizAttempt[]>([]);
@@ -264,10 +279,13 @@ export function useFahhemnyStore() {
 
     const byId = new Map<string, CurriculumLesson>();
     GENERATED_CURRICULUM_LESSONS.forEach((l) => byId.set(l.id, l));
+    COMPLETE_TERM1_LESSONS.forEach((l) => byId.set(l.id, l));
     PROGRAMMING_CURRICULUM_LESSONS.forEach((l) => byId.set(l.id, l));
+    CURATED_LESSONS.forEach((l) => byId.set(l.id, l));
+    SAMPLE_CURRICULUM_LESSONS.forEach((l) => byId.set(l.id, l));
     serverLessons.forEach((l) => byId.set(l.id, l));
     remoteLessons.forEach((l) => byId.set(l.id, l));
-    setLessons(Array.from(byId.values()));
+    setLessons(Array.from(byId.values()).map(attachVerifiedVideo));
   }, []);
 
   useEffect(() => {

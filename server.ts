@@ -36,9 +36,20 @@ const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_RESEND_COOLDOWN_MS = 45 * 1000;
 const OTP_MAX_ATTEMPTS = 5;
 
+const MAX_RATE_BUCKET_KEYS = 500;
+function pruneRateBuckets(buckets: Map<string, number[]>, windowMs: number, now: number) {
+  if (buckets.size <= MAX_RATE_BUCKET_KEYS) return;
+  for (const [k, stamps] of buckets.entries()) {
+    const active = stamps.filter((t) => now - t < windowMs);
+    if (active.length === 0) buckets.delete(k);
+    else buckets.set(k, active);
+  }
+}
+
 function otpRateLimiter(req: Request, res: Response, next: NextFunction) {
   const ip = req.ip || req.socket.remoteAddress || 'unknown';
   const now = Date.now();
+  pruneRateBuckets(otpBuckets, OTP_RATE_WINDOW_MS, now);
   const timestamps = (otpBuckets.get(ip) || []).filter((t) => now - t < OTP_RATE_WINDOW_MS);
   if (timestamps.length >= OTP_RATE_MAX) {
     return res.status(429).json({
@@ -146,6 +157,7 @@ function writeRuntimeCurriculum(store: RuntimeCurriculumStore) {
 function adminAuthRateLimiter(req: Request, res: Response, next: NextFunction) {
   const ip = req.ip || req.socket.remoteAddress || 'unknown';
   const now = Date.now();
+  pruneRateBuckets(adminAuthBuckets, RATE_WINDOW_MS, now);
   const timestamps = (adminAuthBuckets.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
   if (timestamps.length >= ADMIN_AUTH_RATE_MAX) {
     return res.status(429).json({
@@ -342,6 +354,7 @@ function buildProjectZipBuffer(rootDir: string): Buffer {
 function aiRateLimiter(req: Request, res: Response, next: NextFunction) {
   const ip = req.ip || req.socket.remoteAddress || 'unknown';
   const now = Date.now();
+  pruneRateBuckets(rateBuckets, RATE_WINDOW_MS, now);
   const timestamps = (rateBuckets.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
   if (timestamps.length >= RATE_LIMIT_MAX) {
     return res.status(429).json({
@@ -434,13 +447,18 @@ function buildTutorSystemInstruction(params: {
     .join('\n');
 }
 
-// ─── Automatic YouTube lesson videos (search → validate → cache → refresh) ───
-const LESSON_VIDEO_FILE = path.join(os.tmpdir(), 'fahhemny-lesson-videos.json');
-const LESSON_VIDEO_TTL_MS = 12 * 60 * 60 * 1000; // 12 ساعة — أحدث فيديوهات
+// ─── Automatic YouTube lesson videos (search → score → filter → validate → cache v2) ───
+const LESSON_VIDEO_FILE = path.join(os.tmpdir(), 'fahhemny-lesson-videos-v2.json');
+const LESSON_VIDEO_CACHE_VERSION = 2;
+const LESSON_VIDEO_TTL_MS = 24 * 60 * 60 * 1000; // 24 ساعة — مع إمكانية التحديث اليدوي
 const YOUTUBE_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+const UNSAFE_CACHE_KEYS = new Set(['__proto__', 'constructor', 'prototype', 'toString', 'valueOf']);
 const lessonVideoBuckets = new Map<string, number[]>();
 const LESSON_VIDEO_RATE_MAX = 40;
+
+type LessonVideoKind = 'school' | 'programming';
 
 interface LessonVideoEntry {
   youtubeId: string;
@@ -448,7 +466,14 @@ interface LessonVideoEntry {
   author?: string;
   query: string;
   langKey?: string;
+  kind?: LessonVideoKind;
+  subject?: string;
+  grade?: number;
   publishedText?: string;
+  durationText?: string;
+  trustedChannel?: boolean;
+  trustedLabel?: string;
+  cacheVersion: number;
   resolvedAt: number;
   source: 'auto' | 'manual';
 }
@@ -457,16 +482,24 @@ let lessonVideoCache: Record<string, LessonVideoEntry> | null = null;
 
 function readLessonVideoCache(): Record<string, LessonVideoEntry> {
   if (lessonVideoCache) return lessonVideoCache;
-  lessonVideoCache = {};
+  const fresh: Record<string, LessonVideoEntry> = Object.create(null);
   try {
     if (fs.existsSync(LESSON_VIDEO_FILE)) {
       const parsed = JSON.parse(fs.readFileSync(LESSON_VIDEO_FILE, 'utf8')) as Record<string, LessonVideoEntry>;
-      if (parsed && typeof parsed === 'object') lessonVideoCache = parsed;
+      if (parsed && typeof parsed === 'object') {
+        for (const [k, v] of Object.entries(parsed)) {
+          if (UNSAFE_CACHE_KEYS.has(k) || !v || typeof v !== 'object') continue;
+          if (v.cacheVersion !== LESSON_VIDEO_CACHE_VERSION) continue;
+          if (!YOUTUBE_ID_RE.test(String(v.youtubeId || ''))) continue;
+          fresh[k] = v;
+        }
+      }
     }
   } catch {
-    lessonVideoCache = {};
+    // Start with empty cache if file is corrupted
   }
-  return lessonVideoCache!;
+  lessonVideoCache = fresh;
+  return lessonVideoCache;
 }
 
 function saveLessonVideoCache() {
@@ -480,6 +513,7 @@ function saveLessonVideoCache() {
 function lessonVideoRateLimiter(req: Request, res: Response, next: NextFunction) {
   const ip = req.ip || req.socket.remoteAddress || 'unknown';
   const now = Date.now();
+  pruneRateBuckets(lessonVideoBuckets, RATE_WINDOW_MS, now);
   const stamps = (lessonVideoBuckets.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
   if (stamps.length >= LESSON_VIDEO_RATE_MAX) {
     return res.status(429).json({
@@ -493,6 +527,7 @@ function lessonVideoRateLimiter(req: Request, res: Response, next: NextFunction)
 }
 
 async function isEmbeddableYouTube(videoId: string): Promise<{ title: string; author?: string } | null> {
+  if (!YOUTUBE_ID_RE.test(videoId)) return null;
   try {
     const res = await fetch(
       `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}&format=json`,
@@ -512,20 +547,114 @@ async function isEmbeddableYouTube(videoId: string): Promise<{ title: string; au
  * يظهر اسم لغة تانية. ده اللي يمنع فيديو JavaScript إنه يظهر جوه كورس Python.
  */
 const VIDEO_LANGUAGE_RULES: Record<string, { require: RegExp; reject: RegExp }> = {
-  python: { require: /python|بايثون|پايثون/i, reject: /javascript|جافا\s*سكريبت|scratch|سكراتش|c\+\+|\bjava\b/i },
-  javascript: { require: /javascript|\bjs\b|جافا\s*سكريبت/i, reject: /python|بايثون|scratch|سكراتش|c\+\+/i },
+  python: { require: /python|بايثون|پايثون/i, reject: /javascript|جافا\s*سكريبت|scratch|سكراتش|\bc\+\+\b|\bjava\b/i },
+  javascript: { require: /javascript|\bjs\b|جافا\s*سكريبت/i, reject: /python|بايثون|scratch|سكراتش|\bc\+\+\b/i },
   html_css: { require: /html|css|اتش\s*تي\s*ام|سي\s*اس\s*اس/i, reject: /python|بايثون|javascript|جافا\s*سكريبت|scratch|سكراتش/i },
   scratch: { require: /scratch|سكراتش/i, reject: /python|بايثون|javascript|جافا\s*سكريبت/i },
 };
 
-/** أقصى عمر مقبول لفيديو شرح — الأحدث أولاً، والقديم جداً يُستبعد. */
-const MAX_VIDEO_AGE_MONTHS = 48;
+const SCHOOL_SUBJECT_AR_LABEL: Record<string, string> = {
+  science: 'علوم',
+  math: 'رياضيات',
+  arabic: 'لغة عربية',
+  english: 'انجليزي',
+  social_studies: 'دراسات اجتماعية',
+};
+
+const SCHOOL_GRADE_AR_SEARCH: Record<number, string> = {
+  1: 'الصف الاول الابتدائي',
+  2: 'الصف الثاني الابتدائي',
+  3: 'الصف الثالث الابتدائي',
+  4: 'الصف الرابع الابتدائي',
+  5: 'الصف الخامس الابتدائي',
+  6: 'الصف السادس الابتدائي',
+  7: 'الصف الاول الاعدادي',
+  8: 'الصف الثاني الاعدادي',
+  9: 'الصف الثالث الاعدادي',
+};
+
+const SCHOOL_GRADE_MATCHERS: Record<number, RegExp> = {
+  1: /الاول الابتدائي|الأول الابتدائي|اولي ابتدائي|أولى ابتدائي|grade\s*1\b|prim(?:ary)?\s*1\b/i,
+  2: /الثاني الابتدائي|الثانى الابتدائي|تانية ابتدائي|ثانية ابتدائي|grade\s*2\b|prim(?:ary)?\s*2\b/i,
+  3: /الثالث الابتدائي|تالتة ابتدائي|ثالثة ابتدائي|grade\s*3\b|prim(?:ary)?\s*3\b/i,
+  4: /الرابع الابتدائي|رابعة ابتدائي|رابعه ابتدائي|grade\s*4\b|prim(?:ary)?\s*4\b/i,
+  5: /الخامس الابتدائي|خامسة ابتدائي|خامسه ابتدائي|grade\s*5\b|prim(?:ary)?\s*5\b/i,
+  6: /السادس الابتدائي|سادسة ابتدائي|سادسه ابتدائي|grade\s*6\b|prim(?:ary)?\s*6\b/i,
+  7: /الاول الاعدادي|الأول الإعدادي|اولي اعدادي|أولى إعدادي|اولى اعدادى|grade\s*7\b|prep\s*1\b/i,
+  8: /الثاني الاعدادي|الثانى الإعدادي|تانية اعدادي|ثانية إعدادي|تانية اعدادى|grade\s*8\b|prep\s*2\b/i,
+  9: /الثالث الاعدادي|تالتة اعدادي|ثالثة إعدادي|تالته اعدادى|grade\s*9\b|prep\s*3\b/i,
+};
+
+const SCHOOL_SUBJECT_MATCHERS: Record<string, RegExp> = {
+  science: /علوم|ساينس|science/i,
+  math: /رياضيات|رياضه|رياضة|حساب|ماث|math/i,
+  arabic: /عربي|عربى|العربية|نحو|قراءة|نصوص|قصة|بلاغة|إملاء|املاء|arabic/i,
+  english: /انجليزي|انجليزى|إنجليزي|انجلش|english|connect/i,
+  social_studies: /دراسات|جغرافيا|تاريخ|social/i,
+};
+
+interface TrustedChannelRule {
+  pattern: RegExp;
+  label: string;
+  bonus: number;
+}
+
+const TRUSTED_SCHOOL_CHANNELS: TrustedChannelRule[] = [
+  { pattern: /مدرستنا|madrasetna/i, label: 'قناة مدرستنا', bonus: 140 },
+  { pattern: /الاسكوله|الإسكوله|elschoola|el\s*schoola/i, label: 'الاسكولة', bonus: 95 },
+  { pattern: /مصر التعليمية|masr\s*ta3lim/i, label: 'قناة مصر التعليمية', bonus: 95 },
+  { pattern: /ذاكرلي|zakerly|zakrly/i, label: 'ذاكرلي', bonus: 80 },
+  { pattern: /نفهم|nafham/i, label: 'نفهم', bonus: 80 },
+  { pattern: /الخطة|elkheta/i, label: 'الخطة التعليمية', bonus: 75 },
+  { pattern: /دروس أونلاين|دروس اونلاين|مستر محمد ابراهيم/i, label: 'معلّم موثّق', bonus: 70 },
+  { pattern: /بسطتهالك|بسطها|محمد صلاح|مستر عطا|عطا زكي|عطا زكى/i, label: 'معلّم موثّق', bonus: 70 },
+  { pattern: /وزارة التربية والتعليم|moe\s*egypt/i, label: 'وزارة التربية والتعليم', bonus: 120 },
+  { pattern: /مستر|أستاذ|استاذ|أستاذة|استاذة|الأستاذ|الأستاذة|المعلم|المعلمة|مس\s+\S|أ\.\s*\S|دروس الرياضيات|العلوم من الألف|teacher|academy/i, label: 'معلّم تعليمي', bonus: 40 },
+];
+
+const TRUSTED_CODING_CHANNELS: TrustedChannelRule[] = [
+  { pattern: /elzero|الزيرو/i, label: 'Elzero Web School', bonus: 130 },
+  { pattern: /codezilla|كودزيلا/i, label: 'Codezilla', bonus: 120 },
+  { pattern: /octucode|اكتوكود/i, label: 'OctuCode', bonus: 120 },
+  { pattern: /freecodecamp/i, label: 'freeCodeCamp', bonus: 115 },
+  { pattern: /programming advices/i, label: 'Programming Advices', bonus: 110 },
+  { pattern: /حسوب|hsoub/i, label: 'أكاديمية حسوب', bonus: 110 },
+  { pattern: /hassouna|حسونة|حسونه/i, label: 'Hassouna Academy', bonus: 100 },
+  { pattern: /ghareeb|غريب الشيخ/i, label: 'غريب الشيخ', bonus: 95 },
+  { pattern: /rakwan|راكوان/i, label: 'Rakwan Ali', bonus: 90 },
+  { pattern: /cs50|traversy|programming with mosh|net ninja|fireship|bro code|web dev simplified/i, label: 'قناة برمجة موثّقة', bonus: 100 },
+  { pattern: /أكاديمية ترميز|ترميز|tarmeez|أحمد أبو زيد|احمد ابو زيد|عبدالرحمن جمال|abdelrahman gamal|برمجة بالعربي|عالم البرمجة|المبرمج/i, label: 'قناة برمجة عربية', bonus: 85 },
+];
+
+/**
+ * كلمات محظورة لمنع فيديوهات الرسم والتلوين والأغاني والألعاب والشورتس والمقالب
+ * إلا لو عنوان الدرس نفسه بيحتوي الكلمة (مثلاً درس "الرسم البياني" في الرياضيات).
+ */
+const HARD_BLOCKED_CONTENT: Array<{ pattern: RegExp; allowIfInLesson: RegExp }> = [
+  { pattern: /طريقة\s*رسم|تعلم\s*الرسم|تعليم\s*الرسم|كيف\s*ترسم|ارسم|رسمة|رسومات|تلوين|الوان\s*مائية|ألوان\s*خشب|صلصال|اعمال\s*يدوية|أعمال\s*يدوية|أشغال\s*يدوية|اشغال\s*يدوية|كروشيه|أوريجامي|اوريجامي/i, allowIfInLesson: /رسم|تلوين|فن/i },
+  { pattern: /\b(?:drawing|how to draw|sketch|sketching|coloring|colouring|painting|origami|diy|craft|crafts|watercolor|pencil art|speedpaint|makeup|cooking|recipe|mukbang|asmr)\b/i, allowIfInLesson: /draw|paint|art|sketch|graph/i },
+  { pattern: /كارتون|كرتون|أغنية|اغنية|أغاني|اغاني|أنشودة|انشودة|اناشيد|أناشيد|مقلب|مقالب|تحدي\s|تحديات|فلوج|يومياتي|روتين|طبخ|مكياج|مباراة|أهداف\s|اهداف\s|ملخص\s*مباراة|ردة\s*فعل|تيك\s*توك|شورتس/i, allowIfInLesson: /أغنية|اغنية|نشيد|انشودة|طبخ|مباراة/i },
+  { pattern: /\b(?:cartoon|nursery rhyme|music video|official video|lyrics|prank|vlog|gameplay|roblox|minecraft|fortnite|pubg|free fire|tiktok|#shorts|\bshorts\b|reaction|unboxing|trailer|movie|episode|fifa|football highlights)\b/i, allowIfInLesson: /music|game|scratch|minecraft/i },
+];
+
+const GENERAL_DRAW_WORD_RE = /(?<!\p{L})(?:رسم|الرسم|تلوين)(?!\p{L})/u;
+const EXPLANATION_KEYWORD_RE = /شرح|درس|الدرس|الوحدة|الوحده|مراجعة|مراجعه|ملخص|منهج|تأسيس|قواعد|حل\s*تدريبات|حل\s*أسئلة|حل\s*اسئلة|تعلم|دورة|كورس|مقدمة|أساسيات|اساسيات|tutorial|lesson|course|explained|guide|learn|basics|crash course|for beginners/i;
+const QUERY_STOP_WORDS = new Set([
+  'في', 'من', 'على', 'إلى', 'الى', 'عن', 'مع', 'هذا', 'هذه', 'الذي', 'التي', 'ما', 'هي', 'هو', 'و', 'أو', 'او',
+  'شرح', 'درس', 'الدرس', 'للصف', 'الصف', 'الترم', 'الاول', 'الأول', 'الثاني', 'الثانى', 'الابتدائي', 'الاعدادي', 'الإعدادي',
+  'بالعربي', 'عربي', 'للمبتدئين', 'قناة', 'مدرستنا', 'المنهج', 'الجديد', '2024', '2025', '2026', '2027',
+  'the', 'and', 'for', 'with', 'from', 'what', 'how', 'why', 'unit', 'lesson', 'grade', 'term', 'primary', 'preparatory',
+  'tutorial', 'learn', 'beginners', 'arabic', 'explained', 'intro', 'introduction', 'mini', 'project',
+]);
 
 interface YouTubeCandidate {
   id: string;
   title: string;
   publishedText?: string;
+  durationText?: string;
+  durationSec?: number | null;
   author?: string;
+  isShort?: boolean;
 }
 
 function normalizeDigits(input: string): string {
@@ -534,23 +663,26 @@ function normalizeDigits(input: string): string {
     .replace(/[\u06f0-\u06f9]/g, (digit) => String('\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9'.indexOf(digit)));
 }
 
-/** يحوّل نص «قبل 3 أشهر» أو «3 months ago» إلى تقدير بالشهور. */
-function videoAgeMonths(publishedText?: string): number | null {
-  if (!publishedText) return null;
-  const text = normalizeDigits(publishedText).toLowerCase();
-  const units: Record<string, number> = {
-    second: 0, minute: 0, hour: 0, day: 0.1, week: 0.25, month: 1, year: 12,
-    'ثانية': 0, 'ثواني': 0, 'دقيقة': 0, 'دقائق': 0, 'ساعة': 0, 'ساعات': 0,
-    'يوم': 0.1, 'أيام': 0.1, 'أسبوع': 0.25, 'أسابيع': 0.25,
-    'شهر': 1, 'شهور': 1, 'أشهر': 1, 'سنة': 12, 'سنوات': 12, 'عام': 12, 'أعوام': 12,
-  };
-  const match = text.match(/(\d+)\s*(second|minute|hour|day|week|month|year|ثانية|ثواني|دقيقة|دقائق|ساعة|ساعات|يوم|أيام|أسبوع|أسابيع|شهر|شهور|أشهر|سنة|سنوات|عام|أعوام)/);
-  if (!match) {
-    // «قبل سنة» أو «a year ago» بدون رقم = سنة تقريباً
-    return /قبل|ago/.test(text) ? 12 : null;
-  }
-  const amount = Number(match[1]) || 1;
-  return amount * (units[match[2]] ?? 1);
+function normalizeArabicText(input: string): string {
+  return normalizeDigits(input)
+    .toLowerCase()
+    .replace(/[\u064b-\u065f\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseDurationSeconds(durationText?: string): number | null {
+  if (!durationText) return null;
+  const clean = normalizeDigits(durationText).trim();
+  const parts = clean.split(':').map((p) => Number(p));
+  if (parts.some((n) => !Number.isFinite(n) || n < 0)) return null;
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return null;
 }
 
 function safeJsonText(raw: string): string {
@@ -576,78 +708,298 @@ function parseYouTubeCandidates(html: string): YouTubeCandidate[] {
     const rawPublished =
       chunk.match(/"publishedTimeText":\{"simpleText":"((?:[^"\\]|\\.)*)"/)?.[1] ??
       chunk.match(/"publishedTimeText":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/)?.[1];
+    const rawDuration =
+      chunk.match(/"lengthText":\{[^}]*?"simpleText":"((?:[^"\\]|\\.)*)"/)?.[1];
     const rawAuthor = chunk.match(/"ownerText":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/)?.[1];
+    const durationText = rawDuration ? safeJsonText(rawDuration) : undefined;
+    const durationSec = parseDurationSeconds(durationText);
+    const isShort = /"\/shorts\/|#shorts/i.test(chunk.slice(0, 2200)) || (durationSec !== null && durationSec > 0 && durationSec < 90);
     seen.add(id);
     candidates.push({
       id,
       title,
       publishedText: rawPublished ? safeJsonText(rawPublished) : undefined,
+      durationText,
+      durationSec,
       author: rawAuthor ? safeJsonText(rawAuthor) : undefined,
+      isShort,
     });
   }
   return candidates;
 }
 
-/**
- * بيدور على يوتيوب مرتّب بالأحدث، ويرشّح النتائج حسب لغة الدرس
- * (لغة البرمجة لازم تكون في العنوان، ولغة تانية تُستبعد)، وبعدها يتأكد
- * إن الفيديو قابل للتشغيل في مشغل مدمج.
- */
-async function findLessonVideo(
-  query: string,
-  langKey?: string,
-): Promise<{ youtubeId: string; title: string; author?: string; publishedText?: string } | null> {
+function extractMeaningfulTokens(text: string): string[] {
+  const normalized = normalizeArabicText(text);
+  const rawTokens = normalized.split(' ');
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const tok of rawTokens) {
+    if (tok.length < 2) continue;
+    if (QUERY_STOP_WORDS.has(tok) || QUERY_STOP_WORDS.has(tok.replace(/^ال/, ''))) continue;
+    if (seen.has(tok)) continue;
+    seen.add(tok);
+    out.push(tok);
+  }
+  return out;
+}
+
+function isBlockedVideo(title: string, author: string | undefined, lessonContext: string, kind: LessonVideoKind): boolean {
+  const combined = `${title} ${author || ''}`;
+  for (const entry of HARD_BLOCKED_CONTENT) {
+    if (entry.pattern.test(combined) && !entry.allowIfInLesson.test(lessonContext)) {
+      return true;
+    }
+  }
+  // Reject generic drawing/coloring videos unless lesson itself is about drawing/graphs
+  if (
+    kind === 'school' &&
+    GENERAL_DRAW_WORD_RE.test(title) &&
+    !/رسم|بياني|مخطط|خريطة|هندس|شكل/.test(lessonContext)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function matchTrustedChannel(author: string | undefined, title: string, kind: LessonVideoKind): TrustedChannelRule | null {
+  const list = kind === 'programming' ? TRUSTED_CODING_CHANNELS : TRUSTED_SCHOOL_CHANNELS;
+  const authorText = author || '';
+  for (const rule of list) {
+    if (authorText && rule.pattern.test(authorText)) return rule;
+  }
+  // Sometimes Egyptian TV/channel names appear explicitly in the video title (e.g. re-uploads from قناة مدرستنا)
+  for (const rule of list) {
+    if (rule.bonus >= 80 && rule.pattern.test(title)) return rule;
+  }
+  return null;
+}
+
+interface ScoreResult {
+  score: number;
+  accepted: boolean;
+  trustedChannel: boolean;
+  trustedLabel?: string;
+}
+
+interface VideoSearchOptions {
+  query: string;
+  langKey?: string;
+  kind: LessonVideoKind;
+  subject?: string;
+  grade?: number;
+  lessonTitle?: string;
+}
+
+function scoreVideoCandidate(candidate: YouTubeCandidate, opts: VideoSearchOptions): ScoreResult {
+  const lessonContext = `${opts.lessonTitle || ''} ${opts.query}`;
+  const title = candidate.title || '';
+  const author = candidate.author || '';
+  const normTitle = normalizeArabicText(title);
+
+  if (candidate.isShort) {
+    return { score: -999, accepted: false, trustedChannel: false };
+  }
+  if (isBlockedVideo(title, author, lessonContext, opts.kind)) {
+    return { score: -999, accepted: false, trustedChannel: false };
+  }
+
+  // Programming language guard: prevent JS videos inside Python courses, etc.
+  const rule = opts.langKey ? VIDEO_LANGUAGE_RULES[opts.langKey] : undefined;
+  if (rule && (!rule.require.test(title) || rule.reject.test(title))) {
+    return { score: -999, accepted: false, trustedChannel: false };
+  }
+
+  let score = 0;
+
+  // Trusted channel boost (Madrasetna first for school, Elzero/Codezilla/OctuCode/freeCodeCamp for coding)
+  const trusted = matchTrustedChannel(author, title, opts.kind);
+  if (trusted) score += trusted.bonus;
+
+  // Explanation keywords
+  const hasExplanationWord = EXPLANATION_KEYWORD_RE.test(title);
+  if (hasExplanationWord) score += 35;
+
+  // Lesson title / query token overlap
+  const tokens = extractMeaningfulTokens(opts.lessonTitle || opts.query);
+  let matchedTokens = 0;
+  for (const tok of tokens) {
+    const bare = tok.replace(/^ال/, '');
+    if (normTitle.includes(tok) || (bare.length >= 3 && normTitle.includes(bare))) {
+      matchedTokens += 1;
+      score += 24;
+    }
+  }
+  const matchRatio = tokens.length > 0 ? matchedTokens / tokens.length : 0;
+  if (matchRatio >= 0.5) score += 30;
+
+  // Strongly penalize generic review / exam recap videos unless the lesson itself is a review
+  const lessonIsReview = /مراجعة|مراجعه|review|recap|امتحان/i.test(lessonContext);
+  const videoIsGenericReview = /مراجعة\s*(?:عامة|نهائية|شاملة|ليلة)|أسئلة\s*مهمة|اسئلة\s*مهمة|review\s*\d+/i.test(title);
+  if (!lessonIsReview && videoIsGenericReview) {
+    score -= 140;
+  }
+
+  // Penalize explicit unit-number mismatch (e.g. requesting Unit 3 but video says Unit 4 / الوحدة الرابعة)
+  if (opts.kind === 'school') {
+    const wantedUnit = opts.query.match(/\bunit\s*([1-9])\b/i)?.[1];
+    if (wantedUnit) {
+      const arUnitMap: Record<string, string> = {
+        '1': 'الاولي|الأولى|اولي|1',
+        '2': 'الثانية|الثانيه|تانية|2',
+        '3': 'الثالثة|الثالثه|تالتة|3',
+        '4': 'الرابعة|الرابعه|رابعة|4',
+        '5': 'الخامسة|الخامسه|خامسة|5',
+        '6': 'السادسة|السادسه|سادسة|6',
+      };
+      const videoUnitEn = title.match(/\bunit\s*([1-9])\b/i)?.[1];
+      if (videoUnitEn && videoUnitEn !== wantedUnit) {
+        score -= 130;
+      } else if (arUnitMap[wantedUnit]) {
+        const otherArUnits = Object.entries(arUnitMap)
+          .filter(([u]) => u !== wantedUnit && u.length === 1)
+          .some(([, pat]) => new RegExp(`الوحد[ةه]\\s*(?:${pat})`).test(title));
+        if (otherArUnits && !new RegExp(`الوحد[ةه]\\s*(?:${arUnitMap[wantedUnit]})`).test(title)) {
+          score -= 130;
+        }
+      }
+    }
+  }
+
+  // Grade & subject checks for school lessons
+  if (opts.kind === 'school') {
+    if (opts.subject && SCHOOL_SUBJECT_MATCHERS[opts.subject]) {
+      if (SCHOOL_SUBJECT_MATCHERS[opts.subject].test(`${title} ${author}`)) {
+        score += 30;
+      } else {
+        // Penalize when another school subject is obviously in the title
+        const otherMatched = Object.entries(SCHOOL_SUBJECT_MATCHERS).some(
+          ([sub, re]) => sub !== opts.subject && re.test(title),
+        );
+        if (otherMatched) score -= 55;
+      }
+    }
+    if (opts.grade && opts.grade >= 1 && opts.grade <= 9 && SCHOOL_GRADE_MATCHERS[opts.grade]) {
+      if (SCHOOL_GRADE_MATCHERS[opts.grade].test(title)) {
+        score += 40;
+      } else {
+        const wrongGrade = Object.entries(SCHOOL_GRADE_MATCHERS).some(
+          ([g, re]) => Number(g) !== opts.grade && re.test(title),
+        );
+        if (wrongGrade) score -= 70;
+      }
+    }
+  }
+
+  // Duration sweet spot: prefer 3–50 min lessons; penalize < 2 min or > 2h streams
+  if (typeof candidate.durationSec === 'number') {
+    if (candidate.durationSec >= 180 && candidate.durationSec <= 3000) score += 20;
+    else if (candidate.durationSec >= 90 && candidate.durationSec < 180) score -= 10;
+    else if (candidate.durationSec > 7200) score -= 35;
+  }
+
+  // Require real educational relevance before accepting any candidate (no zero-match generic reviews)
+  const accepted =
+    opts.kind === 'programming'
+      ? score >= 40 && (Boolean(rule) || matchedTokens >= 1 || Boolean(trusted))
+      : score >= 55 && matchedTokens >= 1;
+
+  return {
+    score,
+    accepted,
+    trustedChannel: Boolean(trusted),
+    trustedLabel: trusted?.label,
+  };
+}
+
+async function fetchYouTubeSearchHtml(searchQuery: string): Promise<string | null> {
   try {
+    // No &sp=CAI%3D so YouTube returns relevance-ranked results instead of newest random uploads.
     const res = await fetch(
-      `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&hl=ar&gl=EG&sp=CAI%3D`,
+      `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}&hl=ar&gl=EG`,
       {
         headers: { 'User-Agent': YOUTUBE_UA, 'Accept-Language': 'ar,en;q=0.8' },
         signal: AbortSignal.timeout(12000),
       },
     );
     if (!res.ok) return null;
-    const html = await res.text();
-    const rule = langKey ? VIDEO_LANGUAGE_RULES[langKey] : undefined;
-    const all = parseYouTubeCandidates(html);
+    return await res.text();
+  } catch {
+    return null;
+  }
+}
 
-    let pool = rule
-      ? all.filter((item) => rule.require.test(item.title) && !rule.reject.test(item.title))
-      : all;
-    const recent = pool.filter((item) => {
-      const age = videoAgeMonths(item.publishedText);
-      return age === null || age <= MAX_VIDEO_AGE_MONTHS;
-    });
-    if (recent.length) pool = recent;
-
-    pool.sort((a, b) => (videoAgeMonths(a.publishedText) ?? 6) - (videoAgeMonths(b.publishedText) ?? 6));
-
-    if (!pool.length && rule) {
-      // ماكو نتيجة مطابقة لاسم اللغة بترتيب الأحدث — نجرب بحث عادي بدون ترتيب التاريخ.
-      const relaxed = await fetch(
-        `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&hl=ar&gl=EG`,
-        {
-          headers: { 'User-Agent': YOUTUBE_UA, 'Accept-Language': 'ar,en;q=0.8' },
-          signal: AbortSignal.timeout(12000),
-        },
-      );
-      if (relaxed.ok) {
-        pool = parseYouTubeCandidates(await relaxed.text())
-          .filter((item) => rule.require.test(item.title) && !rule.reject.test(item.title))
-          .sort((a, b) => (videoAgeMonths(a.publishedText) ?? 6) - (videoAgeMonths(b.publishedText) ?? 6));
+/**
+ * يبحث عن فيديو شرح حقيقي باستخدام ترتيب الصلة (relevance)، مع أولوية قوية
+ * لقناة مدرستنا ومعلّمي المنهج المصري للدروس المدرسية، وقنوات البرمجة الموثوقة
+ * لدروس البرمجة. يفلتر الشورتس والفيديوهات غير التعليمية (رسم/أغاني/ألعاب/مقالب)،
+ * ثم يتأكد عبر oEmbed إن الفيديو شغال وقابل للتضمين.
+ */
+async function findLessonVideo(
+  opts: VideoSearchOptions,
+): Promise<{
+  youtubeId: string;
+  title: string;
+  author?: string;
+  publishedText?: string;
+  durationText?: string;
+  trustedChannel: boolean;
+  trustedLabel?: string;
+} | null> {
+  try {
+    const queries: string[] = [];
+    if (opts.kind === 'school') {
+      const subjectAr = (opts.subject && SCHOOL_SUBJECT_AR_LABEL[opts.subject]) || '';
+      const gradeAr = (opts.grade && SCHOOL_GRADE_AR_SEARCH[opts.grade]) || '';
+      const coreTopic = (opts.lessonTitle || opts.query).trim();
+      const madrasetnaQuery = [coreTopic, subjectAr, gradeAr, 'قناة مدرستنا شرح'].filter(Boolean).join(' ');
+      queries.push(madrasetnaQuery);
+      const generalSchoolQuery = [opts.query, 'شرح درس'].filter(Boolean).join(' ');
+      if (generalSchoolQuery !== madrasetnaQuery) queries.push(generalSchoolQuery);
+    } else {
+      queries.push(opts.query);
+      if (!/elzero|codezilla|octucode|freecodecamp/i.test(opts.query)) {
+        const focusedCoding = opts.langKey === 'scratch'
+          ? `${opts.query} scratch شرح`
+          : `${opts.query} Elzero OR Codezilla OR OctuCode`;
+        queries.push(focusedCoding);
       }
     }
 
-    for (const candidate of pool.slice(0, 8)) {
-      const meta = await isEmbeddableYouTube(candidate.id);
+    const htmlResults = await Promise.all(queries.map((q) => fetchYouTubeSearchHtml(q)));
+    const candidateMap = new Map<string, YouTubeCandidate>();
+    for (const html of htmlResults) {
+      if (!html) continue;
+      for (const c of parseYouTubeCandidates(html)) {
+        if (!candidateMap.has(c.id)) candidateMap.set(c.id, c);
+      }
+    }
+
+    const scored = Array.from(candidateMap.values())
+      .map((candidate) => ({ candidate, eval: scoreVideoCandidate(candidate, opts) }))
+      .filter((item) => item.eval.accepted)
+      .sort((a, b) => b.eval.score - a.eval.score);
+
+    const lessonContext = `${opts.lessonTitle || ''} ${opts.query}`;
+    const rule = opts.langKey ? VIDEO_LANGUAGE_RULES[opts.langKey] : undefined;
+
+    for (const item of scored.slice(0, 10)) {
+      const meta = await isEmbeddableYouTube(item.candidate.id);
       if (!meta) continue;
-      if (rule && !(rule.require.test(meta.title) && !rule.reject.test(meta.title))) continue;
+      // Re-verify canonical title & author returned by YouTube oEmbed
+      if (isBlockedVideo(meta.title, meta.author, lessonContext, opts.kind)) continue;
+      if (rule && (!rule.require.test(meta.title) || rule.reject.test(meta.title))) continue;
+      const verifiedTrust = matchTrustedChannel(meta.author || item.candidate.author, meta.title, opts.kind);
       return {
-        youtubeId: candidate.id,
+        youtubeId: item.candidate.id,
         title: meta.title,
-        author: meta.author,
-        publishedText: candidate.publishedText,
+        author: meta.author || item.candidate.author,
+        publishedText: item.candidate.publishedText,
+        durationText: item.candidate.durationText,
+        trustedChannel: Boolean(verifiedTrust),
+        trustedLabel: verifiedTrust?.label,
       };
     }
+
     return null;
   } catch {
     return null;
@@ -843,12 +1195,17 @@ export async function createFahhemnyApp() {
       return res.status(400).json({ error: 'Missing Firebase ID token.', errorEn: 'Missing Firebase ID token.' });
     }
     try {
-      const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
+      const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`, {
+        signal: AbortSignal.timeout(8000),
+      });
       if (!verifyRes.ok) {
         return res.status(401).json({ error: 'Invalid Firebase session.', errorEn: 'Invalid Firebase session.' });
       }
       const claims = (await verifyRes.json()) as Record<string, string>;
-      if (claims.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`) {
+      if (
+        claims.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}` ||
+        (claims.aud && claims.aud !== FIREBASE_PROJECT_ID)
+      ) {
         return res.status(401).json({ error: 'Invalid token issuer.', errorEn: 'Invalid token issuer.' });
       }
       if (claims.email_verified !== 'true') {
@@ -864,8 +1221,11 @@ export async function createFahhemnyApp() {
       if (!isAdmin && uid) {
         try {
           const fsRes = await fetch(
-            `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/admins/${uid}`,
-            { headers: { Authorization: `Bearer ${idToken}` } },
+            `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/admins/${encodeURIComponent(uid)}`,
+            {
+              headers: { Authorization: `Bearer ${idToken}` },
+              signal: AbortSignal.timeout(8000),
+            },
           );
           if (fsRes.ok) isAdmin = true;
         } catch {
@@ -980,10 +1340,11 @@ export async function createFahhemnyApp() {
   // Admin: Add academic year
   app.post('/api/admin/years', requireAdminAuth, (req: Request, res: Response) => {
     const year = typeof req.body?.year === 'string' ? req.body.year.trim() : '';
-    if (!/^20[2-3][0-9]-20[2-3][0-9]$/.test(year)) {
+    const yearMatch = /^(20[2-3][0-9])-(20[2-3][0-9])$/.exec(year);
+    if (!yearMatch || Number(yearMatch[2]) !== Number(yearMatch[1]) + 1) {
       return res.status(400).json({
         error: 'أدخل سنة دراسية بصيغة صحيحة مثل 2027-2028.',
-        errorEn: 'Invalid academic year format (expected YYYY-YYYY).',
+        errorEn: 'Invalid academic year format (expected consecutive YYYY-YYYY).',
       });
     }
     const store = readRuntimeCurriculum();
@@ -1006,16 +1367,20 @@ export async function createFahhemnyApp() {
     const validStatuses = new Set(['draft', 'needs_verification', 'verified', 'outdated', 'archived']);
     const gradeNum = Number(lesson.grade);
     const termNum = Number(lesson.term);
+    const isProgramming = String(lesson.subject) === 'programming';
+    const minGrade = isProgramming ? 0 : 1;
+    const rawYoutubeId = lesson.youtubeId;
     if (
       !/^[a-zA-Z0-9_-]{1,128}$/.test(id) ||
       !titleAr ||
       titleAr.length > 160 ||
       !/^20[2-3][0-9]-20[2-3][0-9]$/.test(academicYear) ||
       (lesson.stage !== undefined && !validStages.has(String(lesson.stage))) ||
-      (lesson.grade !== undefined && (!Number.isInteger(gradeNum) || gradeNum < 1 || gradeNum > 9)) ||
+      (lesson.grade !== undefined && (!Number.isInteger(gradeNum) || gradeNum < minGrade || gradeNum > 9)) ||
       (lesson.term !== undefined && termNum !== 1 && termNum !== 2) ||
       (lesson.subject !== undefined && !validSubjects.has(String(lesson.subject))) ||
-      (lesson.verificationStatus !== undefined && !validStatuses.has(String(lesson.verificationStatus)))
+      (lesson.verificationStatus !== undefined && !validStatuses.has(String(lesson.verificationStatus))) ||
+      (rawYoutubeId !== undefined && rawYoutubeId !== '' && !YOUTUBE_ID_RE.test(String(rawYoutubeId)))
     ) {
       return res.status(400).json({ error: 'Missing or invalid required lesson fields.' });
     }
@@ -1049,9 +1414,10 @@ export async function createFahhemnyApp() {
   });
 
   // Email OTP sign-in
+  const inFlightOtpEmails = new Set<string>();
   app.post('/api/auth/email/send-otp', otpRateLimiter, async (req: Request, res: Response) => {
     const resendKey = process.env.RESEND_API_KEY?.trim();
-    const gmailUser = process.env.GMAIL_SMTP_USER?.trim();
+    const gmailUser = process.env.GMAIL_SMTP_USER?.replace(/[\r\n]/g, '').trim();
     const gmailAppPassword = process.env.GMAIL_SMTP_APP_PASSWORD?.trim();
     if (!resendKey && (!gmailUser || !gmailAppPassword)) {
       return res.status(503).json({
@@ -1069,13 +1435,14 @@ export async function createFahhemnyApp() {
     }
     const now = Date.now();
     const existing = otpStore.get(email);
-    if (existing && now - existing.lastSentAt < OTP_RESEND_COOLDOWN_MS) {
-      const waitSec = Math.ceil((OTP_RESEND_COOLDOWN_MS - (now - existing.lastSentAt)) / 1000);
+    if (inFlightOtpEmails.has(email) || (existing && now - existing.lastSentAt < OTP_RESEND_COOLDOWN_MS)) {
+      const waitSec = existing ? Math.max(1, Math.ceil((OTP_RESEND_COOLDOWN_MS - (now - existing.lastSentAt)) / 1000)) : 5;
       return res.status(429).json({
         error: `يرجى الانتظار ${waitSec} ثانية قبل طلب رمز جديد.`,
         errorEn: `Please wait ${waitSec}s before requesting another code.`,
       });
     }
+    inFlightOtpEmails.add(email);
     const code = crypto.randomInt(100000, 1000000).toString();
     const rawFrom = (process.env.EMAIL_FROM || 'فهمني <onboarding@resend.dev>').replace(/[\r\n]/g, '').trim();
     try {
@@ -1100,6 +1467,7 @@ export async function createFahhemnyApp() {
             Authorization: `Bearer ${resendKey}`,
             'Content-Type': 'application/json',
           },
+          signal: AbortSignal.timeout(10000),
           body: JSON.stringify({
             from: rawFrom,
             to: [email],
@@ -1135,6 +1503,8 @@ export async function createFahhemnyApp() {
         error: 'تعذر الاتصال بخدمة إرسال البريد الإلكتروني حالياً.',
         errorEn: 'Could not reach transactional email provider.',
       });
+    } finally {
+      inFlightOtpEmails.delete(email);
     }
   });
 
@@ -1196,7 +1566,8 @@ export async function createFahhemnyApp() {
 
     const { action, sectionTitle, sectionContent, lessonTitle, subject, grade, stage, track, language, objectives } = req.body ?? {};
     const lang: 'ar' | 'en' = language === 'en' ? 'en' : 'ar';
-    const numericGrade = Number(grade) || 4;
+    const rawGrade = Number(grade);
+    const numericGrade = Number.isFinite(rawGrade) ? Math.max(0, Math.min(9, Math.round(rawGrade))) : 4;
 
     if (!isNonEmptyString(sectionContent, 3000) || !isNonEmptyString(lessonTitle, 200)) {
       return res.status(400).json({ error: 'Invalid lesson section payload.' });
@@ -1266,7 +1637,8 @@ export async function createFahhemnyApp() {
 
     const { message, history, lessonTitle, subject, grade, stage, track, language, image } = req.body ?? {};
     const lang: 'ar' | 'en' = language === 'en' ? 'en' : 'ar';
-    const numericGrade = Number(grade) || 4;
+    const rawGrade = Number(grade);
+    const numericGrade = Number.isFinite(rawGrade) ? Math.max(0, Math.min(9, Math.round(rawGrade))) : 4;
 
     if (!isNonEmptyString(message, MAX_TEXT_LENGTH)) {
       return res.status(400).json({ error: 'Message must be 1–2000 characters.' });
@@ -1319,8 +1691,8 @@ export async function createFahhemnyApp() {
             grade: numericGrade,
             stage: stage === 'preparatory' ? 'preparatory' : 'primary',
             track: track === 'languages' ? 'languages' : 'arabic',
-            lessonTitle: typeof lessonTitle === 'string' ? lessonTitle : undefined,
-            subject: typeof subject === 'string' ? subject : undefined,
+            lessonTitle: typeof lessonTitle === 'string' ? lessonTitle.slice(0, 200) : undefined,
+            subject: typeof subject === 'string' ? subject.slice(0, 60) : undefined,
           }),
         },
       });
@@ -1347,7 +1719,8 @@ export async function createFahhemnyApp() {
 
     const { image, notes, subject, grade, stage, language } = req.body ?? {};
     const lang: 'ar' | 'en' = language === 'en' ? 'en' : 'ar';
-    const numericGrade = Number(grade) || 4;
+    const rawGrade = Number(grade);
+    const numericGrade = Number.isFinite(rawGrade) ? Math.max(0, Math.min(9, Math.round(rawGrade))) : 4;
 
     if (!image || typeof image !== 'object') {
       return res.status(400).json({ error: 'Homework image is required.' });
@@ -1452,7 +1825,8 @@ Strict rules:
 
     const { lessonTitle, subject, grade, stage, track, language, summary } = req.body ?? {};
     const lang: 'ar' | 'en' = language === 'en' ? 'en' : 'ar';
-    const numericGrade = Number(grade) || 4;
+    const rawGrade = Number(grade);
+    const numericGrade = Number.isFinite(rawGrade) ? Math.max(0, Math.min(9, Math.round(rawGrade))) : 4;
 
     if (!isNonEmptyString(lessonTitle, 200)) {
       return res.status(400).json({ error: 'Lesson title is required.' });
@@ -1472,7 +1846,7 @@ Strict rules:
             stage: stage === 'preparatory' ? 'preparatory' : 'primary',
             track: track === 'languages' ? 'languages' : 'arabic',
             lessonTitle,
-            subject: typeof subject === 'string' ? subject : undefined,
+            subject: typeof subject === 'string' ? subject.slice(0, 60) : undefined,
           }),
           responseMimeType: 'application/json',
           responseSchema: {
@@ -1491,7 +1865,23 @@ Strict rules:
         },
       });
       const parsed = JSON.parse((response.text || '[]').trim());
-      res.json({ questions: Array.isArray(parsed) ? parsed : [] });
+      const sanitized = Array.isArray(parsed)
+        ? parsed
+            .filter(
+              (item): item is { question: string; options: string[]; correctIndex: number; explanation: string } =>
+                Boolean(item) &&
+                typeof item === 'object' &&
+                typeof item.question === 'string' &&
+                Array.isArray(item.options) &&
+                item.options.length >= 2 &&
+                item.options.every((opt: unknown) => typeof opt === 'string') &&
+                Number.isInteger(item.correctIndex) &&
+                item.correctIndex >= 0 &&
+                item.correctIndex < item.options.length,
+            )
+            .slice(0, 6)
+        : [];
+      res.json({ questions: sanitized });
     } catch (err: unknown) {
       console.error('AI practice error:', err);
       res.status(getAiFailureStatus(err)).json({
@@ -1533,30 +1923,53 @@ Strict rules:
     const key = String(req.query.key || '').trim().slice(0, 140);
     const query = String(req.query.q || '').trim().slice(0, 200);
     const langKey = String(req.query.lang || '').trim().toLowerCase().slice(0, 20) || undefined;
+    const rawKind = String(req.query.kind || '').trim().toLowerCase();
+    const rawSubject = String(req.query.subject || '').trim().toLowerCase().slice(0, 32);
+    const allowedSubjects = new Set(['science', 'math', 'arabic', 'english', 'social_studies', 'programming']);
+    const subject = allowedSubjects.has(rawSubject) ? rawSubject : undefined;
+    const kind: LessonVideoKind =
+      rawKind === 'programming' || subject === 'programming' || Boolean(langKey && VIDEO_LANGUAGE_RULES[langKey])
+        ? 'programming'
+        : 'school';
+    const rawGrade = Number(req.query.grade);
+    const grade = Number.isInteger(rawGrade) && rawGrade >= 1 && rawGrade <= 9 ? rawGrade : undefined;
+    const lessonTitle = String(req.query.title || '').trim().slice(0, 160) || undefined;
     const refresh = req.query.refresh === '1';
-    if (!key || !query) {
-      return res.status(400).json({ error: 'محتاج اسم الدرس للبحث.', errorEn: 'A lesson key and search query are required.' });
+
+    if (!key || !query || UNSAFE_CACHE_KEYS.has(key)) {
+      return res.status(400).json({ error: 'محتاج اسم الدرس للبحث.', errorEn: 'A valid lesson key and search query are required.' });
     }
 
+    const cacheKey = `v${LESSON_VIDEO_CACHE_VERSION}:${key}`;
     const cache = readLessonVideoCache();
-    const cached = cache[key];
+    const cached = Object.prototype.hasOwnProperty.call(cache, cacheKey) ? cache[cacheKey] : undefined;
     const langMatches = !langKey || cached?.langKey === langKey;
-    const fresh = cached && langMatches && Date.now() - cached.resolvedAt < LESSON_VIDEO_TTL_MS;
-    if (cached && langMatches && cached.source === 'manual' && !refresh) {
+    const kindMatches = !cached?.kind || cached.kind === kind;
+    const validCachedId = cached && YOUTUBE_ID_RE.test(cached.youtubeId);
+    const fresh = validCachedId && langMatches && kindMatches && Date.now() - cached.resolvedAt < LESSON_VIDEO_TTL_MS;
+
+    if (validCachedId && langMatches && kindMatches && cached.source === 'manual' && !refresh) {
       return res.json({ ok: true, ...cached, cached: true });
     }
-    if (cached && fresh && !refresh) {
+    if (fresh && !refresh) {
       return res.json({ ok: true, ...cached, cached: true });
     }
 
-    const found = await findLessonVideo(query, langKey);
+    const found = await findLessonVideo({
+      query,
+      langKey,
+      kind,
+      subject,
+      grade,
+      lessonTitle,
+    });
     if (!found) {
-      if (cached && langMatches) {
+      if (validCachedId && langMatches && kindMatches) {
         return res.json({ ok: true, ...cached, cached: true, stale: true });
       }
       return res.status(502).json({
-        error: 'مقدرتش ألاقي فيديو مناسب للدرس دلوقتي.',
-        errorEn: 'No suitable video was found for this lesson right now.',
+        error: 'مقدرتش ألاقي فيديو شرح موثوق ومطابق للدرس دلوقتي.',
+        errorEn: 'No verified matching explanation video was found for this lesson right now.',
       });
     }
 
@@ -1566,11 +1979,18 @@ Strict rules:
       author: found.author,
       query,
       langKey,
+      kind,
+      subject,
+      grade,
       publishedText: found.publishedText,
+      durationText: found.durationText,
+      trustedChannel: found.trustedChannel,
+      trustedLabel: found.trustedLabel,
+      cacheVersion: LESSON_VIDEO_CACHE_VERSION,
       resolvedAt: Date.now(),
       source: 'auto',
     };
-    cache[key] = entry;
+    cache[cacheKey] = entry;
     saveLessonVideoCache();
     return res.json({ ok: true, ...entry, cached: false });
   });

@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Loader2, PlayCircle, RefreshCw } from 'lucide-react';
+import { BadgeCheck, ExternalLink, Loader2, PlayCircle, RefreshCw } from 'lucide-react';
 import { CurriculumLesson, Language } from '../types/fahhemny';
 import { SUBJECT_META, formatGradeLabel } from '../lib/i18n';
+import { VERIFIED_LESSON_VIDEOS } from '../data/verifiedVideos';
 
 interface LessonVideoProps {
   lesson: CurriculumLesson;
@@ -13,60 +14,119 @@ interface ResolvedVideo {
   title: string;
   author?: string;
   publishedText?: string;
+  durationText?: string;
+  trustedChannel?: boolean;
+  trustedLabel?: string;
 }
+
+const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 
 /**
  * فيديو شرح الدرس:
- * - لو الدرس عنده youtubeId محفوظ، بنعرضه فوراً.
- * - لو لأ، بنسأل الخادم يبحث على يوتيوب ويحفظ أول فيديو صالح (ويجدده كل أسبوع)،
- *   فأي درس جديد بينزل له فيديو صح بيتحدث في الموقع تلقائياً.
+ * - لو الدرس عنده youtubeId محفوظ وصالح، بنعرضه فوراً.
+ * - لو لأ، بنسأل الخادم يبحث على يوتيوب بأولوية لقناة مدرستنا (للمنهج المصري)
+ *   وقنوات البرمجة الموثّقة (لكورسات البرمجة)، مع استبعاد الشورتس والفيديوهات غير التعليمية.
  */
 export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) => {
-  const title = language === 'ar' ? lesson.titleAr : lesson.titleEn;
-  const unit = language === 'ar' ? lesson.unitTitleAr : lesson.unitTitleEn;
-  const subject = language === 'ar' ? SUBJECT_META[lesson.subject].nameAr : SUBJECT_META[lesson.subject].nameEn;
+  const isProgramming = lesson.subject === 'programming';
+  const displayTitle = language === 'ar' ? lesson.titleAr : lesson.titleEn;
+  const searchTitle = (lesson.titleAr || lesson.titleEn).trim();
+  const subjectAr = SUBJECT_META[lesson.subject]?.nameAr || '';
+  const gradeAr = isProgramming || lesson.grade < 1 ? '' : formatGradeLabel(lesson.grade, 'ar');
 
-  // دروس البرمجة عندها استعلام خاص باللغة نفسها، فلا يظهر فيديو جافا سكريبت داخل كورس بايثون.
-  const searchQuery = (lesson.videoQuery || '').trim()
-    || [title, unit, subject, lesson.subject === 'programming' ? '' : formatGradeLabel(lesson.grade, 'ar')].filter(Boolean).join(' ');
-  const fallbackSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
+  // للدروس المدرسية نبحث دائماً بالعربية مع اسم المادة والصف و"شرح" لضمان فيديوهات مدرستنا/المنهج المصري
+  // ولدروس البرمجة نستخدم استعلام اللغة الخاص بكل درس حتى لا تختلط لغات البرمجة
+  const searchQuery =
+    (lesson.videoQuery || '').trim() ||
+    (isProgramming
+      ? [searchTitle, 'برمجة شرح'].filter(Boolean).join(' ')
+      : [searchTitle, subjectAr, gradeAr, 'شرح'].filter(Boolean).join(' '));
 
-  const [video, setVideo] = useState<ResolvedVideo | null>(
-    lesson.youtubeId ? { youtubeId: lesson.youtubeId, title } : null,
-  );
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(lesson.youtubeId ? 'ready' : 'loading');
+  const fallbackSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
+    isProgramming ? searchQuery : `${searchQuery} قناة مدرستنا`,
+  )}`;
+
+  const verifiedPreset = VERIFIED_LESSON_VIDEOS[lesson.id];
+  const validPresetId =
+    (lesson.youtubeId && YOUTUBE_ID_RE.test(lesson.youtubeId) ? lesson.youtubeId : null) ||
+    (verifiedPreset && YOUTUBE_ID_RE.test(verifiedPreset.youtubeId) ? verifiedPreset.youtubeId : null);
+
+  const buildPresetVideo = useCallback((): ResolvedVideo | null => {
+    if (!validPresetId) return null;
+    if (verifiedPreset && verifiedPreset.youtubeId === validPresetId) {
+      return {
+        youtubeId: verifiedPreset.youtubeId,
+        title: verifiedPreset.title || displayTitle,
+        author: verifiedPreset.author,
+        durationText: verifiedPreset.durationText,
+        trustedChannel: verifiedPreset.trustedChannel,
+        trustedLabel: verifiedPreset.trustedLabel,
+      };
+    }
+    return { youtubeId: validPresetId, title: displayTitle };
+  }, [displayTitle, validPresetId, verifiedPreset]);
+
+  const [video, setVideo] = useState<ResolvedVideo | null>(() => buildPresetVideo());
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(validPresetId ? 'ready' : 'loading');
   const requestIdRef = useRef(0);
-  const hasVideoRef = useRef(Boolean(lesson.youtubeId));
+  const hasVideoRef = useRef(Boolean(validPresetId));
 
   const resolve = useCallback(
     async (refresh = false) => {
       const currentRequestId = ++requestIdRef.current;
       setStatus('loading');
       try {
-        const params = new URLSearchParams({ key: lesson.id, q: searchQuery });
+        const params = new URLSearchParams({
+          key: lesson.id,
+          q: searchQuery,
+          kind: isProgramming ? 'programming' : 'school',
+          subject: lesson.subject,
+          title: searchTitle.slice(0, 160),
+        });
+        if (!isProgramming && lesson.grade >= 1 && lesson.grade <= 9) {
+          params.set('grade', String(lesson.grade));
+        }
         if (lesson.videoLanguage) params.set('lang', lesson.videoLanguage);
         if (refresh) params.set('refresh', '1');
+
         const res = await fetch(`/api/lessons/video?${params.toString()}`);
         if (!res.ok) throw new Error('lookup failed');
-        const data = (await res.json()) as { youtubeId?: string; title?: string; author?: string; publishedText?: string };
-        if (!data?.youtubeId) throw new Error('no video');
+        const data = (await res.json()) as {
+          youtubeId?: string;
+          title?: string;
+          author?: string;
+          publishedText?: string;
+          durationText?: string;
+          trustedChannel?: boolean;
+          trustedLabel?: string;
+        };
+        if (!data?.youtubeId || !YOUTUBE_ID_RE.test(data.youtubeId)) throw new Error('invalid video');
         if (currentRequestId !== requestIdRef.current) return;
         hasVideoRef.current = true;
-        setVideo({ youtubeId: data.youtubeId, title: data.title || title, author: data.author, publishedText: data.publishedText });
+        setVideo({
+          youtubeId: data.youtubeId,
+          title: data.title || searchTitle,
+          author: data.author,
+          publishedText: data.publishedText,
+          durationText: data.durationText,
+          trustedChannel: Boolean(data.trustedChannel),
+          trustedLabel: data.trustedLabel,
+        });
         setStatus('ready');
       } catch {
         if (currentRequestId !== requestIdRef.current) return;
         setStatus(hasVideoRef.current ? 'ready' : 'error');
       }
     },
-    [lesson.id, lesson.videoLanguage, searchQuery, title],
+    [isProgramming, lesson.grade, lesson.id, lesson.subject, lesson.videoLanguage, searchQuery, searchTitle],
   );
 
   useEffect(() => {
     requestIdRef.current += 1;
-    if (lesson.youtubeId) {
+    const preset = buildPresetVideo();
+    if (preset) {
       hasVideoRef.current = true;
-      setVideo({ youtubeId: lesson.youtubeId, title });
+      setVideo(preset);
       setStatus('ready');
       return;
     }
@@ -74,7 +134,7 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
     setVideo(null);
     setStatus('loading');
     void resolve(false);
-  }, [lesson.id, lesson.youtubeId, resolve, title]);
+  }, [buildPresetVideo, lesson.id, resolve]);
 
   const refreshButton = (
     <button
@@ -97,16 +157,20 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
             {language === 'ar' ? 'بنجهّز فيديو شرح الدرس...' : 'Preparing the lesson video...'}
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-300">
-            {language === 'ar'
-              ? 'بندور على أفضل فيديو مطابق للدرس على يوتيوب.'
-              : 'Looking up the best matching YouTube video for this lesson.'}
+            {isProgramming
+              ? language === 'ar'
+                ? 'بندور على فيديو شرح برمجة موثّق ومطابق للغة الدرس.'
+                : 'Finding a verified programming tutorial matching this lesson.'
+              : language === 'ar'
+                ? 'بندور على شرح حقيقي للدرس من قناة مدرستنا أو معلّم موثّق.'
+                : 'Finding a real explanation from Madrasetna or a verified teacher.'}
           </p>
         </div>
       </div>
     );
   }
 
-  if (status === 'error' || !video) {
+  if (status === 'error' || !video || !YOUTUBE_ID_RE.test(video.youtubeId)) {
     return (
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -117,8 +181,8 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300">
               {language === 'ar'
-                ? 'مقدرناش نجيب فيديو تلقائياً دلوقتي — تقدر تبحث عنه على يوتيوب فوراً أو تجرب تاني.'
-                : 'We could not fetch a video automatically right now — search YouTube or try again.'}
+                ? 'مقدرناش نأكد فيديو شرح مطابق للدرس دلوقتي — جرّب تاني أو ابحث مباشرة على يوتيوب.'
+                : 'Could not verify a matching explanation video right now — try again or search YouTube.'}
             </p>
           </div>
         </div>
@@ -134,10 +198,10 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
           <a
             href={fallbackSearchUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold"
           >
-            <span>{language === 'ar' ? 'ابحث عن فيديو الدرس' : 'Find the lesson video'}</span>
+            <span>{language === 'ar' ? (isProgramming ? 'ابحث عن شرح برمجة' : 'ابحث في مدرستنا / يوتيوب') : 'Search YouTube'}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -150,7 +214,7 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
       <div className="aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?rel=0`}
-          title={language === 'ar' ? `فيديو شرح: ${title}` : `Lesson video: ${title}`}
+          title={language === 'ar' ? `فيديو شرح: ${displayTitle}` : `Lesson video: ${displayTitle}`}
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
@@ -159,17 +223,25 @@ export const LessonVideo: React.FC<LessonVideoProps> = ({ lesson, language }) =>
         />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
-          {language === 'ar' ? 'فيديو الدرس' : 'Lesson video'}
-          {video.author ? ` · ${video.author}` : ''}
-          {video.publishedText ? ` · ${video.publishedText}` : ''}
+        <div className="flex flex-wrap items-center gap-2 min-w-0 text-xs text-slate-500 dark:text-slate-400">
+          {video.trustedChannel && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-bold text-[11px] shrink-0">
+              <BadgeCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>{video.trustedLabel || (language === 'ar' ? 'قناة موثّقة' : 'Verified channel')}</span>
+            </span>
+          )}
+          <span className="line-clamp-1">
+            {video.author || (language === 'ar' ? 'فيديو شرح الدرس' : 'Lesson video')}
+            {video.durationText ? ` · ${video.durationText}` : ''}
+            {video.publishedText ? ` · ${video.publishedText}` : ''}
+          </span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           {refreshButton}
           <a
             href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline"
           >
             <span>{language === 'ar' ? 'فتح على يوتيوب' : 'Open on YouTube'}</span>

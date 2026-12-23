@@ -731,6 +731,26 @@ export const BOOK_LESSONS: Record<string, BookLesson[]> = {
     { id: "moe_arabic_g9_t2_l9", titleAr: "حب الوطن للشاعر مصطفي صادق الرافعي", unitTitleAr: "الوحدة الثالثة" },
     { id: "moe_arabic_g9_t2_l10", titleAr: "المشروعات الصغيرة", unitTitleAr: "الوحدة الثالثة" },
   ],
+  "moe_english_g4_t1": [
+    { id: "cur_english_g4_t1_healthy_habits", titleAr: "الطعام المصري الصحي والماضي البسيط والأدوات", unitTitleAr: "الوحدة الأولى: I Feel Good — أشعر بصحة جيدة" },
+    { id: "t1_en_g4_digestive", titleAr: "الجهاز الهضمي والتنفسي باللغة الإنجليزية", unitTitleAr: "الوحدة الأولى: I Feel Good — أشعر بصحة جيدة" },
+    { id: "t1_en_g4_first_aid", titleAr: "الإسعافات الأولية والبادئة (-re) وطعام دمياط", unitTitleAr: "الوحدة الأولى: I Feel Good — أشعر بصحة جيدة" },
+    { id: "t1_en_g4_animals", titleAr: "حيوانات الصحراء وصفات المقارنة (-er than)", unitTitleAr: "الوحدة الثانية: Desert Animals — حيوانات الصحراء" },
+    { id: "t1_en_g4_camels_fox", titleAr: "ملف حقائق: الجمل وثعلب الفنك", unitTitleAr: "الوحدة الثانية: Desert Animals — حيوانات الصحراء" },
+    { id: "t1_en_g4_pelican_bear", titleAr: "قصة البجعة والدب ونطق الصوتين /p/ و /b/", unitTitleAr: "الوحدة الثانية: Desert Animals — حيوانات الصحراء" },
+    { id: "t1_en_g4_plants", titleAr: "النباتات وصيغة التفضيل (the -est)", unitTitleAr: "الوحدة الثالثة: Why Are Plants Green? — لماذا النباتات خضراء؟" },
+    { id: "t1_en_g4_germination", titleAr: "عملية الإنبات (Germination) ودورة حياة النبات", unitTitleAr: "الوحدة الثالثة: Why Are Plants Green? — لماذا النباتات خضراء؟" },
+    { id: "t1_en_g4_habitats", titleAr: "بيئات النباتات ونبات البردي في مصر القديمة", unitTitleAr: "الوحدة الثالثة: Why Are Plants Green? — لماذا النباتات خضراء؟" },
+    { id: "t1_en_g4_rooms", titleAr: "غرف المنزل وحروف الجر للمكان (Prepositions)", unitTitleAr: "الوحدة الرابعة: Where Do You Live? — أين تعيش؟" },
+    { id: "t1_en_g4_places_town", titleAr: "الأماكن في المدينة وإعطاء الاتجاهات", unitTitleAr: "الوحدة الرابعة: Where Do You Live? — أين تعيش؟" },
+    { id: "t1_en_g4_hurghada", titleAr: "مدينة الغردقة والكتابة عن مدينتك (Hurghada)", unitTitleAr: "الوحدة الرابعة: Where Do You Live? — أين تعيش؟" },
+    { id: "t1_en_g4_jobs_tools", titleAr: "الوظائف وأسماء الإشارة (this / that / these / those)", unitTitleAr: "الوحدة الخامسة: Where Do You Work? — أين تعمل؟" },
+    { id: "t1_en_g4_electricity", titleAr: "الكهرباء وقواعد الأمان داخل المنزل", unitTitleAr: "الوحدة الخامسة: Where Do You Work? — أين تعمل؟" },
+    { id: "t1_en_g4_pros_cons_jobs", titleAr: "مزايا وعيوب الوظائف وتقسيم المقاطع الصوتية", unitTitleAr: "الوحدة الخامسة: Where Do You Work? — أين تعمل؟" },
+    { id: "t1_en_g4_industries", titleAr: "الصناعات في مصر: الزراعة والصيد والسياحة والتعليم", unitTitleAr: "الوحدة السادسة: What Do You Do? — ماذا تعمل؟" },
+    { id: "t1_en_g4_energy_prefixes", titleAr: "الطاقة المتجددة وغير المتجددة والبادئة (dis-)", unitTitleAr: "الوحدة السادسة: What Do You Do? — ماذا تعمل؟" },
+    { id: "t1_en_g4_respect_workers", titleAr: "احترام جميع العاملين واللاحقة (-ist) ومراجعة الترم", unitTitleAr: "الوحدة السادسة: What Do You Do? — ماذا تعمل؟" },
+  ],
 };
 
 export function getBookLessons(bookId: string): BookLesson[] {

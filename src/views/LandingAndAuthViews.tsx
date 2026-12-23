@@ -11,8 +11,6 @@ import {
   GraduationCap,
   HelpCircle,
   Lock,
-  Mail,
-  MessageSquare,
   Moon,
   ShieldCheck,
   Sun,
@@ -35,13 +33,12 @@ const HeroScene3D = React.lazy(() =>
   import('../components/HeroScene3D').then((module) => ({ default: module.HeroScene3D })),
 );
 import { PROGRAMMING_PATHS } from '../data/sampleCurriculum';
-import { SUBJECT_META, UI_COPY, formatGradeLabel } from '../lib/i18n';
+import { UI_COPY, formatGradeLabel } from '../lib/i18n';
 import { useTilt3D } from '../hooks/useTilt3D';
-
-const AUTH_STUDIO_IMAGE = '/src/assets/images/auth_study_studio_1795787223669.jpg';
-const SCIENCE_BANNER_IMAGE = '/src/assets/images/subject_science_banner_1795783096163.jpg';
-const CODING_BANNER_IMAGE = '/src/assets/images/subject_coding_banner_1795783097433.jpg';
-const CODING_GATE_IMAGE = '/src/assets/images/coding_gate_banner_1795787223179.jpg';
+import AUTH_STUDIO_IMAGE from '../assets/images/auth_study_studio_1795787223669.jpg';
+import SCIENCE_BANNER_IMAGE from '../assets/images/subject_science_banner_1795783096163.jpg';
+import CODING_BANNER_IMAGE from '../assets/images/subject_coding_banner_1795783097433.jpg';
+import CODING_GATE_IMAGE from '../assets/images/coding_gate_banner_1795787223179.jpg';
 
 // ─── 1. Landing View ──────────────────────────────────────────────────────────
 interface LandingViewProps {
@@ -961,8 +958,8 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
               onChange={(e) => setTerm(Number(e.target.value) === 2 ? 2 : 1)}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
             >
-              <option value={1}>{language === 'ar' ? 'الفصل الدراسي الأول' : 'First Term'}</option>
-              <option value={2}>{language === 'ar' ? 'الفصل الدراسي الثاني' : 'Second Term'}</option>
+              <option value={1}>{language === 'ar' ? 'الفصل الدراسي الأول (متاح الآن)' : 'First Term (Available)'}</option>
+              <option value={2}>{language === 'ar' ? 'الفصل الدراسي الثاني (قريباً)' : 'Second Term (Coming Soon)'}</option>
             </select>
           </div>
 

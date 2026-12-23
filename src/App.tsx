@@ -9,8 +9,10 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { TopNav } from './components/TopNav';
 import { MotivationBanner } from './components/MotivationBanner';
 import { useFahhemnyStore } from './hooks/useFahhemnyStore';
+import { useBookmarks } from './hooks/useBookmarks';
+import { EncouragementProvider, useEncourage } from './components/EncouragementToast';
 import { UI_COPY } from './lib/i18n';
-import { AppRoute } from './types/fahhemny';
+import { AppRoute, CurriculumLesson, SubjectId } from './types/fahhemny';
 import {
   AuthView,
   LandingView,
@@ -117,6 +119,63 @@ function FahhemnyShell() {
   } = store;
 
   const t = UI_COPY[language];
+  const { encourage } = useEncourage();
+  const { bookmarkedIds, isBookmarked, toggleBookmark } = useBookmarks();
+  const [preferredSubject, setPreferredSubject] = React.useState<SubjectId | 'all'>('all');
+
+  const handleToggleBookmark = (lessonId: string) => {
+    const wasSaved = isBookmarked(lessonId);
+    toggleBookmark(lessonId);
+    encourage(
+      wasSaved
+        ? language === 'ar'
+          ? 'تمت إزالة الدرس من قائمة المراجعة.'
+          : 'Removed from saved lessons.'
+        : language === 'ar'
+          ? 'تم حفظ الدرس في قائمتك للمراجعة السريعة!'
+          : 'Saved to your quick review list!',
+      'info',
+    );
+  };
+
+  const handleMarkSectionWithCheer = async (
+    lessonItem: CurriculumLesson,
+    sectionId: string,
+    completeLesson?: boolean,
+  ) => {
+    await markSectionProgress(lessonItem, sectionId, completeLesson);
+    if (completeLesson) {
+      encourage(
+        language === 'ar'
+          ? 'عاش يا بطل! أتممت الدرس بنجاح وفتحت مسارات البرمجة!'
+          : 'Awesome job! Lesson completed and coding paths unlocked!',
+        'success',
+      );
+    } else {
+      encourage(
+        language === 'ar'
+          ? 'ممتاز! خطوة رائعة نحو فهم الدرس بالكامل.'
+          : 'Nice step! You are making calm, steady progress.',
+        'cheer',
+      );
+    }
+  };
+
+  const handleMarkSheetWithCheer = async (lessonItem: CurriculumLesson) => {
+    await markSheetDownloaded(lessonItem);
+    encourage(
+      language === 'ar'
+        ? 'بالتوفيق في المذاكرة! ورقة الدرس جاهزة للطباعة PDF.'
+        : 'Happy studying! Your printable sheet is ready.',
+      'info',
+    );
+  };
+
+  const handleOpenSubject = (subjectId: SubjectId) => {
+    setPreferredSubject(subjectId);
+    setRoute('subjects');
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
 
   const handleSelectLesson = (lessonId: string, targetRoute: AppRoute = 'lesson') => {
     setActiveLessonId(lessonId);
@@ -125,6 +184,7 @@ function FahhemnyShell() {
   };
 
   const handleNavigate = (nextRoute: AppRoute) => {
+    if (nextRoute === 'subjects') setPreferredSubject('all');
     setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
   };
@@ -263,9 +323,11 @@ function FahhemnyShell() {
                     lessons={lessons}
                     progressList={progressList}
                     quizAttempts={quizAttempts}
+                    bookmarkedIds={bookmarkedIds}
                     reducedMotion={reducedMotion}
                     onToggleReducedMotion={() => setReducedMotion((v) => !v)}
                     onSelectLesson={handleSelectLesson}
+                    onOpenSubject={handleOpenSubject}
                     onNavigate={handleNavigate}
                     onSaveProfile={saveStudentProfile}
                   />
@@ -288,6 +350,10 @@ function FahhemnyShell() {
                   language={language}
                   profile={profile}
                   lessons={lessons}
+                  progressList={progressList}
+                  bookmarkedIds={bookmarkedIds}
+                  initialSubject={preferredSubject}
+                  onToggleBookmark={handleToggleBookmark}
                   academicYears={academicYears}
                   onSelectLesson={handleSelectLesson}
                   onNavigate={handleNavigate}
@@ -297,11 +363,15 @@ function FahhemnyShell() {
               {route === 'lesson' && (
                 <LessonView
                   lesson={activeLesson}
+                  lessons={lessons}
                   language={language}
                   profile={profile}
                   progress={activeProgress}
                   systemHealth={systemHealth}
-                  onMarkSection={markSectionProgress}
+                  bookmarked={isBookmarked(activeLesson.id)}
+                  onToggleBookmark={handleToggleBookmark}
+                  onSelectLesson={handleSelectLesson}
+                  onMarkSection={handleMarkSectionWithCheer}
                   onNavigate={handleNavigate}
                 />
               )}
@@ -321,7 +391,7 @@ function FahhemnyShell() {
                 <StudySheetView
                   lesson={activeLesson}
                   language={language}
-                  onMarkDownloaded={markSheetDownloaded}
+                  onMarkDownloaded={handleMarkSheetWithCheer}
                   onNavigate={handleNavigate}
                 />
               )}
@@ -361,6 +431,7 @@ function FahhemnyShell() {
                   quizAttempts={quizAttempts}
                   onSaveProfile={saveStudentProfile}
                   onSelectLesson={handleSelectLesson}
+                  onNavigate={handleNavigate}
                 />
               )}
 
@@ -493,7 +564,9 @@ function FahhemnyShell() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <FahhemnyShell />
+      <EncouragementProvider>
+        <FahhemnyShell />
+      </EncouragementProvider>
     </ErrorBoundary>
   );
 }

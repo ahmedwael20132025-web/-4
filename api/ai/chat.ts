@@ -1,11 +1,33 @@
 async function readBody(req: any): Promise<Record<string, unknown>> {
   if (req.body && typeof req.body === 'object') return req.body;
+  const MAX_BYTES = 7 * 1024 * 1024;
   return new Promise((resolve) => {
     const chunks: Buffer[] = [];
-    req.on('data', (chunk: unknown) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk))));
-    req.on('end', () => {
-      try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); } catch { resolve({}); }
+    let totalBytes = 0;
+    let settled = false;
+    const finish = (value: Record<string, unknown>) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    req.on('data', (chunk: unknown) => {
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk));
+      totalBytes += buf.length;
+      if (totalBytes > MAX_BYTES) {
+        chunks.length = 0;
+        finish({});
+        return;
+      }
+      chunks.push(buf);
     });
+    req.on('end', () => {
+      try {
+        finish(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } catch {
+        finish({});
+      }
+    });
+    req.on('error', () => finish({}));
   });
 }
 
@@ -13,6 +35,7 @@ async function readBody(req: any): Promise<Record<string, unknown>> {
 // Vercel calls this function directly, so it does not pass through Express.
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX_REQUESTS = 30;
+const MAX_BUCKET_KEYS = 500;
 const rateBuckets = new Map<string, number[]>();
 
 function getClientKey(req: any): string {
@@ -23,6 +46,13 @@ function getClientKey(req: any): string {
 
 function isRateLimited(clientKey: string): boolean {
   const now = Date.now();
+  if (rateBuckets.size > MAX_BUCKET_KEYS) {
+    for (const [k, list] of rateBuckets.entries()) {
+      const active = list.filter((t) => now - t < RATE_WINDOW_MS);
+      if (active.length === 0) rateBuckets.delete(k);
+      else rateBuckets.set(k, active);
+    }
+  }
   const stamps = (rateBuckets.get(clientKey) || []).filter((t) => now - t < RATE_WINDOW_MS);
   if (stamps.length >= RATE_MAX_REQUESTS) {
     rateBuckets.set(clientKey, stamps);

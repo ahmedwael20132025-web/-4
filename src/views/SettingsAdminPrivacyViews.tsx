@@ -1700,7 +1700,7 @@ export const PrivacyAndAboutView: React.FC<{
               key={src.id}
               href={src.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-300 font-semibold hover:underline"
             >
               <span>{language === 'ar' ? src.titleAr : src.titleEn}</span>

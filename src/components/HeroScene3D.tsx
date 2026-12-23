@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { Pause, Play, Eye, ChevronDown, ChevronUp } from 'lucide-react';
 import { Language } from '../types/fahhemny';
+import POSTER_URL from '../assets/images/hero_fahhemny_poster_1795783097031.jpg';
 
 interface HeroScene3DProps {
   language: Language;
@@ -10,7 +11,6 @@ interface HeroScene3DProps {
   onToggleReducedMotion?: () => void;
 }
 
-const POSTER_URL = '/src/assets/images/hero_fahhemny_poster_1795783097031.jpg';
 const LOOP_DURATION = 12.0; // Seamless 12-second storyboard loop
 
 // Pre-allocated scratch helpers (zero GC inside tick)

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 const DashboardHero = React.lazy(() =>
   import('../components/DashboardHero').then((module) => ({ default: module.DashboardHero })),
@@ -6,9 +6,12 @@ const DashboardHero = React.lazy(() =>
 import {
   ArrowLeft,
   ArrowRight,
+  BadgeCheck,
+  Bookmark,
   BookOpen,
   Check,
   CheckCircle2,
+  Clock,
   Code2,
   ExternalLink,
   FileText,
@@ -41,9 +44,10 @@ import {
   formatVerificationLabel,
   getApplicableSubjects,
 } from '../lib/i18n';
+import { VERIFIED_LESSON_VIDEOS } from '../data/verifiedVideos';
 import { OFFICIAL_MINISTRY_SOURCES, PROGRAMMING_PATHS } from '../data/sampleCurriculum';
-
-const STUDENT_HUB_BANNER = '/src/assets/images/student_hub_banner_1795787223878.jpg';
+import { useEncourage } from '../components/EncouragementToast';
+import STUDENT_HUB_BANNER from '../assets/images/student_hub_banner_1795787223878.jpg';
 
 // ─── 6. Student Dashboard View ────────────────────────────────────────────────
 interface DashboardViewProps {
@@ -52,9 +56,11 @@ interface DashboardViewProps {
   lessons: CurriculumLesson[];
   progressList: LessonProgress[];
   quizAttempts: QuizAttempt[];
+  bookmarkedIds?: string[];
   reducedMotion?: boolean;
   onToggleReducedMotion?: () => void;
   onSelectLesson: (lessonId: string, targetRoute?: AppRoute) => void;
+  onOpenSubject?: (subject: SubjectId) => void;
   onNavigate: (r: AppRoute) => void;
   onSaveProfile: (input: Partial<UserProfile>) => Promise<void>;
 }
@@ -65,12 +71,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   lessons,
   progressList,
   quizAttempts,
+  bookmarkedIds = [],
   reducedMotion = false,
   onToggleReducedMotion,
   onSelectLesson,
+  onOpenSubject,
   onNavigate,
   onSaveProfile,
 }) => {
+  const { encourage } = useEncourage();
   const grade = profile?.grade || 4;
   const academicYear = profile?.academicYear || '2026-2027';
   const applicableSubjects = getApplicableSubjects(grade);
@@ -100,11 +109,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     };
     await onSaveProfile({ studyPlan: [...studyPlan, nextItem].slice(0, 10) });
     setNewPlanTitle('');
+    encourage(
+      language === 'ar' ? 'خطوة ذكية! أُضيفت إلى خطتك بنجاح.' : 'Smart step added to your plan!',
+      'info',
+    );
   };
 
   const togglePlanItem = async (id: string) => {
+    const target = studyPlan.find((item) => item.id === id);
     const updated = studyPlan.map((item) => (item.id === id ? { ...item, done: !item.done } : item));
     await onSaveProfile({ studyPlan: updated });
+    if (target && !target.done) {
+      encourage(
+        language === 'ar' ? 'عاش يا بطل! أنجزت خطوة من خطتك!' : 'Well done! Plan step completed!',
+        'success',
+      );
+    }
   };
 
   const removePlanItem = async (id: string) => {
@@ -162,6 +182,26 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span>{language === 'ar' ? 'مراجعة الواجب' : 'Homework Review'}</span>
           </button>
         </div>
+      </div>
+
+      {/* Quick One-Tap Shortcuts */}
+      <div className="flex flex-wrap items-center gap-2">
+        {[
+          { id: 'study' as AppRoute, ar: 'مكتبة كتب الوزارة', en: 'Ministry Books' },
+          { id: 'subjects' as AppRoute, ar: 'تصفح كل الدروس', en: 'All Lessons' },
+          { id: 'exams' as AppRoute, ar: 'الامتحانات التجريبية', en: 'Mock Exams' },
+          { id: 'homework' as AppRoute, ar: 'مراجعة الواجب', en: 'Homework' },
+          { id: 'progress' as AppRoute, ar: 'التقدم والشهادات', en: 'Progress & Certificates' },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onNavigate(item.id)}
+            className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-600 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors"
+          >
+            {language === 'ar' ? item.ar : item.en}
+          </button>
+        ))}
       </div>
 
       {/* 3D Student & AI Guide Hero Stage */}
@@ -318,16 +358,31 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {applicableSubjects.map((subId) => {
             const meta = SUBJECT_META[subId];
-            const subLessons = lessons.filter((l) => l.subject === subId && l.academicYear === academicYear);
+            const studentTrack = profile?.track || 'arabic';
+            const studentTerm =
+              profile?.term === 2 &&
+              lessons.some((l) => l.grade === grade && l.term === 2 && l.subject === subId)
+                ? 2
+                : 1;
+            const subLessons = lessons.filter(
+              (l) =>
+                l.subject === subId &&
+                l.academicYear === academicYear &&
+                l.grade === grade &&
+                l.term === studentTerm &&
+                l.verificationStatus !== 'draft' &&
+                l.verificationStatus !== 'archived' &&
+                (l.track === 'both' || l.track === studentTrack),
+            );
             return (
               <button
                 key={subId}
                 type="button"
-                onClick={() => onNavigate('subjects')}
+                onClick={() => (onOpenSubject ? onOpenSubject(subId) : onNavigate('subjects'))}
                 className="text-start p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-600 transition-transform duration-150 hover:-translate-y-0.5 space-y-2.5"
               >
                 <div className={`text-xs font-bold tabular-nums ${meta.accent}`}>
-                  {subLessons.length} {language === 'ar' ? 'دروس متاحة' : 'lessons'}
+                  {subLessons.length} {language === 'ar' ? 'درس متاح' : 'lessons'}
                 </div>
                 <div className="text-base font-extrabold text-slate-900 dark:text-white">
                   {language === 'ar' ? meta.nameAr : meta.nameEn}
@@ -340,6 +395,46 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           })}
         </div>
       </section>
+
+      {/* Saved / Bookmarked Lessons Quick Review Strip */}
+      {bookmarkedIds.length > 0 && (() => {
+        const saved = bookmarkedIds
+          .map((id) => lessons.find((l) => l.id === id))
+          .filter((l): l is CurriculumLesson => Boolean(l))
+          .slice(0, 6);
+        if (saved.length === 0) return null;
+        return (
+          <section className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <Bookmark className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                <span>{language === 'ar' ? 'دروسك المحفوظة للمراجعة السريعة' : 'Saved Lessons for Quick Review'}</span>
+              </h2>
+              <span className="text-xs font-semibold text-slate-500 tabular-nums">
+                {saved.length} {language === 'ar' ? 'درس' : 'saved'}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {saved.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectLesson(item.id, 'lesson')}
+                  className="text-start p-4 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/70 hover:border-amber-500 transition-colors space-y-1.5"
+                >
+                  <div className="text-[11px] font-bold text-teal-700 dark:text-teal-300">
+                    {language === 'ar' ? SUBJECT_META[item.subject].nameAr : SUBJECT_META[item.subject].nameEn} ·{' '}
+                    {formatGradeLabel(item.grade, language)}
+                  </div>
+                  <div className="text-sm font-extrabold text-slate-900 dark:text-white line-clamp-2">
+                    {language === 'ar' ? item.titleAr : item.titleEn}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Study Plan + Optional Programming Path */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -524,6 +619,10 @@ interface SubjectsBrowserProps {
   language: Language;
   profile: UserProfile | null;
   lessons: CurriculumLesson[];
+  progressList?: LessonProgress[];
+  bookmarkedIds?: string[];
+  initialSubject?: SubjectId | 'all';
+  onToggleBookmark?: (lessonId: string) => void;
   academicYears: string[];
   onSelectLesson: (lessonId: string, targetRoute?: AppRoute) => void;
   onNavigate: (r: AppRoute) => void;
@@ -533,6 +632,10 @@ export const SubjectsBrowserView: React.FC<SubjectsBrowserProps> = ({
   language,
   profile,
   lessons,
+  progressList = [],
+  bookmarkedIds = [],
+  initialSubject = 'all',
+  onToggleBookmark,
   academicYears,
   onSelectLesson,
   onNavigate,
@@ -541,10 +644,29 @@ export const SubjectsBrowserView: React.FC<SubjectsBrowserProps> = ({
   const [grade, setGrade] = useState<number>(profile?.grade || 4);
   const [academicYear, setAcademicYear] = useState<AcademicYear>(profile?.academicYear || academicYears[0] || '2026-2027');
   const [track, setTrack] = useState<EducationTrack>(profile?.track || 'arabic');
-  const [term, setTerm] = useState<1 | 2>(profile?.term || 1);
-  const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>('all');
+  const [term, setTerm] = useState<1 | 2>(1);
+  const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>(initialSubject);
+  const [onlySaved, setOnlySaved] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [currentReachedInput, setCurrentReachedInput] = useState('');
+
+  useEffect(() => {
+    setSubjectFilter(initialSubject);
+  }, [initialSubject]);
+
+  useEffect(() => {
+    if (!profile) return;
+    if (profile.stage) setStage(profile.stage);
+    if (profile.grade) setGrade(profile.grade);
+    if (profile.academicYear) setAcademicYear(profile.academicYear);
+    if (profile.track) setTrack(profile.track);
+  }, [profile]);
+
+  const completedIds = useMemo(
+    () => new Set(progressList.filter((p) => p.status === 'completed').map((p) => p.lessonId)),
+    [progressList],
+  );
+  const bookmarkSet = useMemo(() => new Set(bookmarkedIds), [bookmarkedIds]);
 
   const gradeOptions = stage === 'primary' ? [1, 2, 3, 4, 5, 6] : [7, 8, 9];
   const applicableSubjects = getApplicableSubjects(grade);
@@ -560,6 +682,7 @@ export const SubjectsBrowserView: React.FC<SubjectsBrowserProps> = ({
     return lessons.filter((l) => {
       if (l.verificationStatus === 'draft' || l.verificationStatus === 'archived') return false;
       if (l.academicYear !== academicYear) return false;
+      if (onlySaved && !bookmarkSet.has(l.id)) return false;
       if (subjectFilter !== 'all' && l.subject !== subjectFilter) return false;
       if (!applicableSubjects.includes(l.subject)) return false;
       if (l.track !== 'both' && l.track !== track) return false;
@@ -570,7 +693,7 @@ export const SubjectsBrowserView: React.FC<SubjectsBrowserProps> = ({
       }
       return true;
     });
-  }, [lessons, academicYear, subjectFilter, applicableSubjects, track, searchText]);
+  }, [lessons, academicYear, onlySaved, bookmarkSet, subjectFilter, applicableSubjects, track, searchText]);
 
   const exactGradeMatches = filteredLessons.filter((l) => l.grade === grade && l.term === term);
   const yearStageMatches = filteredLessons.filter((l) => !(l.grade === grade && l.term === term));
@@ -601,7 +724,7 @@ export const SubjectsBrowserView: React.FC<SubjectsBrowserProps> = ({
               key={src.id}
               href={src.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-teal-800 dark:text-teal-300 font-semibold hover:underline"
             >
               <span>{language === 'ar' ? src.titleAr : src.titleEn}</span>
@@ -685,8 +808,8 @@ export const SubjectsBrowserView: React.FC<SubjectsBrowserProps> = ({
               onChange={(e) => setTerm(Number(e.target.value) === 2 ? 2 : 1)}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold"
             >
-              <option value={1}>{language === 'ar' ? 'الترم الأول' : 'Term 1'}</option>
-              <option value={2}>{language === 'ar' ? 'الترم الثاني' : 'Term 2'}</option>
+              <option value={1}>{language === 'ar' ? 'الترم الأول (متاح الآن)' : 'Term 1 (Available)'}</option>
+              <option value={2}>{language === 'ar' ? 'الترم الثاني (قريباً)' : 'Term 2 (Coming Soon)'}</option>
             </select>
           </div>
 
@@ -739,7 +862,108 @@ export const SubjectsBrowserView: React.FC<SubjectsBrowserProps> = ({
             />
           </div>
         </div>
+
+        {/* One-click Subject Cards/Tabs with exact live counts */}
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          {(() => {
+            const countFor = (sub: SubjectId | 'all') =>
+              lessons.filter((l) => {
+                if (l.verificationStatus === 'draft' || l.verificationStatus === 'archived') return false;
+                if (l.academicYear !== academicYear) return false;
+                if (l.grade !== grade || l.term !== term) return false;
+                if (l.track !== 'both' && l.track !== track) return false;
+                if (!applicableSubjects.includes(l.subject)) return false;
+                return sub === 'all' ? true : l.subject === sub;
+              }).length;
+            const allCount = countFor('all');
+            return (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setSubjectFilter('all')}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+                    subjectFilter === 'all'
+                      ? 'bg-teal-700 border-teal-700 text-white'
+                      : 'bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-teal-600'
+                  }`}
+                >
+                  {language === 'ar' ? `الكل (${allCount})` : `All (${allCount})`}
+                </button>
+                {applicableSubjects.map((sub) => {
+                  const c = countFor(sub);
+                  const active = subjectFilter === sub;
+                  return (
+                    <button
+                      key={sub}
+                      type="button"
+                      onClick={() => setSubjectFilter(sub)}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+                        active
+                          ? 'bg-teal-700 border-teal-700 text-white'
+                          : 'bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-teal-600'
+                      }`}
+                    >
+                      {language === 'ar' ? SUBJECT_META[sub].nameAr : SUBJECT_META[sub].nameEn}{' '}
+                      <span className="tabular-nums opacity-85">({c})</span>
+                    </button>
+                  );
+                })}
+              </>
+            );
+          })()}
+        </div>
+
+        {/* Saved Lessons Quick Filter */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => setOnlySaved((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+              onlySaved
+                ? 'bg-amber-600 border-amber-600 text-white'
+                : 'bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-500'
+            }`}
+          >
+            <Bookmark className="w-3.5 h-3.5" />
+            <span>
+              {language === 'ar'
+                ? `المحفوظة للمراجعة (${bookmarkedIds.length})`
+                : `Saved for Review (${bookmarkedIds.length})`}
+            </span>
+          </button>
+          <span className="text-[11px] font-semibold text-slate-500 tabular-nums">
+            {exactGradeMatches.length} {language === 'ar' ? 'درس مطابق' : 'matching'}
+          </span>
+        </div>
       </div>
+
+      {/* Term 2 Coming Soon Banner */}
+      {term === 2 && (
+        <div className="rounded-2xl border border-amber-200 dark:border-amber-800/80 bg-amber-50 dark:bg-amber-950/30 p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-sm font-extrabold text-amber-900 dark:text-amber-200">
+              <Clock className="w-4 h-4 shrink-0" />
+              <span>
+                {language === 'ar'
+                  ? 'الترم الثاني (2026/2027) — قريباً'
+                  : 'Term 2 (2026/2027) — Coming Soon'}
+              </span>
+            </div>
+            <p className="text-xs text-amber-900/90 dark:text-amber-100/90 leading-relaxed">
+              {language === 'ar'
+                ? 'يتم حالياً تجهيز كتب وشروحات الفصل الدراسي الثاني فور إصدارها رسمياً من وزارة التربية والتعليم. المسودات المعروضة أدناه (إن وجدت) استرشادية لحين النشر الكامل.'
+                : 'Term 2 textbooks and full explanations are being prepared ahead of official Ministry publication. Any entries shown below are preview outlines.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setTerm(1)}
+            className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold whitespace-nowrap"
+          >
+            {language === 'ar' ? 'العودة للترم الأول' : 'Switch to Term 1'}
+          </button>
+        </div>
+      )}
 
       {/* Exact Grade + Term Results */}
       <section className="space-y-4">
@@ -776,7 +1000,15 @@ export const SubjectsBrowserView: React.FC<SubjectsBrowserProps> = ({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {exactGradeMatches.map((lesson) => (
-              <LessonCard key={lesson.id} lesson={lesson} language={language} onSelect={onSelectLesson} />
+              <LessonCard
+                key={lesson.id}
+                lesson={lesson}
+                language={language}
+                completed={completedIds.has(lesson.id)}
+                bookmarked={bookmarkSet.has(lesson.id)}
+                onToggleBookmark={onToggleBookmark}
+                onSelect={onSelectLesson}
+              />
             ))}
           </div>
         )}
@@ -792,7 +1024,15 @@ export const SubjectsBrowserView: React.FC<SubjectsBrowserProps> = ({
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {yearStageMatches.map((lesson) => (
-              <LessonCard key={lesson.id} lesson={lesson} language={language} onSelect={onSelectLesson} />
+              <LessonCard
+                key={lesson.id}
+                lesson={lesson}
+                language={language}
+                completed={completedIds.has(lesson.id)}
+                bookmarked={bookmarkSet.has(lesson.id)}
+                onToggleBookmark={onToggleBookmark}
+                onSelect={onSelectLesson}
+              />
             ))}
           </div>
         </section>
@@ -804,8 +1044,11 @@ export const SubjectsBrowserView: React.FC<SubjectsBrowserProps> = ({
 const LessonCard: React.FC<{
   lesson: CurriculumLesson;
   language: Language;
+  completed?: boolean;
+  bookmarked?: boolean;
+  onToggleBookmark?: (lessonId: string) => void;
   onSelect: (id: string, route?: AppRoute) => void;
-}> = ({ lesson, language, onSelect }) => (
+}> = ({ lesson, language, completed = false, bookmarked = false, onToggleBookmark, onSelect }) => (
   <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-teal-600/60 transition-colors">
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -813,19 +1056,41 @@ const LessonCard: React.FC<{
           {language === 'ar' ? SUBJECT_META[lesson.subject].nameAr : SUBJECT_META[lesson.subject].nameEn} ·{' '}
           {formatGradeLabel(lesson.grade, language)} · {lesson.academicYear}
         </span>
-        <span className="font-semibold">
-          {lesson.track === 'languages'
-            ? language === 'ar'
-              ? 'لغات'
-              : 'Languages'
-            : lesson.track === 'arabic'
+        <div className="flex items-center gap-2">
+          {completed && (
+            <span className="inline-flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-300">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>{language === 'ar' ? 'مكتمل' : 'Done'}</span>
+            </span>
+          )}
+          <span className="font-semibold">
+            {lesson.track === 'languages'
               ? language === 'ar'
-                ? 'عربي'
-                : 'Arabic'
-              : language === 'ar'
-                ? 'عربي ولغات'
-                : 'Arabic & Languages'}
-        </span>
+                ? 'لغات'
+                : 'Languages'
+              : lesson.track === 'arabic'
+                ? language === 'ar'
+                  ? 'عربي'
+                  : 'Arabic'
+                : language === 'ar'
+                  ? 'عربي ولغات'
+                  : 'Arabic & Languages'}
+          </span>
+          {onToggleBookmark && (
+            <button
+              type="button"
+              onClick={() => onToggleBookmark(lesson.id)}
+              aria-label={bookmarked ? (language === 'ar' ? 'إزالة من المحفوظة' : 'Remove bookmark') : (language === 'ar' ? 'حفظ الدرس للمراجعة' : 'Bookmark lesson')}
+              className={`p-1 rounded-lg transition-colors ${
+                bookmarked
+                  ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40'
+                  : 'text-slate-400 hover:text-amber-600 dark:hover:text-amber-400'
+              }`}
+            >
+              <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-current' : ''}`} />
+            </button>
+          )}
+        </div>
       </div>
       <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
         {language === 'ar' ? lesson.titleAr : lesson.titleEn}
@@ -836,24 +1101,35 @@ const LessonCard: React.FC<{
       <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
         {language === 'ar' ? lesson.overviewAr : lesson.overviewEn}
       </p>
-      <div
-        className={`flex items-center gap-1.5 text-xs font-bold pt-1 ${
-          lesson.verificationStatus === 'verified'
-            ? 'text-emerald-700 dark:text-emerald-300'
-            : 'text-amber-800 dark:text-amber-300'
-        }`}
-      >
-        {lesson.verificationStatus === 'verified' && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
-        <span>
-          {lesson.verificationStatus === 'verified'
-            ? language === 'ar'
-              ? 'منهج موثّق'
-              : 'Verified Curriculum'
-            : formatVerificationLabel(lesson.verificationStatus, language)}
-        </span>
-        {lesson.checkedAt && (
-          <span className="font-normal opacity-80 tabular-nums">
-            · {lesson.checkedAt}
+      <div className="flex flex-wrap items-center gap-3 pt-1">
+        <div
+          className={`flex items-center gap-1.5 text-xs font-bold ${
+            lesson.verificationStatus === 'verified'
+              ? 'text-emerald-700 dark:text-emerald-300'
+              : 'text-amber-800 dark:text-amber-300'
+          }`}
+        >
+          {lesson.verificationStatus === 'verified' && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+          <span>
+            {lesson.verificationStatus === 'verified'
+              ? language === 'ar'
+                ? 'منهج موثّق'
+                : 'Verified Curriculum'
+              : formatVerificationLabel(lesson.verificationStatus, language)}
+          </span>
+          {lesson.checkedAt && (
+            <span className="font-normal opacity-80 tabular-nums">
+              · {lesson.checkedAt}
+            </span>
+          )}
+        </div>
+        {(lesson.youtubeId || VERIFIED_LESSON_VIDEOS[lesson.id]) && (
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full">
+            <BadgeCheck className="w-3 h-3 shrink-0" />
+            <span>
+              {VERIFIED_LESSON_VIDEOS[lesson.id]?.trustedLabel ||
+                (language === 'ar' ? 'فيديو موثّق' : 'Verified video')}
+            </span>
           </span>
         )}
       </div>
